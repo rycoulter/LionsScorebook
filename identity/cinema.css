@@ -1,0 +1,37 @@
+/* The authoritative clock owns all visual interpolation, including scrubbing. */
+#scene,#scene *{transition:none}
+body[data-phase=boot] #scene,body[data-phase=site] #scene{display:none}
+body:not([data-phase=teaser]) .teaser-copy{display:none!important}
+body[data-phase=reveal] #scene{opacity:var(--fade);background:#010306}
+body[data-phase=reveal] .smoke{opacity:calc(.48 * var(--room))}
+body[data-phase=reveal] .wash{opacity:var(--room)}
+body[data-phase=reveal] .beam{opacity:var(--beam)}
+body[data-phase=reveal] :is(.shadow,.rim,.lit,.flash){display:none}
+body[data-phase=reveal] .full{mask-image:linear-gradient(131deg,#000 calc(var(--sweep) - 19%),transparent calc(var(--sweep) + 19%))}
+body[data-phase=reveal] :is(.mast,.foot,.copy){opacity:var(--copy)}
+body[data-phase=reveal] .copy:has(:focus-visible){opacity:1}
+body[data-phase=teaser] .lit{mask-image:linear-gradient(152deg,#000 0%,#000e calc(var(--litEnd) - 37%),transparent var(--litEnd))}
+body[data-phase=teaser] .rim{mask-image:linear-gradient(140deg,#000 10%,transparent var(--rimEnd))}
+@media(prefers-reduced-motion:reduce){body[data-phase=reveal] .full{mask-image:none}body[data-phase=reveal] :is(.mast,.foot,.copy){opacity:1}}
+
+body[data-phase=reveal] .copy:has(:focus-visible){opacity:var(--copy)}body[data-phase=reveal] .copy:has(:focus-visible) button{outline:3px solid white}body[data-phase=reveal] #scene:has(button:focus-visible) .copy{opacity:var(--focus,1)}
+body.public #leave{display:block;z-index:5}body.public[data-phase=reveal] #leave:not(:focus-visible){opacity:var(--copy)}
+body.public[data-phase=reveal] #leave{background:transparent}
+body.public[data-phase=reveal] #leave{opacity:var(--copy)}
+#leave:focus-visible{outline:3px solid white;outline-offset:-4px;background:#041221!important}
+body.public,html:has(body.public){background:transparent}
+#scene h1,#scene .description{overflow-wrap:anywhere}
+@media(max-width:700px){body.public #scene{padding-bottom:48px}body.public .foot{padding-right:8px!important}body.public .copy{min-width:0}}
+@media(max-height:540px),(max-width:350px){#scene{overflow:auto}.hero{flex-shrink:0;justify-content:flex-start}.copy h1{font-size:min(10vw,42px)}.description{font-size:14px}}
+
+body.public[data-phase=reveal] #scene .copy{opacity:var(--copy)!important}
+@media(max-width:700px){
+ .mast{gap:12px;flex-shrink:0}
+ .hero{flex:1 0 auto}
+ .copy,.foot{flex-shrink:0}
+ body.public #scene{padding-bottom:0;bottom:calc(49px + env(safe-area-inset-bottom));overflow-y:auto}
+ body.public #leave{position:fixed}
+ body.public[data-phase=teaser]{background:#040e19}
+ body.public[data-phase=reveal]{background:#010306}
+ body.public .foot{padding-bottom:8px}
+}
