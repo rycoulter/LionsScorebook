@@ -1,0 +1,36 @@
+name: Scheduled link preview
+on:
+  schedule:
+    - cron: '23,51 16 30 12 *'
+    - cron: '16,49 17 30 12 *'
+    - cron: '21 18 30 12 *'
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: Verify only
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: lions-preview-20261230
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.repository == 'rycoulter/LionsScorebook' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - name: Read current release
+        run: |
+          git clone --depth=3 --single-branch -b main https://github.com/rycoulter/LionsScorebook.git source
+          cd source
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Check clock and preview
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_CHECK: ${{ inputs.check_only }}
+        run: python3 -I -B .github/preview/switch.py
+
