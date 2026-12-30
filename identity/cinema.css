@@ -35,3 +35,13 @@ body.public[data-phase=reveal] #scene .copy{opacity:var(--copy)!important}
  body.public[data-phase=reveal]{background:#010306}
  body.public .foot{padding-bottom:8px}
 }
+
+/* The mask includes the halo outside the art, without changing its content box. */
+.lion img.rim,.lion img.full{
+  --bleed:clamp(24px,6vmin,56px);
+  box-sizing:border-box;
+  inset:calc(-1 * var(--bleed));
+  width:calc(100% + 2 * var(--bleed));
+  height:calc(100% + 2 * var(--bleed));
+  padding:var(--bleed);
+}

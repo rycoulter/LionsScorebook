@@ -2,7 +2,7 @@
 import base64, datetime, email.utils, hashlib, io, json, os, subprocess, sys, tarfile, tempfile, time, urllib.request, uuid
 from pathlib import Path
 R='rycoulter/LionsScorebook'
-BASE='32648ec94dacd3703d200c8cb67bd1ff480402f3'
+BASE='9b991b5d7aa203db4c92701fe3f674a2e2e37396'
 URL='https://www.oakmontlions.com/'
 API='https://api.github.com/repos/'+R
 START=int(datetime.datetime.fromisoformat('2026-12-30T17:00:00+00:00').timestamp())
@@ -13,7 +13,7 @@ NEW='2ff3f5ddd4a8af4ca1fb82462ff5e039775bccdeac0e39c5eb11493b02f6b0b9'
 ART='1b96064ebffe9ce19e1a12303fa8a5f602be94280e3d8586e8378f95d43ceb06'
 MARK='360ee91196002ff97dc4d809b10768ac34559ddff75e3f282802007540dea1a9'
 SRC='assets/branding/2027/lions-head.svg'
-allowed={'.github/preview/render.cjs','.github/preview/switch.py','.github/workflows/preview.yml'}
+allowed={'identity/cinema.css','.github/preview/switch.py'}
 sha=lambda s:hashlib.sha256(s).hexdigest()
 def check(ok):
  if not ok:raise RuntimeError('Release guard failed')
@@ -59,6 +59,7 @@ def clock():
 def gate():
  check(window(time.time(),clock()))
 def status():
+ check(sha(Path('identity/cinema.css').read_bytes())=='8c388d04ffe6543d50d080e49b22c1096c5e8d75c763b778dd98df433ee5c077')
  head=git('rev-parse','HEAD')
  check(sha(Path(SRC).read_bytes())==MARK)
  done=Path(IMG).exists()
