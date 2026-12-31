@@ -1,0 +1,73 @@
+/* Shared phone statistics. The adapter toggles ms-phone on its view root. */
+.ms-tools,.ms-hint,.ms-phone > .ba-line,.ms-phone .ba-scroll + .note { display:none; }
+.ms-panel { min-width:0; }
+.ms-phone .ms-tools { display:grid; gap:8px; margin-bottom:6px; }
+.ms-phone :is(.ms-title,.ms-modes,.ms-search,.ms-summary,.ms-actions) { display:flex; align-items:center; gap:8px; }
+.ms-phone :is(.ms-title,.ms-summary) { justify-content:space-between; }
+#publicStats .ms-phone .ms-title h2 { font:700 clamp(20px,5.8vw,26px)/1 var(--v8-heading); padding-left:10px; }
+#publicStats .ms-phone .ms-tools :is(button,select,input),#publicStats .ms-phone .ms-sheet :is(button,select) {
+  border-radius:4px; min-height:42px; padding:8px 10px; font:600 13px var(--v8-body);
+}
+#publicStats .ms-phone .ms-title button { color:white; font-size:20px; background:none; border:0; min-width:44px; }
+.ms-phone .ms-modes { gap:0; }
+.ms-phone .ms-modes button,.ms-actions button { flex:1; }
+#publicStats .ms-phone :is(.ms-modes button[aria-pressed=true],.ms-actions button:last-child) { background:var(--v8-gold); color:var(--v8-deep); border-color:var(--v8-gold); }
+#publicStats .ms-phone :is(.ms-preset,.ms-sheet select) { width:100%; appearance:auto; color-scheme:dark; }
+.ms-search label { position:relative; flex:1; min-width:0; }
+.ms-search label svg { position:absolute; top:12px; left:10px; pointer-events:none; }
+#publicStats .ms-phone .ms-search input { width:100%; padding-left:34px; font:400 16px var(--v8-body); }
+#publicStats .ms-phone .ms-filter { background:transparent; border-color:var(--v8-gold); }
+.ms-filter svg { vertical-align:middle; margin-right:3px; }
+.ms-summary { color:#d7e1ec; font-size:12px; min-height:25px; }
+#publicStats .ms-phone .ms-expand,#publicStats .ms-phone .ms-close { white-space:nowrap; color:var(--v8-gold); border:0; background:none; padding:4px; font:700 14px var(--v8-body); }
+#publicStats .ms-phone .ms-close,.ms-quick .ms-expand,.ms-expanded :is(.ms-expand,.ms-modes,.ms-title h2 span) { display:none; }
+.ms-phone .ba-card { grid-template-columns:minmax(0,1fr); }
+.ms-phone .ba-rank strong { white-space:nowrap; }
+.ms-phone .ba-rank span { min-width:0; overflow-wrap:anywhere; }
+.ms-phone .ms-panel { position:relative; }
+.ms-phone .ba-scroll { max-height:70dvh; scroll-padding:40px 0 40px clamp(120px,37vw,180px); overflow:auto; overscroll-behavior-x:contain; }
+#publicStats .ms-phone .ba-scroll table { min-width:100%; table-layout:auto; }
+#publicStats .ms-phone .ba-scroll :is(td,th) { height:38px; padding:0 7px; font-size:13px; white-space:nowrap; }
+#publicStats .ms-phone .ba-scroll th:first-child { width:clamp(120px,37vw,180px); min-width:0; max-width:clamp(120px,37vw,180px); box-shadow:2px 0 0 #ffffff16; }
+#publicStats .ms-phone .ba-scroll button { min-height:38px; font-size:13px; white-space:nowrap; }
+#publicStats .ms-phone .ba-scroll thead button { font-size:15px; text-transform:uppercase; }
+#publicStats .ms-phone .ba-scroll tbody button { color:white; overflow:hidden; text-overflow:ellipsis; display:block; }
+.ms-phone .ba-scroll tbody button span { font-weight:400; color:#bfccdd; font-size:12px; }
+#publicStats .ms-phone .ms-quick table { table-layout:fixed; }
+#publicStats .ms-phone .ms-quick .ba-scroll th:first-child { width:43%; max-width:none; }
+#publicStats .ms-phone .ms-quick :is(td,th) { padding-inline:4px; }
+.ms-phone .ms-hint:not([hidden]) { display:block; padding:7px 0; color:var(--v8-muted); font-size:12px; text-align:center; }
+.ms-phone .ms-more .ba-scroll { border-right-color:var(--v8-gold); }
+.ms-phone .ms-more .ms-hint { border-top:2px solid transparent; border-image:linear-gradient(90deg,var(--v8-gold) var(--ms-progress),#526174 var(--ms-progress)) 1; }
+#publicStats .ms-phone .ba-scroll tfoot tr > * { position:sticky; bottom:0; z-index:2; }
+#publicStats .ms-phone .ba-scroll tfoot th:first-child { z-index:3; }
+
+html:has(:is(.ms-expanded,.ms-sheet)[open]),body:has(:is(.ms-expanded,.ms-sheet)[open]) { overflow:hidden; overscroll-behavior:none; }
+.ms-expanded::backdrop,.ms-sheet::backdrop { background:#020812ce; }
+#publicStats .ms-phone .ms-sheet { margin:auto auto 0; width:min(100%,540px); max-width:none; padding:16px 18px calc(18px + env(safe-area-inset-bottom)); border-radius:10px 10px 0 0; }
+.ms-sheet label { display:grid; gap:6px; margin:12px 0 18px; }
+#publicStats .ms-phone .ms-expanded { width:100%; max-width:none; height:100dvh; max-height:none; margin:0; border:0; background:var(--v8-deep); padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); }
+.ms-expanded .ms-panel { display:flex; flex-direction:column; height:100%; }
+.ms-phone .ms-expanded .ba-scroll { max-height:none; min-height:80px; overscroll-behavior:contain; }
+#publicStats .ms-phone .ms-expanded .ms-close { display:block; }
+#publicStats .ms-phone .ms-expanded .ms-title h2 { border:0; padding:0; }
+.ms-expanded .ms-title { flex-shrink:0; }
+@media(max-height:520px) and (orientation:landscape) {
+  .ms-expanded .ms-tools { grid-template-columns: minmax(145px,1fr) 2fr; gap:4px 10px; }
+  .ms-expanded :is(.ms-title,.ms-summary) { grid-column:1/-1; }
+  #publicStats .ms-phone .ms-expanded .ms-tools :is(button,input,select) { min-height:36px; padding-block:4px; }
+  .ms-expanded .ms-search label svg { top:9px; }
+  .ms-expanded .ms-hint:not([hidden]) { padding:3px; }
+}
+@media(max-width:365px) {
+  .ms-phone .ba-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #publicStats .ms-phone .ba-card .ba-title { font-size:16px; }
+  #publicStats .ms-phone .ba-card { padding:8px; }
+  .ms-phone .ba-number { font-size:40px; }
+  #publicStats .ms-phone .ms-quick :is(td,th) { font-size:12px; padding-inline:2px; }
+}
+
+#publicStats .ms-phone .ms-search button { flex:none; white-space:nowrap; }
+/* Keep a long player name from setting the intrinsic width of the quick table. */
+#publicStats .ms-phone .ms-quick .ba-scroll table { table-layout:fixed; width:100%; }
+#publicStats .ms-phone .ba-scroll tbody th button { max-width:100%; overflow-wrap:anywhere; white-space:normal; }

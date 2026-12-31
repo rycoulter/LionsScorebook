@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1448 1086" width="1448" height="1086" preserveAspectRatio="xMidYMid meet" pointer-events="none" role="img" aria-labelledby="field-title field-desc">
+  <title id="field-title">Oakmont Lions · Legacy-compatible field V6</title>
+  <desc id="field-desc">Full legacy field frame with a forest green diamond, warm dirt, gold fence and faint Lion head in center field.</desc>
+  <defs>
+    <pattern id="grass" width="82" height="82" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="82" height="82" fill="#294b39"/>
+      <rect width="41" height="82" fill="#305440"/>
+    </pattern>
+    <linearGradient id="dirt" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a77c57"/><stop offset="1" stop-color="#886044"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#1a3540"/><stop offset="1" stop-color="#10252d"/>
+    </linearGradient>
+    <path id="left-chalk" d="M39 238 L97 300.5 190 400.5 282 500.5 341 565.5 397 628.5 464 700.5 555 800.5 601 850.5 647.5 900.5 672 927"/>
+    <path id="right-chalk" d="M1410 238 L1352.5 300.5 1261 400.5 1170 500.5 1109.5 565.5 1051 628.5 984 700.5 891 800.5 845 850.5 800 900.5 775 927"/>
+    <path id="inner-turf" d="M463 602.5 L699 454.5 Q724 466.7 751 454 L985 602 Q972 615 976 632 Q980 646 996 655 L791.5 874 Q725 826.5 654 874 L450 655 Q473 644 473 625 Q473 612 463 602.5Z"/>
+  </defs>
+  <g id="turf">
+    <rect width="1448" height="1086" fill="#0b1422"/>
+    <path d="M13 191 L268 88 564 24.5 H885 L1182 88 1436 191 V249 L1448 249 V1086 H0 V249 H13Z" fill="url(#grass)"/>
+    <path fill="#081a21" opacity=".36" d="M0 225 L39 238 97 300.5 190 400.5 282 500.5 341 565.5 397 628.5 464 700.5 555 800.5 601 850.5 647.5 900.5 672 927 724 954 775 927 800 900.5 845 850.5 891 800.5 984 700.5 1051 628.5 1109.5 565.5 1170 500.5 1261 400.5 1352.5 300.5 1410 238 1448 225 V1086 H0Z"/>
+  </g>
+  <g id="warning-track">
+    <path d="M29 244 L268 143 564 78 H886 L1182 143 1420 244 1406 260 1181 162 885 95 H564 L267 163 42 260Z" fill="#8a694c"/>
+  </g>
+  <g id="fence">
+    <path d="M13 191 L268 88 564 24.5 H885 L1182 88 1436 191 V249 L1408 240 1182 144 885 78.4 H564 L268 144 40 240 13 249Z" fill="url(#wall)" stroke="#0b1b22" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M176 126V184 M268 88V145 M486 41V97 M564 25V80 M683 25V80 M766 25V80 M885 25V80 M963 41V97 M1182 88V145 M1273 126V184" stroke="#091b25" opacity=".52" stroke-width="2"/>
+    <path d="M40 181 L268 88 564 24.5 H885 L1182 88 1409 181" fill="none" stroke="#bda36c" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#e3cb96" font-family="Arial,sans-serif" font-size="24" font-weight="bold" text-anchor="middle" letter-spacing="1.8">
+      <text transform="translate(111 191) rotate(-22)">330</text>
+      <text transform="translate(415 92) rotate(-12)">375</text>
+      <text x="725" y="61">400</text>
+      <text transform="translate(1034 92) rotate(12)">375</text>
+      <text transform="translate(1339 191) rotate(22)">330</text>
+    </g>
+  </g>
+  <g id="poles" fill="none" stroke-linecap="round">
+    <path d="M39 238L41 41 M1410 238L1409 41" stroke="#d6a151" stroke-width="6"/>
+    <path d="M41 44L48 51 46 235 39 238 M1409 44L1402 51 1403 235 1410 238" stroke="#d6a151" stroke-width="2"/>
+    <path d="M39 238V212 M1410 238V212" stroke="#f4f1e8" stroke-width="5"/>
+  </g>
+  <g id="infield">
+    <path id="base-paths" d="M331 577
+      C355 536 394 497 439 467
+      C479 440 525 420 574 407
+      C620 394 676 387 725 387
+      C777 387 829 394 876 407
+      C926 420 971 441 1010 467
+      C1057 498 1095 535 1118 577
+      L821 900 L624 900Z" fill="url(#dirt)"/>
+    <use href="#inner-turf" fill="url(#grass)"/>
+    <ellipse id="mound" cx="723.6" cy="637" rx="54.5" ry="40.7" fill="url(#dirt)"/>
+    <path id="plate-dirt" d="M624 900 Q637 883 654 874 Q725 826.5 791.5 874 Q809 885 821 900 L820 905 C831 924 839 944 839 966 C839 1023 787 1074 722 1074 C656 1074 604 1023 604 966 C604 943 614 920 624 900Z" fill="url(#dirt)"/>
+  </g>
+  <g id="lines" stroke="#f4f1e8" stroke-width="3.4" fill="none" stroke-linejoin="round">
+    <use href="#left-chalk"/><use href="#right-chalk"/>
+    <path id="boxes" d="M668 928 H704 L703 988 H665.5Z M743.5 928 H778.5 L780.5 988 H744Z M698.5 988 L698 1047.5 H749 L748 988"/>
+  </g>
+  <g id="bases" fill="#fffdf6" stroke="#583f2f" stroke-width="1.6" stroke-linejoin="round">
+    <path id="first" d="M1014.5 629.5L1029 613.5 1047.5 626.5 1033 642.5Z"/>
+    <path id="second" d="M709 434L723.5 423.5 738.5 434.5 723.5 445Z"/>
+    <path id="third" d="M399.5 626.5L417.5 613.5 433 629.5 414 641.5Z"/>
+    <rect id="rubber" x="709.5" y="626" width="28.5" height="6.8" rx=".6"/>
+    <path id="plate" d="M710.5 941.5H737V958.5L723.5 970.5 710.5 958.5Z"/>
+  </g>
+</svg>

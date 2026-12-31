@@ -1,0 +1,81 @@
+const seasonalReaders=(()=>{
+ const config=()=>window.OakmontRosterConfig
+ const managed=y=>!!config() && config().targetYear===Number(y)
+ const map=p=>({id:p.id,name:p.name,number:p.no,positions:[...p.pos],active:p.active})
+ let snapshot=null,serial=0
+ async function load(y){
+  const token=++serial
+  snapshot=null
+  try{
+   const {data,error}=await config().client.rpc('roster27_public',{y:Number(y)})
+   if(error||!Array.isArray(data))throw Error()
+   if(token===serial)snapshot={year:String(y),players:data.map(map)}
+  }catch{if(token===serial)snapshot=null}
+  return token===serial
+ }
+ function players(y){return snapshot?.year===String(y)?snapshot.players.slice():[]}
+ async function members(y,kind){
+  if(!managed(y))throw Error('No managed year')
+  const {data,error}=await config().client.rpc('roster27_staff',{y:Number(y),action_name:'read',expected:null,operation:null,players:null})
+  if(error||!Array.isArray(data?.members))throw Error('Roster unavailable')
+  return data.members.filter(p=>p.active&&(kind==='finance'||p.eligible)).map(p=>kind==='finance'?
+   {playerId:p.id,name:p.name,number:p.no,active:true}:map(p))
+ }
+ return {managed,load,players,members,clear(){serial++;snapshot=null}}
+})()
+
+
+const rosterData = (() => {
+  function members(season) {
+    if(window.launchRoster)return {current:season==='2026',players:season==='2026'?window.launchRoster:[]};
+    const current = season === String(publicSeasonYear());
+    if(seasonalReaders.managed(season))return {current:true,players:seasonalReaders.players(season)};
+    const games = current ? [] : statsGamesForSeason(season);
+    const players = rosterStatPlayerRows().filter(p=>current || games.some(g=>
+      playerHasHittingGameLine(g,p.id) || playerHasPitchingGameLine(g,p.id)));
+    return {current,players};
+  }
+
+  function line(player,season,scope,game=null) {
+    const id = player.id;
+    const games = game ? [game] : statsGamesForSeason(season,scope);
+    const gp = game ? Number(playerHasHittingGameLine(game,id)) : gamesPlayedForPlayer(id,season,scope);
+    const appearances = game ? Number(playerHasPitchingGameLine(game,id)) : gamesPitchedForPlayer(id,season,scope);
+    const batting = {player,gp,hit:statsForPlayer(id,season,game?.id,scope)};
+    const pitching = {player,gp:appearances,pit:pitcherStats(id,game?.id,season,scope),
+      finals:games.some(g=>gameIsFinal(g) && playerHasPitchingGameLine(g,id)),
+      missing:publicPitching.unavailable(games,id)};
+    return {season,game,batting,pitching};
+  }
+
+  function profile(player,season,scope) {
+    const selected = line(player,season,scope);
+    const history = availableStatsSeasons().map(year=>year===season ? selected : line(player,year,scope))
+      .filter(r=>r.batting.gp || r.pitching.gp);
+    const games = statsGamesForSeason(season,scope)
+      .filter(g=>playerHasHittingGameLine(g,player.id)||playerHasPitchingGameLine(g,player.id))
+      .sort(sortGamesNewestFirst).map(g=>line(player,season,scope,g));
+    return {selected,history,games,career:history.length ? line(player,null,scope) : null};
+  }
+
+  function number(player) {
+    const n=String(player.number ?? "").trim().replace(/^#+/,"");
+    return /^\d+$/.test(n)?n:"";
+  }
+  function attributes(player) {
+    // Normalization may synthesize R, matching throws, or a lone UTL.
+    const positions = normalizePositions(player.positions);
+    const parts = [];
+    if (positions.length>1 || positions[0] && positions[0]!=="UTL") parts.push(positions.join(" / "));
+    if (["L","S"].includes(player.bats)) parts.push("Bats "+player.bats);
+    if (player.throws!==player.bats && ["R","L"].includes(player.throws)) parts.push("Throws "+player.throws);
+    return parts.join(" · ");
+  }
+  function compare(a,b,sort) {
+    const surname = p=>p.name.trim().split(/\s+/).at(-1);
+    const jersey = p=>/^\d+$/.test(number(p)) ? Number(number(p)) : Infinity;
+    return (sort==="name" ? 0 : jersey(a)-jersey(b)) ||
+      surname(a).localeCompare(surname(b)) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
+  }
+  return {members,line,profile,number,attributes,compare};
+})();

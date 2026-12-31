@@ -1,0 +1,472 @@
+body:has(#club[open]){overflow:hidden}
+#club{margin:0;padding:0;border:0;width:100%;height:100dvh;max-width:none;max-height:none;background:var(--v8-deep);color:white;font:14px/1.45 "Lions Inter",sans-serif;overflow:auto}
+#club[open]{display:grid;grid-template-columns:222px minmax(0,1fr)}
+#club :is(header,h1,h3,strong,small){text-transform:uppercase}
+#club header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid #293747;color:#a9b8c8;font-size:12px}
+#club aside{position:sticky;top:0;overflow:auto;height:100dvh;background:#03162d;padding:0 14px 18px}
+#club aside header{font:800 22px/1 var(--v8-heading);justify-content:start;color:white;margin-bottom:14px}
+#club aside small{display:block;margin:20px 10px 6px;color:#a9b8c8;font-weight:700;letter-spacing:1.4px}
+#club .workspace{padding:0 clamp(14px,3vw,52px) 100px;min-width:0;width:100%;max-width:1520px;margin:auto;margin-top:0}
+#club h1,#club h3,#club .gd-teams h2{font:800 24px/1 var(--v8-heading);color:white;text-transform:uppercase;margin:0 0 16px}
+#club h1{font-size:clamp(36px,4vw,58px);border-left:5px solid #d6a151;padding-left:14px;margin:26px 0}
+#club .gd-teams h2{font-size:clamp(16px,5.8cqi,30px);margin:0}
+#club button,#club input,#club select{font:600 13px Inter,sans-serif;letter-spacing:normal;padding:10px;min-height:42px;max-width:100%;width:auto;background:#162a41;color:white;border:1px solid #34455a;border-radius:3px;box-shadow:none;margin:2px}
+#club button:hover{border-color:#d6a151}
+#club :focus-visible{outline:3px solid #ffcf76;outline-offset:-3px}
+#club aside button{display:block;width:100%;text-align:left;background:transparent;border-color:transparent}
+#club button.gold{background:#d6a151;color:#03162d;font-weight:800}
+#club .columns{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#club article{min-width:0;background:#101e30;border:1px solid #293747;padding:18px;overflow-wrap:anywhere}
+#club .gd-match{--mark:clamp(76px,9vw,140px);min-height:0;padding:16px;gap:14px}
+#club .gd-match.compact,#club .gd-match.banner{--mark:88px}
+#club p{margin:14px 0;color:#c8d5e5}
+#club .metrics{display:flex;text-align:center;justify-content:space-around;color:#a9b8c8}
+#club strong{display:block;color:#d6a151;font:800 40px var(--v8-heading)}
+@media(max-width:1000px){
+#club[open]{display:block}
+#club aside{display:none}
+#club.more aside{display:block;position:fixed;inset:0 0 0 auto;z-index:5;width:min(340px,100%);padding-bottom:100px;box-shadow:0 0 0 100vw #0009}
+}
+@media(max-width:850px){#club .columns{grid-template-columns:minmax(0,1fr)}#club article{padding:12px}#club header{font-size:10px}}
+#club .quick form{margin-top:18px;background:#03162d;padding:15px}
+#club .quick label{display:inline-grid;margin:5px}
+#club .banner{--mark:66px;margin-top:14px;gap:6px}
+#club .club-tabs{margin-bottom:12px}
+#club .scroll{overflow:auto;max-height:58vh;margin:14px 0}
+#club table{border-collapse:separate;border-spacing:0;min-width:100%;width:max-content;color:white}
+#club :is(td,th){background:#101e30;border:1px solid #26394b;text-align:center;padding:3px;font-size:13px;white-space:nowrap}
+#club th:first-child{position:sticky;left:0;z-index:1;text-align:left;padding:6px;max-width:170px;white-space:normal;background:#14253a}
+#club thead{position:sticky;top:0;z-index:2}
+#club tfoot{position:sticky;bottom:0;z-index:2;color:#ffcf76}
+#club td input{width:60px;margin:0;text-align:center}
+#club input:invalid{border-color:salmon}
+#club footer{background:none;padding:12px 0;text-align:left}
+#club #chartDialog{background:#101e30;border:1px solid #354962;color:white;width:min(900px,96vw);max-height:90dvh;padding:15px}
+#chartDialog::backdrop{background:#03162dd9}
+#club #diamond{position:relative;width:100%;aspect-ratio:4/3;background:center/contain no-repeat url("../../assets/branding/oakmont-field-v6-legacy-compatible.svg");cursor:crosshair;align-self:start}
+#club [data-point]{position:absolute;transform:translate(-50%,-50%);width:13px;height:13px;font-size:0;cursor:pointer}
+#club .sac{color:#70ff94}
+#club .picked{outline:2px solid white;border-radius:50%}
+#club [data-do=point]{display:block}
+#club [hidden]{display:none!important}
+#club footer p{margin-bottom:0}
+@media(max-width:550px){#club th:first-child{max-width:108px}#club .club-tabs button{font-size:12px;padding:7px}}
+#club [data-point].hit{color:var(--v8-gold)}
+#club label{min-width:0;max-width:100%;display:block}
+#club label select{display:block;width:calc(100% - 4px);min-width:0;text-overflow:ellipsis}
+#club :is(.workspace,article,.columns)>*{min-width:0}
+#club #points{max-height:300px;overflow:auto}
+#club tr[hidden]{display:none}
+#club .metrics div{min-width:0}
+#club #rates{margin:8px 0;color:var(--v8-gold);font-weight:700}
+#club .club-tabs{display:flex;overflow:auto}
+#club .club-tabs button{flex:none}
+@media(min-width:730px) and (max-width:850px){
+#club .columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#club .club-tabs{flex-wrap:wrap}
+#club .club-tabs button{flex:auto}
+#club dialog:not([open]){display:none}
+#club .wideClub{grid-column:1/-1}
+#club .metrics>div{flex:1;text-transform:uppercase;font-weight:700;font-size:12px}
+#club .metrics>div+div{border-left:1px solid #34455a}
+#club .gameActions,#club footer{margin-top:20px;border-top:1px solid #34455a;padding-top:20px}
+#club .boxLayout{display:grid;gap:24px;grid-template-columns:minmax(0,2.4fr) minmax(210px,1fr)}
+#club .boxLayout section{padding-left:20px;border-left:1px solid #34455a}
+#club .boxLayout input{width:48px;appearance:textfield}
+#club .boxLayout input::-webkit-inner-spin-button{appearance:none}
+@media(max-width:1199px){#club .boxLayout{display:block}#club .boxLayout section{padding:15px 0 0;border:0}}
+@media(min-width:1200px){#club .compact.gd-match{--mark:112px}}
+@media(max-width:550px){#club .metrics>div{font-size:10px}}
+
+/* Game Center. The Clubhouse dialog owns page scrolling. */
+#club .gc{margin-top:14px;min-width:0}
+
+#club .gc .ccHero h1{font-size:clamp(32px,4vw,48px)}
+#club .gc .ccHero select{background:var(--v8-deep);color:var(--v8-gold);min-height:44px}
+#club .gcTools{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+#club #gcSearch{width:100%;margin:0;min-height:44px;background:var(--v8-surface)}
+#club #gcSearch::placeholder{color:#b8c6d6}
+#club .gcFilters,#club .gcButtons{display:flex;flex-wrap:wrap;gap:6px}
+#club .gcFilters button,#club .gcButtons button,#club [data-do=gcBack]{margin:0;min-height:44px;font:700 17px/1.1 var(--v8-heading);text-transform:uppercase}
+#club .gcFilters button{flex:1 1 auto}
+#club .gcSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+#club .gcRows details{border:1px solid #33465e;margin-bottom:12px;background:var(--v8-surface)}
+#club .gcRows summary{background:#142940;cursor:pointer;padding:12px;font:700 20px/1 var(--v8-heading);text-transform:uppercase;color:white}
+#club .gameRow{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(70px,auto);align-items:center;gap:10px;width:100%;margin:0;padding:8px 9px;text-align:left;line-height:1.25;background:transparent;border:0;border-top:1px solid #304258;border-left:4px solid transparent;border-radius:0;overflow-wrap:anywhere}
+#club .gameRow:hover{background:#1b324d}
+#club .gameRow.selected{border-left-color:var(--v8-gold);background:#23364c}
+#club .gameRow img{width:40px;height:44px;object-fit:contain}
+#club .gameRow small{display:block;color:#bac8d8;text-transform:none;font:500 12px/1.4 "Lions Inter",sans-serif;margin-top:3px}
+#club .gameRow>span:last-child{text-align:right;color:var(--v8-gold);font:700 16px/1 var(--v8-heading);text-transform:uppercase}
+#club .gameRow>span:last-child small{font:700 19px/1.1 var(--v8-heading);color:white}
+#club .gcDetail{min-width:0;position:sticky;top:12px}
+#club .gcDetail:has(form){position:static}
+#club .gcPanel .gd-match{--mark:clamp(70px,24cqi,130px);padding:14px 6px}
+#club .gcPanel p{margin:6px 0}
+#club .gcButtons{margin:16px 0 10px}
+#club .gcButtons button{flex:1 1 44%}
+#club .gcButtons .gold{flex-basis:100%}
+#club .gcSave{font-size:13px;color:#c2d0e0}
+#club .gc [data-do=gcBack]{display:none}
+#club .gc .quick label{display:block}
+#club .gc .quick input{width:100%;display:block}
+@media(max-width:1100px){
+ #club .gcSplit{gap:10px}
+ #club .gameRow{grid-template-columns:32px minmax(0,1fr);gap:4px 8px;padding:7px 8px}
+ #club .gameRow img{width:32px}
+ #club .gameRow>span:last-child{grid-column:2;text-align:left;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ #club .gameRow>span:last-child small{margin:0}
+}
+@media(max-width:729px){
+ #club .gcSplit{display:block}
+ #club .gc .ccHero{display:flex;padding:12px;gap:6px}
+ #club .gc .ccHero h1{font-size:28px}
+ #club .gc .ccHero select{max-width:45%}
+ #club .gcFilters button{flex:1 1 42%;padding:8px}
+ #club .gc:not(.gcOpen) .gcDetail,#club .gcOpen :is(.gcRows,.gcTools){display:none}
+ #club .gc [data-do=gcBack]{display:block;margin:10px 0}
+ #club .gcDetail{position:static}
+}
+@media(max-height:700px){#club .gcDetail{position:static}}
+#club .gcPanel section:not(.gd-match){padding:12px;border:1px solid #34455a;background:var(--v8-surface);min-width:0}
+#club .gcDetail article{padding:0;border:none;background:none}
+#club .gcPanel h3{font-size:21px;margin:0 0 8px}
+#club .gcInfo{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:14px 0}
+#club .gcPanel dl{margin:0;font-size:13px}
+#club .gcPanel dl div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid #293c50}
+#club .gcPanel dd{margin:0;text-align:right;color:white}
+#club .gcPanel dt{color:#bfcddd}
+#club .gcSave button{margin:8px 0 0;color:var(--v8-gold);min-height:44px}
+#club .gcPanel .gcMeta{text-align:center;background:#101e30;padding:10px;margin:0}
+#club .gcPanel .gd-teams h2:after{display:block;font:700 12px "Lions Inter",sans-serif;color:#c7d4e5;margin-top:4px}
+#club .gcPanel[data-side=home] h2:first-of-type:after,#club .gcPanel[data-side=away] h2:last-of-type:after{content:"Home"}
+#club .gcPanel[data-side=away] h2:first-of-type:after,#club .gcPanel[data-side=home] h2:last-of-type:after{content:"Away"}
+#club .gcPanel .gd-teams h2{min-width:0;overflow-wrap:anywhere;text-align:center}
+#club #gcStatus{display:none}
+@media(min-width:1150px){
+ #club .gcTools{flex-direction:row-reverse;align-items:center}
+ #club .gcFilters button{font-size:16px;padding:7px}
+ #club .gcFilters{flex:1}
+ #club #gcSearch{width:22%}
+ #club .gcSplit{grid-template-columns:minmax(0,37fr) minmax(0,63fr)}
+ #club .gcButtons button,#club .gcButtons .gold{flex:1 1 auto}
+ #club .gcEvidence dl{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+}
+@media(min-width:730px) and (max-width:1149px){
+ #club .gcTools{flex-direction:column-reverse}
+ #club .gcFilters button{font-size:15px;padding:6px}
+ #club .gcPanel dl div{flex-wrap:wrap;gap:3px}
+}
+@media(max-width:729px){
+ #club .gcFilters{display:none}
+ #club .gc .ccHero:after{display:none}
+ #club #gcStatus{display:block;width:100%;margin:0;min-height:44px}
+ #club .gcInfo{grid-template-columns:1fr}
+ #club .gcSave{grid-row:1}
+ #club .gcButtons .gold{flex-basis:100%}
+}
+
+/* Command Center and staff entry */
+#adminAuthModal{background:#020913de;overflow:auto;padding:16px}
+#adminAuthModal .admin-auth-card{background:#101e30;color:white;border:1px solid #34455a;border-top:4px solid #d6a151;border-radius:4px;width:min(430px,100%);padding:26px;font:500 15px/1.5 "Lions Inter",sans-serif;margin:auto}
+#adminAuthModal .mini-head{display:flex;align-items:start;flex-direction:column-reverse}
+#adminAuthModal h3{font:800 36px/1 "Lions Barlow Condensed",sans-serif;text-transform:uppercase;color:white;margin:0}
+#adminAuthModal .player-meta,#adminAuthModal label{color:#dce5ed;font-size:14px}
+#adminAuthModal #adminAuthModeLabel{color:#d6a151;text-transform:uppercase;letter-spacing:2px;font-weight:700}
+#adminAuthModal input,#adminAuthModal button{background:#03162d;color:white;border:1px solid #71839a;border-radius:3px;min-height:46px;font:600 16px "Lions Inter",sans-serif}
+#adminAuthModal input{display:block;width:100%;margin:5px 0 16px}
+#adminAuthModal #adminAuthSubmitBtn{background:#d6a151;color:#03162d}
+#adminAuthModal :focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
+#club .workspace{padding-bottom:calc(22px + env(safe-area-inset-bottom));outline:none}
+#club aside small{color:var(--v8-gold);border-bottom:1px solid #826639;padding-bottom:4px}
+#club aside button,#club .cc button{font:700 17px/1.1 var(--v8-heading);text-transform:uppercase;min-height:44px}
+#club aside button{margin:0}
+#club .ccMenu,#club aside .ccClose{display:none}
+#club.more aside .ccClose{display:block;color:var(--v8-gold)}
+#club .cc,#club .cc .columns,#club .ccQuick,#club .ccButtons{display:grid;gap:14px}
+#club .cc{margin-top:12px}
+#club .ccHero{display:flex;align-items:center;justify-content:space-between;padding:20px;background:#191d21;position:relative;isolation:isolate}
+#club .ccHero:before,#club .ccHero:after{content:"";position:absolute;inset:0;z-index:-1}
+#club .ccHero:before{background:#d6a151;mask:url("/staff27/cloud-mask.png") center/cover;opacity:.65}
+#club .ccHero:after{background:url("/r15/assets/branding/2027/lions-head.svg") 75% 34%/180px auto no-repeat;opacity:.38}
+#club .ccHero h1{margin:0;font-size:clamp(38px,4vw,64px)}
+#club .ccHero div{text-align:right;font:800 24px/1 var(--v8-heading);text-transform:uppercase}
+#club .ccHero small{display:block;font:700 16px var(--v8-heading);color:#ffcc78}
+#club .ccQuick,#club .cc .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#club .ccQuick button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px}
+#club .ccQuick svg{fill:none;stroke:var(--v8-gold);stroke-width:1.6;width:25px;height:25px}
+#club .cc button{margin:0;border-color:#657589;padding:8px}
+#club .cc button:hover{border-color:var(--v8-gold)}
+#club .cc article{padding:14px;border-color:#374960}
+#club .cc h3{margin-bottom:10px}
+#club .cc p{margin:8px 0}
+#club .ccGame{display:flex;flex-direction:column}
+#club .ccGame p{text-align:center;margin-bottom:12px}
+#club .ccGame .gd-status{display:none}
+#club .ccGame .gd-match{padding:12px 4px;flex:1}
+#club .ccButtons{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin-top:auto}
+#club .ccItems>div{display:grid;grid-template-columns:52px 1fr auto;align-items:center;border-top:1px solid #364456;padding:6px 0;gap:8px}
+#club .ccItems small,#club .ccShared{color:#efbd6e}
+#club .ccItems time{font-size:12px;color:#c4d1e0}
+#club .cc article>button{margin:3px 5px 0 0}
+@media(max-width:1180px){
+ #club .ccButtons{grid-template-columns:1fr 1fr}
+ #club .ccButtons button:first-child{grid-column:1/-1}
+ #club .ccButtons button:nth-child(2):last-child{grid-column:1/-1}
+ #club .ccQuick button{flex-direction:column;gap:4px}
+}
+@media(max-width:1000px){
+ #club .workspace>header{padding:calc(8px + env(safe-area-inset-top)) 0 8px;justify-content:start;gap:6px}
+ #club .workspace>header span{margin-left:auto}
+ #club .workspace>header b{font:700 17px var(--v8-heading);color:white}
+ #club .ccMenu{display:block;color:var(--v8-gold);font-size:22px}
+ #club.more aside{inset:0 auto 0 0;padding-top:env(safe-area-inset-top);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+@media(max-width:729px){
+ #club .ccQuick,#club .cc .metrics{grid-template-columns:1fr 1fr;gap:8px}
+ #club .ccHero{display:block;padding:14px}
+ #club .ccHero:after{background-position:right center;background-size:110px}
+ #club .ccHero h1{font-size:clamp(30px,9vw,42px);padding:0;border:0}
+ #club .ccHero div{display:flex;gap:12px;align-items:center;font-size:17px;margin-top:8px}
+ #club .cc .metrics>div:nth-child(odd){border:0}
+ #club .cc .metrics strong{font-size:32px}
+ #club .cc article{padding:10px}
+ #club .ccCrumb{display:none}
+ #club .workspace>header span{max-width:80px;text-align:right}
+ #club .cc .columns,#club .cc{gap:10px}
+}
+
+/* Clubhouse Finance V2 */
+
+#club #fin{
+ --edge:1px solid #304356;--gold:#d6a151;--muted:#a9b8c8;
+ padding-top:0;color:#f4f1ea;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+ & :is(input,select,button,textarea){min-width:0;min-height:44px;margin:0;padding:9px;border-radius:2px}
+ & :is(input,select,textarea){background:#0b1b2d;border:var(--edge);color:white}
+ & button:not(.gold){background:#0b1b2d}
+ & button:hover{border-color:var(--gold)}
+ & .fHead,& .fLine,& .fActions,& .fTabs,& .fProgress,& .fNotice,& .fFilters,& .fFoot,& .fSave{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ & .fHead h2,& h3,& h4,& summary{font:800 25px/1.12 var(--v8-heading);margin:0;text-transform:uppercase;color:#f4f1ea}
+ & .fHead h2{border-left:5px solid var(--gold);padding-left:12px;font-size:44px}
+ & .fActions,& .fNotice span+button{margin-left:auto}
+ & .fTabs{margin:14px 0 4px;border-bottom:var(--edge);gap:20px}
+ & .fTabs button,& .fNotice button,& button.link{border:none;background:none;padding:0}
+ & .fTabs button{font:700 19px var(--v8-heading);color:var(--muted);text-transform:uppercase;border-bottom:3px solid transparent}
+ & .fTabs .chosen{color:var(--gold);border-color:var(--gold)}
+ & .fNotice,& p,& small{color:var(--muted);font-size:13px;margin:5px 0;text-transform:none}
+ & .fNotice button,& .link,& .fNumber{color:var(--gold)}
+ & .fMetrics,& .fGrid,& .fCounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 16px}
+ & .fGrid{grid-template-columns:1.25fr 1fr}
+ & article,& .fMetrics button{border:var(--edge);background:#101e30;padding:18px;min-width:0}
+ & .fMetrics button{text-align:left;background:#0b1b2d}
+ & .fMetrics span,& .fLabels{font:700 18px var(--v8-heading);text-transform:uppercase;color:var(--muted)}
+ & .fBig,& .fMetrics b,& .fCounts b{display:block;font:800 clamp(30px,3vw,48px)/1.15 var(--v8-heading);margin-top:6px}
+ & .fBig{color:var(--gold)}
+ & .fProgress{flex-wrap:nowrap;margin:12px 0}
+ & progress{flex:1;min-width:0;width:100%;height:10px;border:none;background:#24374e;accent-color:var(--gold)}
+ & progress::-webkit-progress-bar{background:#24374e}
+ & progress::-webkit-progress-value{background:var(--gold)}
+ & .fCounts{text-align:center;gap:4px;color:var(--muted);font-size:12px}
+ & .fCounts b{color:white;font-size:30px}
+ & .fLine,& .fAllocation,& .fRecent,& .fFee,& .fPlayer,& .fTx{width:100%;justify-content:space-between;border:none;border-bottom:var(--edge);padding:10px 0;margin:0}
+ & .fLine b{text-align:right}
+ & .fAllocation,& .fRecent,& .fFee,& .fPlayer,& .fTx{display:grid;align-items:center;gap:10px;text-align:left;grid-template-columns:1fr 1fr auto;background:none}
+ & .fRecent,& .fPlayer,& .fTx{background:transparent!important}
+ & .fRecent:hover,& .fPlayer:hover,& .fTx:hover{background:#192b40!important}
+ & .fAllocation{grid-template-columns:1fr 1fr minmax(78px,auto)}
+ & .fAllocation b{text-align:right}
+ & .fPlayer{grid-template-columns:2fr repeat(4,1fr) 1.3fr .8fr}
+ & .fTx{grid-template-columns:1fr 1.2fr 1.4fr 1.5fr 1fr 1fr}
+ & .fLabels{font-size:16px}
+ & .fStatus{color:var(--gold)}
+ & [data-status="Paid in full"]{color:#a6dcc2}
+ & [data-status=Unpaid],& [role=alert]{color:#f1a6a2}
+ & [aria-invalid=true]{border-color:#ff8383}
+ & .fNumber{display:inline-block;min-width:24px;font:800 21px var(--v8-heading)}
+ & label{display:block;font-size:13px;font-weight:600}
+ & label :is(input,select,textarea){width:100%;display:block;margin-top:5px}
+ & input[type=checkbox]{width:44px;accent-color:var(--gold);margin:0}
+ & textarea{min-height:112px}
+ & .fFilters{margin:12px 0;align-items:end}
+ & .fFilters label{min-width:0;flex:1 1 125px}
+ & .fPlan{align-items:start;grid-template-columns:1.45fr 1fr}
+ & .fCosts{grid-column:1;grid-row:1/3}
+ & .fCalc{grid-column:2}
+ & .fFee{grid-template-columns:1.3fr 1fr .75fr 1fr}
+ & .fFee button{text-align:left}
+ & .fFee b{text-align:right}
+ & .fParticipation details{max-height:360px;overflow:auto}
+ & summary{cursor:pointer;min-height:44px}
+ & .fSave,& .fFoot{position:sticky;bottom:0;background:#0b1b2d;justify-content:flex-end;padding:12px;border-top:var(--edge)}
+ & .fFoot [role=alert]:not(:empty){width:100%}
+ & .fOverlay{position:fixed;inset:0;background:#020a16af;z-index:10;display:flex;justify-content:flex-end}
+ & .fSheet{background:#101e30;width:min(480px,100%);height:100dvh;display:flex;flex-direction:column;border-left:var(--edge)}
+ & .fSheet>.fLine,& .fBody{padding:18px}
+ & .fBody{overflow:auto;overscroll-behavior:contain;flex:1}
+ & .fBody :is(label,h4,button){margin:8px 4px 8px 0}
+ & .fBody .fNumber{font-size:42px}
+ & .fPreview{padding:12px;background:#0b1b2d}
+ & .fFoot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+ & .fDate,& .fMobile,& .fPlayer small,& .fFee small,& .fMenu{display:none}
+}
+#club:has(.fOverlay){overflow:hidden}
+@media(max-width:1180px){
+ #club #fin .fPlan{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #club #fin .fCosts{grid-area:1/1/2/3}
+ #club #fin .fCalc{grid-column:1}
+ #club #fin .fWide{display:none}
+ #club #fin .fPlayer,#club #fin .fTx{grid-template-columns:1.6fr repeat(3,1fr) 1.2fr}
+ #club #fin .fMetrics button{padding:12px}
+}
+@media(max-width:1024px){
+
+
+
+ #club #fin .fMenu{display:block;min-width:44px}
+ #club #fin .fHead h2{font-size:32px}
+ #club #fin .fActions button{font-size:12px;padding:7px}
+ #club #fin .fGrid{gap:10px}
+}
+@media(max-width:760px){
+ #club #fin .fGrid{grid-template-columns:minmax(0,1fr)}
+ #club #fin .fCosts{grid-area:auto}
+ #club #fin .fMetrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+@media(max-width:640px){
+ #club #fin{padding-top:12px}
+ #club #fin article{padding:12px}
+ #club #fin .fActions,#club #fin .fCsv,#club #fin .fLabels,#club #fin .fFee input,#club #fin .fFee span{display:none}
+ #club #fin .fHead{gap:6px;justify-content:space-between}
+ #club #fin .fHead h2{font-size:28px;margin-right:auto;padding-left:6px}
+ #club #fin .fHead select{max-width:44%}
+ #club #fin .fTabs{justify-content:space-between;gap:3px;flex-wrap:nowrap}
+ #club #fin .fTabs button{font-size:clamp(13px,3.9vw,17px)}
+ #club #fin .fMetrics button{padding:10px}
+ #club #fin .fMetrics span{font-size:16px}
+ #club #fin .fFee,#club #fin .fPlayer,#club #fin .fTx{grid-template-columns:1fr auto;gap:3px;padding:10px 0}
+ #club #fin .fPlayer span:nth-child(2),#club #fin .fPlayer span:nth-child(3),#club #fin .fTx span:first-child{display:none}
+ #club #fin .fPlayer small,#club #fin .fFee small,#club #fin .fDate{display:block}
+ #club #fin .fPlayer small{grid-column:1;grid-row:2}
+ #club #fin .fPlayer .fStatus{grid-column:2;grid-row:2;text-align:right}
+ #club #fin .fTx span:nth-child(3){grid-row:1;grid-column:1}
+ #club #fin .fTx b{grid-row:1;grid-column:2;text-align:right}
+ #club #fin .fDate{background:#0b1b2d;padding:8px}
+ #club #fin .fMobile,#club #fin .fSave{position:fixed;inset:auto 0 0;display:flex;gap:6px;justify-content:center;background:#03162d;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:4}
+ #club #fin .fMobile button,#club #fin .fSave button{flex:1}
+ #club #fin .fFoot{gap:4px;padding-inline:6px}
+ #club #fin .fFoot button{padding:5px;font-size:12px}
+ #club #fin .fSheet{width:100%}
+ #club #fin .fFilters label:has(input[type=search]){flex-basis:100%}
+}
+
+#club aside .finCloseMenu{display:none}
+#club.more:has(#fin) aside .finCloseMenu{display:block;min-height:44px}
+#club #fin .fSheet .fBody{min-height:0}
+#club #fin .fSheet .fFoot{max-height:40dvh;overflow:auto}
+#club #fin .fFee input{width:100%}
+#club #fin .fNotice{min-height:44px}
+#club #fin :is(input,button,textarea,select){scroll-margin-block:80px}
+@media(max-width:640px){
+ #club #fin .fBody :is(input,select,textarea){font-size:16px}
+ #club #fin .fHead select{font-size:13px}
+}
+
+@media(min-width:1181px){
+ #club #fin .fLedger{display:grid;grid-template-columns:minmax(0,1fr) 134px;align-items:center;border-bottom:var(--edge)}
+ #club #fin .fLedger .fPlayer{grid-template-columns:2fr repeat(4,1fr) 1.3fr;border:none}
+ #club #fin .fPlayer.fLabels{grid-template-columns:2fr repeat(4,1fr) 1.3fr 124px}
+}
+
+#club #fin{
+ & .fMenu{display:none}
+ & .fHead{margin:14px 0}
+ & .fMetrics button:first-child b,& .fCalc .fBig{color:var(--gold)}
+ & .fGrid article h3,& .fBody h4{padding-bottom:10px;margin:6px 0 12px;border-bottom:var(--edge)}
+ & progress{accent-color:#d6a151;max-width:100%;width:100%}
+ & .fSteps,& .fCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+ & .fCards section{display:flex;flex-direction:column;background:#f4f1ea;color:#081627;border-radius:5px;padding:14px;gap:6px}
+ & .fCards .fIdentity{display:flex;gap:10px;align-items:center;text-align:left;padding:0;background:transparent;border:none;color:#061527;font:800 22px/1 var(--v8-heading);text-transform:uppercase}
+ & .fCards .fNumber{align-self:stretch;display:grid;place-items:center;background:#06172c;color:var(--gold);padding:8px;font-size:30px}
+ & .fCards .fLine{padding:6px 0;border-color:#cac6be}
+ & .fCards .fLine b{color:#06172c}
+ & .fCards button:last-child{margin-top:auto}
+ & .fCards .fStatus{background:#132741;padding:4px 8px;align-self:start}
+ & .fWizard{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:start}
+ & .fCalc{margin-top:6px}
+ & .fCalc button{margin:2px}
+ & .fWizard :is(input,select,textarea){max-width:100%;width:100%}
+ & .fWizard [type=checkbox]{width:19px;min-height:18px;accent-color:var(--gold)}
+ & .fWizard label{display:block;min-width:0}
+ & .fPerson:not([hidden]),& .fSource{display:grid;align-items:center;gap:8px;grid-template-columns:1.35fr 1fr 1fr auto;padding:8px 0;border-bottom:var(--edge)}
+ & .fSource{grid-template-columns:1.4fr 1fr auto}
+ & .fPerson>*{min-width:0}
+ & .fOverlay{justify-content:center;align-items:center}
+ & .fSheet{width:min(760px,100%);height:auto;max-height:94dvh;border:var(--edge);border-radius:6px;box-shadow:0 10px 50px #0006}
+ & .fSheet[data-entry] .fBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 15px;align-items:end}
+ & .fBody :is(.fPreview,p){grid-column:1/-1}
+ & .fBody :is(label,select,input){min-width:0;max-width:100%}
+ & .fPreview{background:#071729;padding:12px;border-left:3px solid var(--gold)}
+ & .fSheet [hidden]{display:none}
+ & .fWizard [aria-invalid=true]{outline:2px solid coral}
+}
+@media(max-width:1100px){
+ #club #fin .fCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #club #fin .fWizard{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:680px){
+ #club #fin .fMain{padding-bottom:145px}
+ #club #fin .fSteps,#club #fin .fTabs,#club #fin .fPerson:not([hidden]),#club #fin .fSource{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #club #fin .fSave{flex-wrap:wrap}
+ #club #fin .fSheet[data-entry] .fBody,#club #fin .fCards{display:block}
+ #club #fin .fCards section{margin:10px 0}
+ #club #fin .fSheet{max-height:100dvh}
+ #club #fin .fWizard .fFee :is(input,span){display:block}
+ #club #fin .fWizard .fFee small{display:none}
+ #club #fin .fFee{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #club #fin .fBody label{display:block}
+ #club #fin .fWizard article{padding:10px}
+ #club #fin .fActions{display:flex;flex-wrap:wrap;margin-left:0}
+ #club #fin .fActions button{flex:1;font-size:12px}
+ #club #fin .fMobile{display:none}
+ #club #fin .fCsv{display:block}
+ #club #fin .fSave{bottom:64px;position:sticky}
+}
+
+#club #fin .fWizard .fPerson label{display:flex;align-items:center;gap:6px}
+#club #fin .fPerson input[type=checkbox]{flex:none}
+#club #fin .fSheet[data-entry] .fBody label :is(input,select){display:block;width:100%;margin:4px 0}
+#club #fin .fWizard .fCalc button{padding:7px}
+#club #fin .fCards .fIdentity .fNumber{min-width:44px}
+#club #fin .fWizard .fAllocation{grid-template-columns:1fr minmax(24px,1fr) auto}
+@media(max-width:680px){
+ #club #fin .fSave{position:static}
+ #club #fin .fTabs button{font-size:16px}
+ #club #fin .fCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #club #fin .fCards section{padding:8px;font-size:12px}
+ #club #fin .fCards .fIdentity{font-size:17px;gap:4px}
+ #club #fin .fCards button{font-size:12px;padding:5px}
+ #club #fin .fCards .fIdentity .fNumber{font-size:21px;min-width:30px;padding:3px}
+ #club #fin .fCards .fLine{gap:3px}
+}
+@media(max-width:365px){#club #fin .fCards{grid-template-columns:1fr}}
+
+#club{--v8-heading:'Arial Narrow',system-ui;--v8-gold:#d6a151;--v8-deep:#071423;--v8-cream:#faf7ee;--v8-navy:#03162d}
+#club,#club *{box-sizing:border-box}#club .workspace{margin-top:0}#club #season27{margin:24px auto;max-height:none;max-width:100%;width:100%;overflow-wrap:anywhere;background:#10253a;color:#faf7ee;border-top:4px solid #d6a151}
+#club #season27 h2{color:white}#club #season27 button.alt{color:#03162d}#club #season27 label{color:white}#club #season27 button{min-height:44px}
+#club #season27 .line{border-color:#365065}#club #season27 :is(select,input){background:#03162d;color:white}
+#club .cc article p{color:#f4f1ea}#club .cc article{padding:20px}
+
+#club .controlRoom{max-width:960px;margin:1rem auto;padding:clamp(12px,3vw,32px);min-width:0}
+#club .controlRoom :is(h1,h2){font:800 clamp(18px,3vw,27px)/1.1 system-ui;color:#fffcf5;letter-spacing:-.02em;margin:8px 0 16px;overflow-wrap:anywhere}
+#club .controlRoom h2{font-size:19px}
+#club .controlRoom :is(.actions,.cards){display:flex;flex-wrap:wrap;gap:10px}
+#club .controlRoom .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));margin-top:20px}
+#club .controlRoom :is(article,form){min-width:0;border-top:3px solid #d6a151;background:#10253a;border-radius:8px;padding:18px;overflow-wrap:anywhere}
+#club .controlRoom form{grid-column:1/-1}
+#club .controlRoom label{display:block;margin:12px 0;color:white}
+#club .controlRoom :is(input,select){display:block;box-sizing:border-box;width:100%;min-height:44px;background:#03162d;border:1px solid #5c7792;color:white;padding:9px;font-size:16px}
+#club .controlRoom button{min-height:44px;margin:3px 4px 3px 0;padding:10px 14px;background:#173957;border:1px solid #507598;color:white;border-radius:6px;font-weight:700;cursor:pointer}
+#club .controlRoom button:is(:hover,:focus-visible,.gold){background:#edbc65;color:#03162d}
+#club .controlRoom :is(small,[role=status]){color:#eabb6b}
+#club .workspace{min-width:0}

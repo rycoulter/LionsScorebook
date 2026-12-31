@@ -1,0 +1,109 @@
+#d04{--g:#d6a151;--n:#03162d;--line:#ffffff2b;--panel:#101e30;--deep:#080f1c;padding:0;border:0;margin:0;background:var(--deep);color:#f8f6f1;width:100%;height:100dvh;max-height:none;max-width:none;overflow:auto;font:14px/1.35 "Lions Inter",Arial,sans-serif;overscroll-behavior:contain;color-scheme:dark}
+#d04 *{box-sizing:border-box;min-width:0}
+#d04 main{display:block;width:min(96%,1520px);margin:auto;padding:0 0 20px}
+#d04 h1,#d04 h2,#d04 .brand{font:900 28px/1.1 "Lions Barlow Condensed",Impact,sans-serif;color:white;text-transform:uppercase;margin:0}
+#d04 main header h1{font-size:40px;margin-top:5px}
+#d04 small,#d04 b{font-size:12px;color:#ffca74;font-weight:750}
+#d04 small{text-transform:uppercase;letter-spacing:.13em;display:block}
+#d04 .brand{display:flex;align-items:center;gap:10px;height:62px;font-size:23px;background:var(--n);box-shadow:0 0 0 100vmax var(--n);clip-path:inset(0 -100vmax);margin-bottom:14px}
+#d04 .brand img{height:48px}
+#d04 .brand button{margin-left:auto;background:none;color:#ffca74;border:0}
+#d04 header,#d04 .line,#d04 .context{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+#d04 header{position:relative;background:linear-gradient(108deg,#3c3020,#0b1525 52%,#644721);isolation:isolate;padding:17px 20px;border:1px solid var(--line);overflow:hidden}
+#d04 header:before,#d04 header:after{content:"";position:absolute;inset:0;z-index:-1}
+#d04 header:before{background:var(--g);mask:url(../assets/backgrounds/v9-cloud-mask.png) center/cover;opacity:.6}
+#d04 header:after{background:url(../assets/branding/2027/lions-head.svg) 52% 35%/165px auto no-repeat;opacity:.45}
+#d04 header>div:last-child{display:flex;background:var(--n);padding:4px}
+#d04 section{background:var(--panel);padding:14px;border:1px solid var(--line);border-top:3px solid var(--g)}
+#d04 .context{margin:12px 0;justify-content:flex-start;border-top:1px solid var(--line);padding:9px 13px}
+#d04 .context b{margin-left:auto}
+#d04 #year{width:94px}
+#d04 #game{width:min(48%,630px)}
+#d04 .columns{display:grid;align-items:start;grid-template-columns:20% minmax(0,1fr) 24%;gap:14px}
+#d04 :is(button,select,input,textarea){border:1px solid var(--line);padding:8px;background:#071426;border-radius:3px;font:600 14px/1.25 "Lions Inter",Arial,sans-serif;color:white;min-height:39px;max-width:100%;width:100%;box-shadow:none;letter-spacing:normal;text-transform:none}
+#d04 button{cursor:pointer;width:auto}
+#d04 button:is(:hover,[aria-pressed=true]){border-color:var(--g);background:#1e2a3d}
+#d04 :is(header button[aria-pressed=true],[data-a=add],[data-a=png]){background:var(--g);color:var(--n);font-weight:750}
+#d04 :focus-visible{outline:3px solid #81bbff;outline-offset:1px}
+#d04 label{display:block;font:500 13px/1.4 "Lions Inter",sans-serif;color:#d0dbea;margin:7px 0 0}
+#d04 .line label{flex:1}
+#d04 .line label+label:last-child:has(#size){flex:0 0 27%}
+#d04 .line :is(button,select){flex:auto}
+#d04 .line h2{margin-right:auto}
+#d04 .artwork .line button,#d04 [data-a=add]{flex:0 0 auto}
+#d04 #filter{margin:10px 0}
+#d04 #tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:680px;overflow:auto;align-content:start}
+#d04 .tile{position:relative}
+#d04 .tile button:first-child{width:100%;padding:5px;text-align:left;font-size:12px;height:100%;display:flex;flex-direction:column;gap:4px}
+#d04 canvas{width:100%;height:auto;display:block}
+#d04 .tile button+button{position:absolute;top:3px;right:3px;min-height:30px;width:30px;padding:0;font-size:21px;color:#ffca74;background:#03162dee}
+#d04 button:disabled{opacity:.65;cursor:default}
+#d04 .stage{width:fit-content;position:relative;margin:15px auto;max-width:100%}
+#d04 #art{width:auto;max-width:100%;max-height:65vh;touch-action:none;cursor:move;object-fit:contain}
+#d04 .bounds{position:absolute;pointer-events:none;border:1px dashed #ffffffb0;box-shadow:0 0 0 1px #0005}
+#d04 .cx:after,#d04 .cy:before{content:"";position:absolute;pointer-events:none;background:#81bbff}
+#d04 .cx:after{inset:0 50% 0 auto;width:2px}
+#d04 .cy:before{inset:50% 0 auto;height:2px}
+#d04 #layers{position:relative;max-height:146px;overflow:auto;margin:9px 0}
+#d04 #layers div{display:flex;align-items:center;background:#09192c;margin-bottom:3px}
+#d04 #layers button{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:33px;border-color:transparent}
+#d04 #layers button:before{content:"T";margin-right:10px;color:#c8d4df}
+#d04 #layers button[aria-pressed=true]{border-color:var(--g)}
+#d04 input[type=checkbox]{height:18px;width:18px;min-height:0;accent-color:var(--g);margin:0 7px}
+#d04 .palette{gap:4px;margin:6px 0}
+#d04 .palette button{width:24px;min-height:24px;flex:none;border-radius:50%;padding:0;border:1px solid #afbdce}
+#d04 #color{width:38px;padding:3px}
+#d04 #hex{width:80px;font-size:13px}
+#d04 #fields .line{margin:4px 0}
+#d04 #xy,#d04 p,#d04 footer{font-size:13px;color:#c6d3e2}
+#d04 :is([data-a=center],[data-a=reset],[data-a=clear],[data-a=restore]){color:#ffca74;border:none;background:none;padding:3px;font-size:12px}
+#d04 :is([data-a=png],[data-a=zip],[data-a=remove]){width:100%;margin-top:7px;min-height:44px}
+#d04 [role=status]{color:#ffca74;overflow-wrap:anywhere}
+#d04 footer{text-align:center;padding:18px 0}
+#d04 input[type=range]{accent-color:var(--g);padding:0}
+@media(max-width:1150px){#d04 .columns{grid-template-columns:200px minmax(0,1fr) 290px;gap:8px}#d04 section{padding:9px}#d04 section h2{font-size:23px}}
+@media(max-width:950px){
+ #d04 .columns{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ #d04 main{max-width:760px}
+ #d04 .gallery{display:grid;grid-template-columns:1fr 52%;align-items:center}
+ #d04 #count{display:none}
+ #d04 #tiles{display:flex;overflow-x:auto;grid-column:1/-1;padding:4px 0}
+ #d04 .tile{flex:0 0 114px}
+ #d04 .tile button+button{width:36px;min-height:36px}
+ #d04 #game{flex:auto;width:55%}
+ #d04 main header h1{font-size:32px}
+ #d04 header{padding:12px}
+ #d04 header>div:last-child{width:100%}
+ #d04 header button{flex:1}
+ #d04 button,#d04 select,#d04 textarea{min-height:44px}
+ #d04 #layers button{min-height:40px}
+ #d04 .artwork .line button,#d04 header button{font-size:12px;padding:6px}
+ #d04 .artwork .line{gap:4px}
+ #d04 .artwork h2{font-size:21px}
+ #d04 .palette button{width:30px;min-height:30px}
+ #d04 .brand{height:52px;font-size:20px}
+ #d04 .brand img{height:40px}
+ #d04 .brand button{font-size:12px}
+ #d04 #layers{max-height:164px}
+}
+
+
+#d04 .game-facts{display:grid;gap:3px;overflow-wrap:anywhere}
+#d04 .game-facts strong{display:none}
+#d04 .game-facts span{color:#d9e2f0;font-size:13px;text-transform:capitalize}
+#d04 .sizes{display:flex;gap:6px}
+#d04 .tile button:first-child{padding-bottom:39px}
+#d04 .tile button+button{top:auto;bottom:3px;right:4px}
+#d04 #copy::placeholder{color:#aabed2;opacity:1}
+@media(max-width:950px){
+ #d04 header:after{display:none}
+ #d04 #game{width:100%;flex:0 0 100%}
+ #d04 .game-facts{width:100%}
+ #d04 .game-facts strong.long{display:block}
+ #d04 .tile canvas{aspect-ratio:3/2;object-fit:contain}
+ #d04 #game{font-size:13px}
+ #d04 .context b{margin-left:0}
+ #d04 .artwork .line .sizes{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:5px}
+ #d04 .tile button:first-child{padding-bottom:45px}
+ #d04 .tile button+button{width:40px;min-height:40px}
+}

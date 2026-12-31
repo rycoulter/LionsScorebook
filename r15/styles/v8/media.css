@@ -1,0 +1,94 @@
+body:has(#highlightsView.mt-public.is-visible){background:#080f1c}
+body:has(#highlightsView.mt-public.is-visible)::before{content:none}
+body:has(#publicMedia dialog[open]){overflow:hidden}
+#highlightsView.mt-public{width:100%;max-width:none;padding:0;margin:0}
+#highlightsView.mt-public > :not(#publicMedia),#publicMedia [hidden]{display:none!important}
+#publicMedia {
+  --edge:1px solid var(--v8-line);
+  background:var(--v8-deep);
+  overflow-wrap:anywhere;
+  & .v8-wrap{padding-block:28px calc(48px + env(safe-area-inset-bottom))}
+  & :where(h1,h2,h3,.mt-kicker){margin:0;color:inherit;font:800 32px/1 var(--v8-heading);letter-spacing:normal;text-transform:uppercase}
+  & .mt-head,.mt-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  & .mt-head{margin-bottom:20px;padding-bottom:16px;border-bottom:var(--edge)}
+  & h1{margin-right:auto;border-left:4px solid var(--v8-gold);padding-left:14px;font-size:clamp(40px,4.5vw,64px)}
+  & :is(button,input,select,summary){width:auto;min-width:44px;min-height:44px;border:var(--edge);border-radius:2px;box-shadow:none;background:var(--v8-surface);color:white;font:600 14px var(--v8-body);padding:8px 14px}
+  & :is(button,summary,select){cursor:pointer}
+  & :focus-visible{outline:3px solid var(--v8-gold);outline-offset:2px}
+  & details{display:contents}
+  & summary{display:flex;align-items:center;gap:6px}
+  & summary::-webkit-details-marker{display:none}
+  & summary::after{content:"+";font-size:18px}
+  & details[open] summary::after{content:"−"}
+  & details:not([open]) .mt-tools{display:none}
+  & .mt-tools{flex:1 0 100%;display:flex;gap:8px;flex-wrap:wrap}
+  & .mt-tools input{flex:1}
+  & .mt-tools input::placeholder{color:var(--v8-muted)}
+  & .mt-tools button{color:var(--v8-gold)}
+  & [data-clip]{display:flex;flex-direction:column;align-items:stretch;text-align:left;white-space:normal;min-width:0;width:100%;padding:0;overflow-wrap:anywhere;border-radius:0;letter-spacing:normal;text-transform:none}
+  & .mt-feature{display:grid;grid-template-columns:63.5% minmax(0,1fr);background:linear-gradient(120deg,var(--v8-surface),var(--v8-strip))}
+  & .mt-cover{position:relative;aspect-ratio:16/9;width:100%;background:var(--v8-navy);display:grid;place-items:center;align-self:center}
+  & .mt-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  & .mt-fallback img{width:55%;height:72%;margin:auto;opacity:.65}
+  & .mt-player:has(.mt-blocked){aspect-ratio:16/9;background:var(--v8-navy) url("../../assets/branding/2027/lions-head.svg") center/auto 58% no-repeat}
+  & .mt-blocked{display:none!important}
+  & .mt-play{display:grid;place-items:center;position:absolute;border-radius:50%;background:#041022b8;border:1px solid #ffffffad;width:clamp(50px,5vw,76px);aspect-ratio:1;font-size:24px;padding-left:4px}
+  & [data-clip]:is(:hover,:focus-visible) .mt-play{background:var(--v8-gold);color:var(--v8-navy)}
+  & .mt-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;min-width:0;padding:clamp(20px,2.2vw,36px)}
+  & .mt-copy>*{max-width:100%}
+  & .mt-kicker{font-size:25px;color:var(--v8-gold)}
+  & .mt-feature h2{font-size:clamp(38px,4vw,60px)}
+  & .mt-desc{font:400 16px/1.55 var(--v8-body)}
+  & time{color:#c0cfde;font:500 13px var(--v8-body)}
+  & .mt-action{background:var(--v8-gold);color:var(--v8-navy);min-height:46px;padding:12px 20px;display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:5px}
+  & section{margin-top:32px}
+  & section h2{display:flex;gap:12px;align-items:center;margin-bottom:15px}
+  & section h2::after{content:"";height:1px;background:var(--v8-line);flex:1}
+  & .mt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}
+  & .mt-card{background:transparent;border:0}
+  & .mt-card .mt-copy{padding:11px 0 0;gap:6px}
+  & .mt-card .mt-play{width:44px;font-size:16px}
+  & h3{font-size:27px}
+  & dialog{padding:0;width:min(920px,96vw);max-width:none;max-height:90dvh;background:var(--v8-strip);border:var(--edge);border-radius:4px;color:white;overscroll-behavior:contain;margin:auto}
+  & dialog::backdrop{background:var(--v8-backdrop)}
+  & .mt-bar{padding:8px 14px;flex-wrap:nowrap;justify-content:space-between}
+  & .mt-bar h2{font-size:26px;min-width:0}
+  & .mt-bar button{background:none;border:0;font-size:24px;padding:0}
+  & .highlight-video-frame{display:block;width:100%;height:auto;aspect-ratio:16/9;padding:0;border-radius:0}
+  & iframe{width:100%;height:100%;display:block;border:0}
+  & .mt-info{padding:14px 18px;color:#c0cfde;font-size:15px}
+  & .mt-info p{margin:0 0 6px}
+  & .mt-info a{display:inline-flex;align-items:center;min-height:44px;color:var(--v8-gold)}
+}
+@media(max-width:900px){
+  #publicMedia {
+    & .mt-feature{display:flex}
+    & .mt-feature .mt-copy{padding:16px;gap:10px}
+    & .mt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+    & .mt-card h3{font-size:23px}
+  }
+}
+@media(max-width:600px){
+  #publicMedia {
+    & .v8-wrap{padding-top:16px}
+    & .mt-head{gap:6px;margin-bottom:12px;padding-bottom:10px}
+    & h1{padding-left:8px;font-size:35px}
+    & :is(select,summary){font-size:13px;padding-inline:7px}
+    & .mt-tools>*{width:100%;flex:auto}
+    & .mt-feature .mt-copy{padding:14px 0 0}
+    & .mt-feature{background:none;border:0}
+    & .mt-feature h2{font-size:clamp(32px,9vw,42px)}
+    & .mt-kicker{font-size:20px}
+    & .mt-desc{font-size:15px}
+    & .mt-action{width:100%}
+    & section{margin-top:26px}
+    & section h2{font-size:26px}
+    & .mt-card h3{font-size:20px}
+    & .mt-card .mt-play{width:32px;font-size:13px}
+    & .mt-bar h2{font-size:21px}
+    & .mt-info{font-size:14px}
+  }
+}
+@media(max-width:359px){#publicMedia .mt-grid{grid-template-columns:minmax(0,1fr)}}
+
+#publicMedia .mt-fallback:after{content:"LIONS TV";position:absolute;bottom:4%;left:5%;color:white;font:800 20px var(--v8-heading)}

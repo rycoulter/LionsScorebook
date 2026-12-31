@@ -1,0 +1,106 @@
+/* Batting V2. Public tables only. */
+#statsView:is([data-public-tab="batting"],[data-public-tab="pitching"]) { min-width:0; }
+#statsView:is([data-public-tab="batting"],[data-public-tab="pitching"]) > :not(#publicStats) { display:none!important; }
+:is(#battingAnalytics,#pitchingAnalytics) { --rule:1px solid #a9b8c833; overflow-wrap:anywhere; }
+:is(#battingAnalytics,#pitchingAnalytics) :is(button,input,select) { background:var(--v8-surface); border:1px solid #435064; border-radius:3px; padding:10px 14px; font:inherit; color:inherit; min-height:44px; max-width:100%; color-scheme:dark; }
+:is(#battingAnalytics,#pitchingAnalytics) input:focus-visible { outline:var(--v8-focus); }
+:is(#battingAnalytics,#pitchingAnalytics) button:disabled { cursor:default; opacity:.7; }
+:is(#battingAnalytics,#pitchingAnalytics) .ba-title { display:block; font:700 30px/1 var(--v8-heading); border-left:5px solid var(--v8-gold); padding-left:12px; text-transform:uppercase; }
+:is(#battingAnalytics,#pitchingAnalytics) .ba-banner,:is(#battingAnalytics,#pitchingAnalytics) .ba-card { position:relative; isolation:isolate; overflow:hidden; display:grid; border:1px solid #435064; border-radius:5px; }
+.ba-banner { grid-template-columns:1.8fr repeat(6,1fr); align-items:center; min-height:110px; padding:20px; background:linear-gradient(110deg,#74532c,#142131 35%,#0b1b2c 75%); }
+.ba-banner::after,.ba-banner::before,.ba-card::before { content:""; position:absolute; inset:0; z-index:-1; }
+.ba-banner::after { background:url("../../assets/branding/2027/lions-head.svg") right -10px center/180px no-repeat; opacity:.19; }
+.ba-banner::before { background:repeating-linear-gradient(135deg,transparent 0 30px,#d6a15119 30px 42px,transparent 42px 62px); mask-image:linear-gradient(90deg,black,transparent 65%); }
+.ba-banner p { margin:6px 0 0; font-size:12px; color:#d4dce5; }
+.ba-banner > div + div { text-align:center; border-left:var(--rule); font-size:12px; }
+.ba-banner strong { display:block; font:700 43px/1 var(--v8-heading); color:var(--v8-gold); }
+.ba-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:16px 0 24px; }
+:is(#battingAnalytics,#pitchingAnalytics) .ba-card { align-content:start; text-align:left; padding:13px 15px; background:linear-gradient(125deg,#101e30 35%,#142234 65%,#77552c); }
+:is(#battingAnalytics,#pitchingAnalytics) .ba-card:hover:enabled { text-decoration:none; border-color:var(--v8-gold); }
+.ba-card::before { background:var(--v8-gold); mask:url("../../assets/backgrounds/stats-grain.png") center/cover; opacity:.24; }
+:is(#battingAnalytics,#pitchingAnalytics) .ba-card .ba-title { font-size:23px; }
+.ba-number { position:absolute; right:14px; top:28px; font:italic 800 76px/.9 var(--v8-heading); color:#101e30aa; -webkit-text-stroke:1.5px var(--v8-gold); z-index:-1; }
+.ba-value { font:700 45px/1 var(--v8-heading); margin:8px 0 4px; }
+.ba-name { font-weight:700; margin-bottom:10px; }
+.ba-rank { display:flex; justify-content:space-between; gap:6px; border-top:var(--rule); padding:7px 0; font-size:12px; background:#0b192b55; }
+.ba-line,.ba-group { display:flex; flex-wrap:wrap; align-items:center; gap:12px; min-width:0; }
+.ba-line label { display:flex; align-items:center; gap:8px; }
+.ba-line { justify-content:space-between; margin-bottom:12px; }
+.ba-group { gap:4px; }
+:is(#battingAnalytics,#pitchingAnalytics) .ba-outline { color:var(--v8-gold); border-color:var(--v8-gold); background:transparent; }
+:is(#battingAnalytics,#pitchingAnalytics) [data-preset] { min-width:110px; font:700 17px var(--v8-heading); }
+:is(#battingAnalytics,#pitchingAnalytics) [aria-pressed=true] { background:var(--v8-gold); color:var(--v8-deep); }
+:is(#battingAnalytics,#pitchingAnalytics) input { width:min(42%,520px); }
+:is(#battingAnalytics,#pitchingAnalytics) .ba-line > select { margin-left:auto; width:220px; }
+.ba-scroll { overflow:auto; max-height:70vh; border:1px solid #435064; border-radius:4px; scroll-padding-left:205px; }
+:is(#battingAnalytics,#pitchingAnalytics) table { border-collapse:separate; border-spacing:0; width:100%; font:14px/1.2 var(--v8-body); font-variant-numeric:tabular-nums; white-space:nowrap; }
+:is(#battingAnalytics,#pitchingAnalytics) :is(th,td) { text-align:right; padding:0 12px; border:0; border-bottom:var(--rule); background:transparent; color:inherit; height:40px; font-weight:inherit; }
+:is(#battingAnalytics,#pitchingAnalytics) :is(th,td):first-child { position:sticky; left:0; z-index:1; background:#132233; text-align:left; min-width:205px; }
+:is(#battingAnalytics,#pitchingAnalytics) thead th { position:sticky; top:0; background:var(--v8-surface); font:700 16px var(--v8-heading); z-index:2; }
+:is(#battingAnalytics,#pitchingAnalytics) thead th:first-child { z-index:3; }
+:is(#battingAnalytics,#pitchingAnalytics) table button { background:none; padding:0; color:inherit; border:0; min-height:40px; width:100%; text-align:inherit; }
+:is(#battingAnalytics,#pitchingAnalytics) tbody th button { font-weight:600; color:var(--v8-gold); }
+:is(#battingAnalytics,#pitchingAnalytics) tbody tr:nth-child(even) { background:#101c2b; }
+:is(#battingAnalytics,#pitchingAnalytics) tbody tr:nth-child(odd) { background:#0d1826; }
+:is(#battingAnalytics,#pitchingAnalytics) td.ba-active { background:#d6a1511a; }
+:is(#battingAnalytics,#pitchingAnalytics) thead th:not([aria-sort="none"]) { background:var(--v8-gold); color:var(--v8-deep); }
+:is(#battingAnalytics,#pitchingAnalytics) tfoot tr > :is(th,td),:is(#battingAnalytics,#pitchingAnalytics) tfoot tr > :first-child,:is(#battingAnalytics,#pitchingAnalytics) tfoot td.ba-active { background:#463a28; font-weight:700; }
+:is(#battingAnalytics,#pitchingAnalytics) dialog { width:min(520px,92vw); max-height:80dvh; overflow:auto; background:var(--v8-surface); color:white; border:var(--rule); }
+:is(#battingAnalytics,#pitchingAnalytics) dialog form { float:right; }
+:is(#battingAnalytics,#pitchingAnalytics) dt { font-weight:700; color:var(--v8-gold); }
+:is(#battingAnalytics,#pitchingAnalytics) dd { margin:4px 0 12px; }
+@media(max-width:1050px) {
+  .ba-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ba-banner { grid-template-columns:repeat(6,1fr); gap:12px 0; }
+  .ba-banner > div:first-child { grid-column:1/-1; }
+  :is(#battingAnalytics,#pitchingAnalytics) input { flex:1; min-width:170px; }
+}
+@media(max-width:700px) {
+  .ba-banner { grid-template-columns:repeat(3,1fr); padding:12px; }
+  .ba-banner strong { font-size:32px; }
+  .ba-banner::after { opacity:.11; }
+  :is(#battingAnalytics,#pitchingAnalytics) .ba-line label { width:100%; }
+  :is(#battingAnalytics,#pitchingAnalytics) .ba-line label select { flex:1; }
+  .ba-line,.ba-cards { gap:8px; }
+  :is(#battingAnalytics,#pitchingAnalytics) .ba-line > select { margin:0; width:100%; }
+  :is(#battingAnalytics,#pitchingAnalytics) .ba-group { width:100%; }
+  :is(#battingAnalytics,#pitchingAnalytics) .ba-group button { flex:1; min-width:90px; padding:6px; }
+  :is(#battingAnalytics,#pitchingAnalytics) .ba-card { padding:10px; }
+  :is(#battingAnalytics,#pitchingAnalytics) .ba-card .ba-title { font-size:18px; padding-left:6px; }
+  .ba-number { font-size:48px; right:8px; }
+  .ba-value { font-size:34px; }
+  .ba-name,.ba-rank { font-size:12px; }
+  :is(#battingAnalytics,#pitchingAnalytics) :is(th,td) { padding-inline:8px; }
+  :is(#battingAnalytics,#pitchingAnalytics) :is(th,td):first-child { min-width:124px; max-width:38vw; white-space:normal; }
+  :is(#battingAnalytics,#pitchingAnalytics) table button { white-space:inherit; font-size:13px; }
+  .ba-scroll { scroll-padding-left:38vw; }
+}
+@media(max-width:365px) {
+  .ba-cards { grid-template-columns:1fr; }
+}
+
+/* Keep the two exports and definitions together beside the column presets. */
+#publicStats .ba-actions { flex-wrap:nowrap; gap:6px; margin-left:auto; }
+#publicStats .ba-actions button {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:40px; padding:0 13px; white-space:nowrap; font-size:14px; font-weight:600;
+  border:1px solid #415269; border-radius:5px; color:var(--v8-cream); background:var(--v8-surface);
+}
+#publicStats .ba-actions svg { color:var(--v8-gold); }
+#publicStats .ba-actions #batDefinitions { width:40px; padding:0; background:transparent; }
+#publicStats .ba-actions button:enabled:hover { border-color:var(--v8-gold); }
+#publicStats .ba-actions button:focus-visible { outline:2px solid var(--v8-gold); outline-offset:2px; }
+@media (max-width:1050px) {
+  #publicStats .ba-presets { gap:5px; }
+  #publicStats .ba-presets [data-preset] { min-width:0; padding:0 10px; font-size:16px; }
+  #publicStats .ba-actions button { font-size:13px; padding:0 7px; }
+  #publicStats .ba-actions button:not(#batDefinitions) svg { display:none; }
+}
+#publicStats .ba-filters { justify-content:flex-start; gap:10px; }
+#publicStats .ba-filters > input { flex:1 1 190px; min-width:165px; max-width:380px; }
+#publicStats .ba-filters > select { margin-left:0; width:clamp(175px,24vw,220px); }
+#publicStats .ba-filters label { width:auto; }
+#publicStats .ba-filters label select { min-width:166px; }
+@media(max-width:900px) {
+  #publicStats .ba-filters { gap:8px; }
+}

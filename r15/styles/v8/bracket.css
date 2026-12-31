@@ -1,0 +1,112 @@
+body:has(#playoffBracketView.pb-public.is-visible) {background:#080f1c}
+body:has(#playoffBracketView.pb-public.is-visible)::before {content:none}
+body:has(#publicBracket dialog[open]) {overflow:hidden}
+#playoffBracketView.pb-public {width:100%;max-width:none;padding:0;margin:0}
+#playoffBracketView.pb-public > :not(#publicBracket) {display:none!important}
+#publicBracket {
+  --gold:var(--v8-gold);
+  --edge:1px solid var(--v8-line);
+  --title:800 25px/1 var(--v8-heading);
+  --gap:18px;
+  --card:154px;
+  & .v8-wrap {padding-block:24px 40px}
+  & :is(h1,h2,h3,strong,button) {font:var(--title);text-transform:uppercase;letter-spacing:0;margin:0;color:white}
+  & h2 {padding-left:10px;border-left:4px solid var(--gold)}
+  & small,& label {font:700 11px/1.25 var(--v8-body);color:var(--v8-muted);text-transform:uppercase;letter-spacing:.06em;display:block}
+  & :is(button,select) {border:var(--edge);color:white;width:auto;background:var(--v8-surface);padding:9px 14px;border-radius:3px;box-shadow:none;min-width:0;min-height:44px;font-size:18px;cursor:pointer}
+  & :is(button,select,.pb-pan):focus-visible {outline:var(--v8-focus);outline-offset:2px}
+  & button:hover {border-color:var(--gold)}
+  & select {display:block;font:600 14px var(--v8-body);appearance:auto;min-width:125px;margin-top:6px}
+  & .pb-head {display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;padding:26px 32px;background:linear-gradient(115deg,var(--v8-navy),#14283f);border-bottom:var(--edge);gap:12px}
+  & .pb-head::before {content:"";position:absolute;inset:0;z-index:-1;background:url(../../assets/branding/2027/lions-head.svg) 62% 36% / auto 180% no-repeat;opacity:.11}
+  & .pb-head :is(small,strong) {color:var(--gold);letter-spacing:.13em}
+  & .pb-head strong {font-size:19px;padding-left:18px}
+  & h1 {font-size:clamp(44px,5vw,70px);border-left:5px solid var(--gold);padding-left:13px;line-height:.92;margin:10px 0 12px}
+  & .pb-title {margin:20px 0 12px}
+  & .pb-pan {overflow:auto;overscroll-behavior-x:contain;padding:12px;border:var(--edge);min-width:0;background:#09111e}
+  & .pb-graph,& .pb-columns {display:flex;gap:var(--gap)}
+  & .pb-graph {min-width:100%;width:max-content;position:relative}
+  & [data-wing] {display:flex;flex-direction:column;flex:var(--cols) 0 auto}
+  & [data-wing="championship"] {--card:226px;flex-grow:1.45}
+  & [data-wing] h2 {font:800 12px var(--v8-body);border:0;border-bottom:var(--edge);color:var(--gold);text-align:center;letter-spacing:.13em;padding:5px 0 8px;margin-bottom:12px}
+  & .pb-columns {flex:1}
+  & .pb-column {width:var(--card);flex:1 0 var(--card);display:flex;flex-direction:column;gap:10px}
+  & h3 {background:var(--v8-surface);border-top:1px solid var(--gold);font-size:20px;text-align:center;padding:7px 4px;overflow-wrap:anywhere}
+  & h3 small {font-size:10px;margin-bottom:3px}
+  & .pb-stack {display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;flex:1}
+  & .pb-graph>svg {position:absolute;top:0;left:0;width:100%;pointer-events:none;overflow:visible;fill:none;stroke:#ab9268;stroke-width:1.3}
+  & [data-edge="loser"] {stroke:#a3b6cc;stroke-dasharray:4 2}
+  & .pb-card {display:block;width:100%;background:var(--v8-surface);border:1px solid #304052;border-radius:3px;padding:0;text-align:left;color:white;overflow-wrap:anywhere;font:600 12px var(--v8-body);text-transform:none}
+  & .pb-card.pb-lions {border-color:#c89548}
+  & .pb-card small {font-size:11px;letter-spacing:0;text-transform:none;padding:6px 8px}
+  & .pb-meta {display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;background:#13273b;padding:6px 8px;text-transform:uppercase;font:600 10px var(--v8-body)}
+  & .pb-meta span {color:var(--v8-muted);margin-left:auto}
+  & .pb-team {display:flex;align-items:center;gap:6px;padding:6px 8px;border-top:var(--edge);min-height:36px;text-transform:uppercase;font:var(--title);font-size:18px;background:#ffffff05}
+  & .pb-team small {padding:0;min-width:10px;text-align:center}
+  & .pb-team b {margin-left:auto;font-size:21px;color:var(--v8-muted)}
+  & .pb-won {background:var(--v8-selected)}
+  & .pb-won b {color:var(--gold)}
+  & .pb-won b::before {content:"✓";font:700 11px var(--v8-body);margin-right:3px}
+  & .pb-mark {display:inline-grid;place-items:center;width:26px;height:26px;flex:none;font:700 11px var(--v8-body)}
+  & .pb-mark img {width:100%;height:100%;min-height:0;min-width:0;object-fit:contain}
+  & .pb-sr {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  & .pb-hero {background:radial-gradient(ellipse at 50% 30%,#574531,transparent 65%),linear-gradient(120deg,#152739,#071321);padding:14px 8px;display:grid;justify-items:center;align-content:center;position:relative;isolation:isolate;border:1px solid #d6a15166;text-align:center;gap:5px;overflow-wrap:anywhere;font:600 12px var(--v8-body)}
+  & .pb-hero .playoff-bracket-team-placeholder-icon {position:absolute;inset:5% 0 auto;margin:auto;width:60%;height:68%;z-index:-1;background:none;border:none;opacity:.22}
+  & .pb-hero svg {width:100%;height:100%;fill:var(--gold)}
+  & .pb-hero .pb-mark {width:78px;height:72px;font-size:22px}
+  & .pb-hero :is(strong,small) {color:var(--gold)}
+  & .pb-hero strong {font-size:30px}
+  & .pb-desktop p {text-align:center;color:var(--v8-muted);font-size:12px}
+  & .pb-bottom {display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:16px}
+  & .pb-bottom section {background:var(--v8-surface);padding:16px;border:var(--edge)}
+  & .pb-bottom h2 {font-size:21px;margin-bottom:14px}
+  & .pb-bottom section>div {display:flex;flex-wrap:wrap;gap:10px}
+  & .pb-bottom section>div>div {flex:1 0 88px;padding-left:9px;border-left:var(--edge);font:600 13px var(--v8-body);overflow-wrap:anywhere}
+  & .pb-bottom strong {display:block;font-size:21px;margin-block:4px}
+  & .pb-bottom section+section strong {color:var(--gold);font-size:29px}
+  & .pb-links {display:flex;gap:10px;margin-top:18px}
+  & .pb-mobile {display:none}
+  & .pb-tabs {display:flex;gap:2px;margin-block:12px}
+  & .pb-tabs button {flex:1;padding:6px 3px;border-radius:0;overflow-wrap:anywhere}
+  & [aria-pressed=true] {background:var(--gold);color:var(--v8-navy)}
+  & dialog {margin:0;width:100%;max-width:none;max-height:none;height:100dvh;background:var(--v8-deep);color:white;border:0;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+  & dialog[open] {display:flex;flex-direction:column}
+  & dialog header {display:flex;align-items:center;justify-content:space-between}
+  & dialog .pb-pan {min-height:0;overscroll-behavior:contain}
+  @media(min-width:1051px) and (max-width:1359px) {
+    --card:140px;
+    & [data-wing="championship"] {--card:202px}
+    & .pb-team {gap:4px;padding:6px 4px;font-size:16px}
+    & .pb-team b {font-size:18px}
+    & .pb-meta {padding:6px 4px}
+  }
+  @media(max-width:1050px) {
+    & .pb-desktop,& .pb-title {display:none}
+    & .pb-mobile {display:block;max-width:670px;margin:auto}
+    & .pb-bottom {grid-template-columns:1fr}
+    & .pb-mobile .pb-card {margin-top:10px}
+    & .pb-mobile .pb-team {font-size:22px;gap:10px;min-height:42px}
+    & .pb-mobile .pb-team b {font-size:25px}
+    & .pb-mobile .pb-meta {font-size:12px}
+    & .pb-mobile .pb-mark {width:32px;height:32px}
+    & .pb-mobile h2 {display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:23px}
+    & .pb-mobile .pb-hero {min-height:220px}
+    & .pb-mobile .pb-hero .pb-mark {width:110px;height:96px}
+    & .pb-hero strong {font-size:36px}
+    & .pb-open {width:100%;margin-top:14px;font-size:21px}
+  }
+  @media(max-width:700px) {
+    & .v8-wrap {padding-block:14px 30px}
+    & .pb-head {padding:10px 0;gap:5px;background:none;border:0}
+    & .pb-head::before {background-position:right center}
+    & .pb-head strong {display:none}
+    & h1 {font-size:clamp(26px,8.2vw,39px);padding-left:8px;border-width:4px;margin:0 0 6px}
+    & .pb-head>div {display:flex;flex-direction:column-reverse}
+    & .pb-head small {color:var(--v8-muted);font-size:10px;letter-spacing:0}
+    & select {min-width:74px;padding:7px}
+    & .pb-tabs button {font-size:clamp(15px,4.5vw,19px)}
+    & .pb-mobile .pb-hero {min-height:180px}
+    & .pb-bottom section {padding:12px}
+    & .pb-bottom section>div>div {flex-basis:40%}
+  }
+}

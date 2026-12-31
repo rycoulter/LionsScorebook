@@ -1,0 +1,39 @@
+@font-face {
+  font-family: "Lions Inter";
+  src: url("../../assets/fonts/v8/inter/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lions Barlow Condensed";
+  src: url("../../assets/fonts/v8/barlow-condensed/barlow-condensed-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lions Barlow Condensed";
+  src: url("../../assets/fonts/v8/barlow-condensed/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lions Barlow Condensed";
+  src: url("../../assets/fonts/v8/barlow-condensed/barlow-condensed-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lions Barlow Condensed";
+  src: url("../../assets/fonts/v8/barlow-condensed/barlow-condensed-latin-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}

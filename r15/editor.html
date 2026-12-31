@@ -1,0 +1,2760 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="oakmont-release" content="jan15-r5"><base href="/r15/">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' https://cdn.jsdelivr.net; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' https://www.oakmontlions.com/media/public/ blob: data: https://oxtikmowvunvicgvvdqa.supabase.co https://img.youtube.com https://i.ytimg.com https://images.unsplash.com; connect-src 'self' https://www.oakmontlions.com/media/ https://oxtikmowvunvicgvvdqa.supabase.co ; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; manifest-src 'self'">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    
+    <meta name="apple-mobile-web-app-title" content="Lions">
+    <meta name="application-name" content="Lions">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png?v=lions-standard2">
+    <link rel="manifest" href="/manifest.json?v=lions-gold1">
+    <link rel="icon" href="/favicon.ico?v=lions-standard2" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=lions-standard2">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png?v=lions-standard2">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icons/lions-head.svg?v=lions-standard2">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=lions-gold1">
+    <meta name="theme-color" content="#1f2937">
+  <title>Oakmont Lions</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="styles.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/foundation.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/navigation.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/offseason.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/game-day.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/schedule.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/statistics.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/batting.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/mobile-statistics.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/leaders.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/spray.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/roster.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/standings.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/bracket.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/archive.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/box-score.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/news.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/media.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/clubhouse.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/season-control.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/club-roster.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/club-finance.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/club-content.css?v=jan15-r5">
+    <link rel="stylesheet" href="styles/v8/club-schedule.css?v=jan15-r5">
+  <link rel="stylesheet" href="styles/v8/club-league.css?v=jan15-r5"><link rel="stylesheet" href="styles/v8/club-score.css?v=jan15-r5"><link rel="stylesheet" href="library.css?v=jan15-r5"><style>dialog.identity-stage::backdrop{background:transparent}html:has(dialog.identity-stage[open]){overflow:hidden}</style>
+  <link rel="stylesheet" href="features/view.css?v=jan15-r5">
+  </head>
+  <body data-access-mode="public" data-starting>
+    
+    <div data-lions-v8 class="v8-shell">
+      <header class="v8-header">
+        <div class="v8-wrap">
+          <a class="v8-brand" data-v8-view="home" href="/"><img alt="" src="assets/branding/2027/lions-head.svg" width="56" height="56"><span><strong>OAKMONT LIONS</strong><small>BASEBALL CLUB</small></span></a>
+          <nav aria-label="Main navigation" class="v8-desktop">
+          <a data-v8-view="home" href="/">Home</a>
+          <a data-v8-view="games" href="/schedule">Schedule</a>
+          <a data-v8-view="stats" href="/stats">Stats</a>
+          <a data-v8-view="standings" href="/standings">Standings</a>
+          <a data-v8-view="roster" href="/roster">Roster</a>
+          <a data-v8-view="news" href="/news">News</a>
+          <a data-v8-view="highlights" href="/highlights">Media</a>
+          <button type="button" id="clubLaunch" data-club-entry hidden>Clubhouse</button>
+          </nav>
+        </div>
+      </header>
+      <dialog id="v8-drawer" aria-labelledby="v8-more-title">
+        <div class="v8-drawer-head">
+          <strong id="v8-more-title">More</strong>
+          <button type="button" aria-label="Close site menu" autofocus><svg class="v8-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="v8-more-body">
+          <nav aria-label="More destinations">
+          <a data-v8-view="standings" href="/standings"><svg aria-hidden="true" class="v8-icon" viewBox="0 0 24 24"><path d="M8 3h8v8a4 4 0 01-8 0z M8 5H4v3a4 4 0 004 4 M16 5h4v3a4 4 0 01-4 4 M12 15v5 M8 21h8"/></svg><span>Standings</span><svg class="v8-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg></a>
+          <a data-v8-view="news" href="/news"><svg aria-hidden="true" class="v8-icon" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M8 7h8 M8 11h8 M8 15h5"/></svg><span>Team News</span><svg class="v8-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg></a>
+          <a data-v8-view="highlights" href="/highlights"><svg aria-hidden="true" class="v8-icon" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M10 9l5 3-5 3z"/></svg><span>Photos &amp; Videos</span><svg class="v8-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg></a>
+          </nav>
+          <section class="v8-operations">
+            <h2>Team Operations</h2>
+            <button type="button" data-v8-staff><svg aria-hidden="true" class="v8-icon" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 018 0v3"/></svg>Staff Sign In<svg class="v8-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg></button>
+            <button type="button" data-club-entry hidden><svg aria-hidden="true" class="v8-icon" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 018 0v3"/></svg>Clubhouse<svg class="v8-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg></button>
+          </section>
+        </div>
+      </dialog>
+    </div>
+    <div class="v8-start" data-lions-v8 role="status">
+      <img src="assets/branding/2027/lions-head.svg" alt="" width="84" height="84">
+      Loading Oakmont Lions…
+    </div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <button type="button" class="brand-menu-btn" id="mobileAdminMenuBtn" aria-label="Open admin shortcuts" aria-expanded="false" aria-controls="mobileAdminMenu">
+            <img src="assets/team-logos/lions-header-mark.png?v=jan15-r5" alt="" class="brand-logo" width="48" height="48">
+            <span class="brand-copy">
+              <span class="sr-only">Oakmont Lions</span>
+              <img loading="lazy" src="assets/team-logos/lions-header-wordmark-cropped.png?v=jan15-r5" alt="" class="brand-wordmark" width="170" height="67" aria-hidden="true">
+            </span>
+          </button>
+        </div>
+        <button type="button" data-club-entry hidden>Clubhouse</button>
+        <nav class="tabs" aria-label="Scorebook sections">
+          <button class="tab is-active" data-view="home"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.75 10.5L12 3.75L20.25 10.5V19.25C20.25 19.8023 19.8023 20.25 19.25 20.25H14.75V14.75H9.25V20.25H4.75C4.19772 20.25 3.75 19.8023 3.75 19.25V10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="tab-label">Home</span></button>
+          <button class="tab" data-view="news"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 6.25H16.5C17.8807 6.25 19 7.36929 19 8.75V17.25C19 18.3546 18.1046 19.25 17 19.25H6.75C5.7835 19.25 5 18.4665 5 17.5V6.25Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 13.25H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 16.5H12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tab-label">Team News</span></button>
+          <button class="tab" data-view="standings"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 19.25H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 15.5V9.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 15.5V5.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15.5V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 9.75L12 5.75L17 12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="tab-label">Standings</span></button>
+          <button class="tab" data-view="newsEditor" hidden>News Editor</button>
+          <button class="tab" data-view="score" hidden>Score Game</button>
+          <button class="tab" data-view="games"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 3.75V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 3.75V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 9.5H20" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="tab-label">Schedule &amp; Scores</span></button>
+          <button class="tab" data-view="finance" hidden>Finance</button>
+          <button class="tab" data-view="roster"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3.75" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 18.75C5.5 15.5744 8.07436 13 11.25 13H12.75C15.9256 13 18.5 15.5744 18.5 18.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M19.5 8.5H20.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3.75 8.5H4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tab-label">Roster</span></button>
+          <button class="tab" data-view="stats"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 19.25V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 19.25V5.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 19.25V13.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tab-label">Stats</span></button>
+          <button class="tab" data-view="highlights"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.25L15 12L10 14.75V9.25Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="tab-label">Highlights</span></button>
+          <button class="tab" data-view="archive"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 10H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 14H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tab-label">Past Games</span></button>
+        </nav>
+        <div class="topbar-actions"><span class="access-badge topbar-access-badge" id="accessModeBadge" hidden>Public View</span><span class="app-version" id="appVersion">Build loading...</span><button type="button" class="topbar-account-btn" id="accountMenuBtn" aria-label="Admin sign in" title="Admin sign in"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M5 19C5 15.6863 7.68629 13 11 13H13C16.3137 13 19 15.6863 19 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="secondary-action compact-action topbar-hidden-action" id="adminUnlockBtn" hidden>Admin Sign In</button><button type="button" class="secondary-action compact-action topbar-hidden-action" id="adminLockBtn" hidden>Exit Admin</button></div>
+        <div class="mobile-admin-menu" id="mobileAdminMenu" hidden>
+          <div class="mobile-admin-menu-card">
+            <div class="mobile-admin-menu-head">
+              <span>Admin Shortcuts</span>
+              <button type="button" class="icon-button mobile-admin-menu-close" id="mobileAdminMenuCloseBtn" aria-label="Close admin shortcuts">x</button>
+            </div>
+            <div class="mobile-admin-menu-grid">
+              <button type="button" data-mobile-admin-view="score">Score Game</button>
+              <button type="button" data-mobile-admin-view="newsEditor">News Editor</button>
+              <button type="button" data-mobile-admin-view="finance">Finance</button>
+              <button type="button" data-mobile-admin-view="games">Schedule</button>
+              <button type="button" data-mobile-admin-view="stats">Stats Entry</button>
+              <button type="button" data-mobile-admin-view="highlights">Highlights</button>
+              <button type="button" data-mobile-admin-view="roster">Roster</button>
+              <button type="button" data-mobile-admin-view="archive">Past Games</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="view is-visible" id="homeView" data-panel="home">
+          
+          <div id="gameDayHome" data-lions-v8 hidden></div>
+          <section class="home-offseason-experience" id="homeOffseasonExperience" hidden></section>
+          <section class="home-overview-panel" id="homeLiveOverviewPanel">
+            <div class="home-overview-head">
+              <div class="home-overview-kicker">
+                <span>2026 Season Overview</span>
+              </div>
+              
+            </div>
+            <div class="home-overview-stats">
+              <article class="home-overview-stat">
+                <strong id="homeRecord">0-0</strong>
+                <span>Overall Record</span>
+              </article>
+              <article class="home-overview-stat">
+                <strong id="homeWinPct">.000</strong>
+                <span>Win %</span>
+              </article>
+              <article class="home-overview-stat">
+                <strong id="homeLeagueStanding">--</strong>
+                <span>League Standing</span>
+              </article>
+              <article class="home-overview-stat">
+                <strong id="homeCurrentStreak">--</strong>
+                <span>Current Streak</span>
+              </article>
+            </div>
+          </section>
+          <div class="home-grid" id="homeLiveDashboardGrid">
+            <div class="home-left-column">
+              <section class="home-panel home-hero-panel" id="homeHeroPanel">
+                <div class="home-hero-head">
+                  <span class="scout-kicker" id="homeHeroKicker">Next Game</span>
+                  <p class="player-meta home-next-game-status" id="homeNextGameStatus">
+                    <span class="home-next-game-status-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.75V12L15 14.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span id="homeNextGameStatusText">Schedule and score updates show up here automatically.</span>
+                  </p>
+                </div>
+                <div class="home-next-game-media">
+                  <img
+                    src="assets/backgrounds/lions-no-game-hero.png?v=jan15-r5"
+                    alt="Oakmont Lions"
+                    id="homeMatchupImage" loading="lazy"
+                    class="home-field-image is-no-game-hero">
+                  <div class="home-next-game-postseason-badge" id="homeNextGamePostseasonBadge" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M7 4.75h10v2.5c0 3.15-1.88 5.72-4.25 6.14v2.36h2.75v2H8.5v-2h2.75v-2.36C8.88 12.97 7 10.4 7 7.25v-2.5Z" fill="currentColor"/>
+                      <path d="M7.25 6.5H4.75v1.25c0 1.66 1.19 3.02 2.76 3.31M16.75 6.5h2.5v1.25c0 1.66-1.19 3.02-2.76 3.31" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Playoff Game</span>
+                  </div>
+                </div>
+                <div class="home-offseason-content" id="homeOffseasonContent" hidden></div>
+                <div class="home-next-game">
+                  <div class="home-next-game-head">
+                    <h3 id="homeNextGame">No upcoming game scheduled</h3>
+                  </div>
+                  <h3 class="home-next-game-mobile-title" id="homeNextGameMobileTitle" hidden>No upcoming game scheduled</h3>
+                  <div class="home-next-game-details">
+                    <div class="home-next-game-detail">
+                      <span class="home-next-game-detail-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 3.75V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 3.75V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 9.5H20" stroke="currentColor" stroke-width="1.8"/></svg>
+                      </span>
+                      <span id="homeNextGameWhen">Date and time TBD</span>
+                    </div>
+                    <div class="home-next-game-detail home-next-game-location-detail">
+                      <span class="home-next-game-detail-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 20C15.5 16.2 18 13.2 18 10.5C18 7.46243 15.5376 5 12.5 5H11.5C8.46243 5 6 7.46243 6 10.5C6 13.2 8.5 16.2 12 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.25" stroke="currentColor" stroke-width="1.8"/></svg>
+                      </span>
+                      <a class="home-next-game-location-link is-disabled" id="homeNextGameLocation" aria-disabled="true">Field location TBD</a>
+                    </div>
+                    <div class="weather-chip" id="homeNextGameWeather">Add date and field location for weather.</div>
+                  </div>
+                  <div class="home-next-game-footer">
+                    <button class="home-dashboard-link home-next-game-link home-next-game-score-link" id="homeNextGameScoreBtn" type="button" hidden>
+                      <span>Start Game</span>
+                      <svg class="inline-chevron-icon inline-chevron-icon--right" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path class="inline-chevron-icon-main" d="M6 3l5 5-5 5"></path>
+                        <path class="inline-chevron-icon-claw" d="M3.5 5.25 6.25 8 3.5 10.75"></path>
+                      </svg>
+                    </button>
+                    <button class="home-dashboard-link home-next-game-link" id="homeNextGameBracketBtn" type="button" hidden>
+                      <span>View Bracket</span>
+                      <svg class="inline-chevron-icon inline-chevron-icon--right" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path class="inline-chevron-icon-main" d="M6 3l5 5-5 5"></path>
+                        <path class="inline-chevron-icon-claw" d="M3.5 5.25 6.25 8 3.5 10.75"></path>
+                      </svg>
+                    </button>
+                    <button class="home-dashboard-link home-next-game-link" id="homeNextGameScheduleLink" type="button">
+                      <span>See Full Schedule</span>
+                      <svg class="inline-chevron-icon inline-chevron-icon--right" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path class="inline-chevron-icon-main" d="M6 3l5 5-5 5"></path>
+                        <path class="inline-chevron-icon-claw" d="M3.5 5.25 6.25 8 3.5 10.75"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </section>
+              <section class="home-panel home-recent-result-panel">
+                <div class="mini-head home-dashboard-head">
+                  <div>
+                    <h3>Game Results <span class="home-result-heading-status" id="homeRecentResultOutcome"></span></h3>
+                  </div>
+                  <div class="home-results-carousel-controls" id="homeResultsCarouselControls" aria-label="Game Results navigation" hidden>
+                    <button class="home-results-carousel-button" id="homeResultsPrevBtn" type="button" aria-label="Previous Game">
+                      <svg class="home-results-carousel-icon home-results-carousel-icon-prev" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path class="home-results-carousel-icon-main" d="M15.5 4.5 8 12l7.5 7.5"></path>
+                        <path class="home-results-carousel-icon-claw" d="M19 7.25 14.25 12 19 16.75"></path>
+                      </svg>
+                    </button>
+                    <button class="home-results-carousel-button" id="homeResultsNextBtn" type="button" aria-label="Next Game">
+                      <svg class="home-results-carousel-icon home-results-carousel-icon-next" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path class="home-results-carousel-icon-main" d="m8.5 4.5 7.5 7.5-7.5 7.5"></path>
+                        <path class="home-results-carousel-icon-claw" d="m5 7.25 4.75 4.75L5 16.75"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="home-recent-result-body" id="homeRecentResultBody"></div>
+              </section>
+            </div>
+            <div class="home-right-column">
+              <section class="home-panel home-leaders-panel home-batting-leaders-panel">
+                <div class="mini-head home-dashboard-head">
+                  <div>
+                    <h3>Batting Leaders</h3>
+                  </div>
+                  <button class="home-dashboard-link" id="homeBattingLeadersLink" type="button">
+                    <span>2026 Season</span>
+                    <svg class="inline-chevron-icon inline-chevron-icon--right" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <path class="inline-chevron-icon-main" d="M6 3l5 5-5 5"></path>
+                      <path class="inline-chevron-icon-claw" d="M3.5 5.25 6.25 8 3.5 10.75"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="home-feature-leaders-grid" id="homeBattingLeaders"></div>
+              </section>
+              <section class="home-panel home-pitching-leaders-panel">
+                <div class="mini-head home-dashboard-head">
+                  <div>
+                    <h3>Pitching Leaders</h3>
+                  </div>
+                  <button class="home-dashboard-link" id="homePitchingLeadersLink" type="button">
+                    <span>2026 Season</span>
+                    <svg class="inline-chevron-icon inline-chevron-icon--right" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <path class="inline-chevron-icon-main" d="M6 3l5 5-5 5"></path>
+                      <path class="inline-chevron-icon-claw" d="M3.5 5.25 6.25 8 3.5 10.75"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="home-feature-leaders-grid" id="homePitchingLeaders"></div>
+              </section>
+              <section class="home-panel home-team-news-panel">
+                <div class="mini-head home-dashboard-head">
+                  <div>
+                    <h3>Team News</h3>
+                  </div>
+                  <button class="home-dashboard-link" id="homeTeamNewsLink" type="button">
+                    <span>View All News</span>
+                    <svg class="inline-chevron-icon inline-chevron-icon--right" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <path class="inline-chevron-icon-main" d="M6 3l5 5-5 5"></path>
+                      <path class="inline-chevron-icon-claw" d="M3.5 5.25 6.25 8 3.5 10.75"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="home-team-news-body" id="homeTeamNewsBody"></div>
+              </section>
+            </div>
+          </div>
+          <section class="home-panel home-visit-counter-panel" id="homeVisitCounterCard" data-admin-only hidden>
+            <div class="mini-head home-dashboard-head">
+              <div>
+                <h3>Site Visits</h3>
+                <span>Admin only</span>
+              </div>
+            </div>
+            <div class="home-visit-counter-body">
+              <article class="home-visit-counter-metric">
+                <strong id="homeVisitTotal">--</strong>
+                <span>Total visits</span>
+              </article>
+              <p class="player-meta" id="homeVisitMeta">Admin only</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="newsView" data-panel="news">
+          <div id="publicNews" data-lions-v8 hidden></div>
+          <div class="section-head news-page-head">
+            <div>
+              <p class="eyebrow">Team News</p>
+              <h2>Lions stories and updates</h2>
+              <p class="player-meta">Game recaps, player notes, and team updates from the current season.</p>
+            </div>
+          </div>
+          <div class="team-news-layout">
+            <section class="news-featured-story" id="newsFeaturedStory"></section>
+            <section class="news-list-shell">
+              <div class="mini-head">
+                <div>
+                  <p class="eyebrow">Latest</p>
+                  <h3>All Articles</h3>
+                </div>
+                <span class="player-meta" id="newsArticleCount"></span>
+              </div>
+              <div class="news-article-list" id="newsArticleList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="standingsView" data-panel="standings">
+          <div id="publicStandings" data-lions-v8 hidden></div>
+          <div class="section-head standings-page-head">
+            <div>
+              <p class="eyebrow">League Standings</p>
+              <h2>AA Standings</h2>
+              <p class="player-meta" id="leagueStandingsStatus">Loading Pittsburgh NABA standings...</p>
+            </div>
+            <div class="standings-actions">
+              <a class="secondary-action compact-action" href="https://www.pittsburghnaba.org/teams/default.asp?p=standings&amp;s=baseball&amp;u=PITTSBURGHNABA" target="_blank" rel="noopener">League Page</a>
+              <button type="button" class="secondary-action compact-action" id="refreshLeagueStandingsBtn">Refresh</button>
+            </div>
+          </div>
+          <section class="standings-panel">
+            <div class="mini-head">
+              <div>
+                <p class="eyebrow">Pittsburgh NABA</p>
+                <h3>AA Division</h3>
+              </div>
+              <span class="player-meta" id="leagueStandingsMeta">Official league source</span>
+            </div>
+            <div class="standings-table-wrap">
+              <table class="standings-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Team</th>
+                    <th>Record</th>
+                    <th>Pts</th>
+                    <th>Win %</th>
+                    <th>GB</th>
+                    <th>RF</th>
+                    <th>RA</th>
+                    <th>Streak</th>
+                  </tr>
+                </thead>
+                <tbody id="leagueStandingsBody">
+                  <tr class="standings-empty-row"><td colspan="9">Loading standings...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="newsEditorView" data-panel="newsEditor" data-admin-only>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Admin</p>
+              <h2>News Editor</h2>
+              <p class="player-meta">Create simple Team News articles. Generated game copy is only a starting point.</p>
+            </div>
+            <button type="button" class="secondary-action compact-action" id="newsMigrateImagesBtn">Migrate News Images</button>
+          </div>
+          <div class="news-editor-layout">
+            <form class="news-editor-form" id="newsEditorForm">
+              <div class="mini-head">
+                <div>
+                  <p class="eyebrow">Article</p>
+                  <h3 id="newsEditorTitle">New Article</h3>
+                </div>
+                <button type="button" class="secondary-action compact-action" id="newsEditorResetBtn">Clear</button>
+              </div>
+              <div class="news-editor-generate-row">
+                <label>
+                  Link Game
+                  <select id="newsEditorGameSelect"></select>
+                </label>
+                <button type="button" class="secondary-action" id="newsGenerateFromGameBtn">Generate from Game</button>
+              </div>
+              <label>
+                Category
+                <select id="newsEditorCategory">
+                  <option value="Game Recap">Game Recap</option>
+                  <option value="Player News">Player News</option>
+                  <option value="Team News">Team News</option>
+                  <option value="Game Preview">Game Preview</option>
+                </select>
+              </label>
+              <label>
+                Title
+                <input id="newsEditorTitleInput" autocomplete="off" required>
+              </label>
+              <label>
+                Summary
+                <textarea id="newsEditorSummaryInput" rows="3" required></textarea>
+              </label>
+              <label>
+                Image
+                <input id="newsEditorImageInput" type="file" accept="image/*">
+              </label>
+              <div class="news-editor-image-preview" id="newsEditorImagePreview">
+                <span>No image selected</span>
+              </div>
+              <div class="news-editor-body-shell">
+                <span class="news-editor-label">Body</span>
+                <div class="news-editor-toolbar" aria-label="Article formatting">
+                  <button type="button" class="secondary-action compact-action" data-news-command="bold">Bold</button>
+                  <button type="button" class="secondary-action compact-action" data-news-command="italic">Italic</button>
+                  <button type="button" class="secondary-action compact-action" data-news-command="insertUnorderedList">Bullets</button>
+                </div>
+                <div id="newsEditorBodyInput" class="news-rich-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Write the full article here."></div>
+              </div>
+              <button type="submit" class="primary-action" id="newsEditorSaveBtn">Save Article</button>
+            </form>
+            <section class="news-editor-list-shell">
+              <div class="mini-head">
+                <div>
+                  <p class="eyebrow">Saved</p>
+                  <h3>Articles</h3>
+                </div>
+                <span class="player-meta" id="newsEditorStatus">No articles yet.</span>
+              </div>
+              <div class="news-editor-list" id="newsEditorList"></div>
+            </section>
+            <section class="news-editor-list-shell season-storyline-manager" id="seasonStorylineManager">
+              <div class="mini-head">
+                <div>
+                  <p class="eyebrow">Homepage</p>
+                  <h3>Season Storylines</h3>
+                </div>
+                <span class="player-meta" id="seasonStorylineStatus">Using automatic storylines.</span>
+              </div>
+              <div class="season-storyline-toolbar">
+                <button type="button" class="secondary-action compact-action" id="seasonStorylineCopyAutomaticBtn">Customize Current</button>
+                <button type="button" class="secondary-action compact-action" id="seasonStorylineToggleAutomaticBtn">Hide Automatic</button>
+              </div>
+              <form class="season-storyline-form" id="seasonStorylineForm">
+                <input type="hidden" id="seasonStorylineIdInput">
+                <label>
+                  Title
+                  <input id="seasonStorylineTitleInput" autocomplete="off" placeholder="Walk-off win">
+                </label>
+                <label>
+                  Short Copy
+                  <textarea id="seasonStorylineDescriptionInput" rows="2" placeholder="A short homepage storyline."></textarea>
+                </label>
+                <div class="season-storyline-image-field">
+                  <label>
+                    Image
+                    <input id="seasonStorylineImageUploadInput" type="file" accept="image/*">
+                  </label>
+                  <input type="hidden" id="seasonStorylineImageInput">
+                  <div class="news-editor-image-preview season-storyline-image-preview" id="seasonStorylineImagePreview">
+                    <span>No image selected</span>
+                  </div>
+                </div>
+                <div class="season-storyline-row">
+                  <label>
+                    Link To
+                    <select id="seasonStorylineActionSelect">
+                      <option value="highlights">Highlights</option>
+                      <option value="stats">Stats</option>
+                      <option value="archive">Past Games</option>
+                      <option value="news">Team News</option>
+                      <option value="bracket">Playoff Bracket</option>
+                    </select>
+                  </label>
+                  <label>
+                    Button Label
+                    <input id="seasonStorylineCtaInput" autocomplete="off" placeholder="Open">
+                  </label>
+                </div>
+                <div class="button-row season-storyline-actions">
+                  <button type="submit" class="primary-action compact-action" id="seasonStorylineSaveBtn">Save Storyline</button>
+                  <button type="button" class="secondary-action compact-action" id="seasonStorylineResetBtn">Clear</button>
+                </div>
+              </form>
+              <div class="news-editor-list season-storyline-list" id="seasonStorylineList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="scoreView" data-panel="score">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Score Game</p>
+              <h2 id="scoreViewTitle">Pitch-by-pitch scorekeeping</h2>
+            </div>
+            <button class="secondary-action" id="openGameActionsBtn">Game Actions</button>
+          </div>
+          <section class="score-empty-state" id="scoreEmptyState" hidden>
+            <p class="eyebrow">Score Game</p>
+            <h3>No game in progress</h3>
+            <p class="player-meta">Start the next game from Home to begin scoring.</p>
+            <div class="button-row">
+              <button type="button" class="primary-action" id="scoreEmptyHomeBtn">Home</button>
+              <button type="button" class="secondary-action" id="scoreEmptyGamesBtn">Games</button>
+            </div>
+          </section>
+          <section class="score-status-card" aria-label="Current game status">
+            <div class="score-banner-shell">
+              <h3 id="gameTitle" hidden>Lions @ Opponent</h3>
+              <div class="score-banner-board" aria-label="Current score">
+                <section class="score-banner-side score-banner-side-away">
+                  <div class="score-banner-team">
+                    <img id="scoreAwayLogo" class="score-banner-logo" src="assets/team-logos/lions.png?v=jan15-r5" alt="" />
+                    <strong class="score-banner-team-name" id="scoreAwayName">Away</strong>
+                  </div>
+                  <strong class="score-banner-score" id="scoreAwayDisplay">0</strong>
+                </section>
+                <section class="score-banner-center">
+                  <div class="score-banner-meta-block score-banner-inning-block">
+                    <span class="score-banner-arrow" aria-hidden="true"></span>
+                    <strong id="inningStateDisplay">TOP 1ST</strong>
+                  </div>
+                  <div class="score-banner-bases-visual" aria-hidden="true">
+                    <span class="score-banner-base score-banner-base-second" data-score-base="second"></span>
+                    <span class="score-banner-base score-banner-base-third" data-score-base="third"></span>
+                    <span class="score-banner-base score-banner-base-first" data-score-base="first"></span>
+                  </div>
+                  <div class="score-banner-meta-block score-banner-outs-block" id="headerOutsFocus">
+                    <strong>OUTS</strong>
+                    <div class="score-banner-outs-dots" aria-hidden="true">
+                      <span class="score-banner-out-dot"></span>
+                      <span class="score-banner-out-dot"></span>
+                    </div>
+                  </div>
+                </section>
+                <section class="score-banner-side score-banner-side-home">
+                  <div class="score-banner-team">
+                    <img id="scoreHomeLogo" class="score-banner-logo" src="assets/team-logos/lions.png?v=jan15-r5" alt="" />
+                    <strong class="score-banner-team-name" id="scoreHomeName">Home</strong>
+                  </div>
+                  <strong class="score-banner-score" id="scoreHomeDisplay">0</strong>
+                  <div class="score-banner-submeta score-banner-submeta-empty" aria-hidden="true"></div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <div class="score-grid">
+            <div class="scorer-stack" id="scorerStack">
+              <section class="pitch-panel" id="abCard" aria-label="Current at-bat controls">
+                <div class="ab-face batter-face">
+                  <div class="mini-head">
+                    <div>
+                      <h3 id="currentBatterName">Current batter</h3>
+                      <span class="player-meta" id="currentBatterMeta">Ready</span>
+                    </div>
+                    <div class="count-pair">
+                      <div class="count-display" id="countDisplay">0-0</div>
+                      <div class="count-display opponent-outs" id="currentOutsDisplay">0 out</div>
+                    </div>
+                  </div>
+                  <div class="pitch-buttons" aria-label="Pitch result buttons">
+                    <button type="button" class="pitch-btn ball" data-pitch="ball">Ball</button>
+                    <button type="button" class="pitch-btn strike" data-pitch="called_strike">Strike</button>
+                    <button type="button" class="pitch-btn strike" data-pitch="swinging_strike">Swing Miss</button>
+                    <button type="button" class="pitch-btn foul" data-pitch="foul">Foul</button>
+                    <button type="button" class="pitch-btn in-play" data-pitch="in_play">In-Play</button>
+                    <button type="button" class="pitch-btn hbp" data-auto-result="HBP">HBP</button>
+                  </div>
+                  <div class="batter-summary" id="batterSummary"></div>
+                  <div class="pitch-trail" id="pitchTrail"></div>
+                  <div class="button-row">
+                    <button type="button" class="secondary-action" id="resetCountBtn">Reset Count</button>
+                    <button type="button" class="secondary-action" id="undoPitchBtn">Undo Pitch</button>
+                  </div>
+                </div>
+                <div class="ab-face outcome-face bip-panel" id="bipPanel">
+                  <div class="mini-head">
+                    <div>
+                      <h3>Select Outcome</h3>
+                      <span class="player-meta">Pick the result, then tap the field where the ball went.</span>
+                    </div>
+                    <button type="button" class="secondary-action compact-action" id="clearBipBtn">Back</button>
+                  </div>
+                  <div class="button-group" aria-label="Select batted ball result">
+                    <span>Outcome</span>
+                    <button type="button" class="choice-btn is-selected" data-choice-group="result" data-choice-value="1B">Single</button>
+                    <button type="button" class="choice-btn" data-choice-group="result" data-choice-value="2B">Double</button>
+                    <button type="button" class="choice-btn" data-choice-group="result" data-choice-value="3B">Triple</button>
+                    <button type="button" class="choice-btn" data-choice-group="result" data-choice-value="HR">Home Run</button>
+                    <button type="button" class="choice-btn" data-choice-group="result" data-choice-value="GO">Out</button>
+                    <button type="button" class="choice-btn" data-choice-group="result" data-choice-value="ROE">Error (E)</button>
+                    <button type="button" class="choice-btn" data-choice-group="result" data-choice-value="FC">Fielder's Choice</button>
+                    <button type="button" class="choice-btn" data-choice-group="result" data-choice-value="DP">Double Play</button>
+                    <button type="button" class="choice-btn" data-choice-group="result" data-choice-value="SAC">Sacrifice</button>
+                  </div>
+                  <div class="button-group compact-group launch-detail-group" aria-label="Select launch band">
+                    <span>Launch</span>
+                    <button type="button" class="choice-btn is-selected" data-choice-group="launch" data-choice-value="none">None</button>
+                    <button type="button" class="choice-btn" data-choice-group="launch" data-choice-value="gb">Ground Ball</button>
+                    <button type="button" class="choice-btn" data-choice-group="launch" data-choice-value="ld">Line Drive</button>
+                    <button type="button" class="choice-btn" data-choice-group="launch" data-choice-value="fb">Fly Ball</button>
+                    <button type="button" class="choice-btn" data-choice-group="launch" data-choice-value="pu">Pop Up</button>
+                  </div>
+                  <input id="errorFielderSelect" type="hidden" value="">
+                  <div class="button-group compact-group" aria-label="Error charged to fielder">
+                    <span>Error Charged</span>
+                    <button type="button" class="choice-btn is-selected" data-choice-group="error" data-choice-value="">None</button>
+                    <button type="button" class="choice-btn" data-choice-group="error" data-choice-value="P">P</button>
+                    <button type="button" class="choice-btn" data-choice-group="error" data-choice-value="C">C</button>
+                    <button type="button" class="choice-btn" data-choice-group="error" data-choice-value="1B">1B</button>
+                    <button type="button" class="choice-btn" data-choice-group="error" data-choice-value="2B">2B</button>
+                    <button type="button" class="choice-btn" data-choice-group="error" data-choice-value="SS">SS</button>
+                    <button type="button" class="choice-btn" data-choice-group="error" data-choice-value="3B">3B</button>
+                    <button type="button" class="choice-btn" data-choice-group="error" data-choice-value="LF">LF</button>
+                    <button type="button" class="choice-btn" data-choice-group="error" data-choice-value="CF">CF</button>
+                    <button type="button" class="choice-btn" data-choice-group="error" data-choice-value="RF">RF</button>
+                  </div>
+                </div>
+                <div class="ab-face opponent-face" id="opponentAbPanel">
+                  <div class="mini-head">
+                    <div>
+                      <h3 id="opponentBatterName">Opponent batter</h3>
+                      <span class="player-meta" id="opponentBatterMeta">Simple opponent scoring</span>
+                    </div>
+                    <div class="count-pair">
+                      <div class="count-display" id="opponentCountDisplay">0-0</div>
+                      <div class="count-display opponent-outs" id="opponentOutsDisplay">0 out</div>
+                    </div>
+                  </div>
+                  <div class="batter-summary" id="opponentBatterSummary"></div>
+                  <div class="pitch-buttons" aria-label="Opponent pitch result buttons">
+                    <button type="button" class="pitch-btn ball" data-pitch="ball">Ball</button>
+                    <button type="button" class="pitch-btn strike" data-pitch="called_strike">Strike</button>
+                    <button type="button" class="pitch-btn strike" data-pitch="swinging_strike">Swing Miss</button>
+                    <button type="button" class="pitch-btn foul" data-pitch="foul">Foul</button>
+                    <button type="button" class="pitch-btn in-play" data-pitch="in_play">In-Play</button>
+                  </div>
+                  <div class="pitch-trail" id="opponentPitchTrail"></div>
+                  <div class="button-row">
+                    <button type="button" class="secondary-action" id="resetOpponentCountBtn">Reset Count</button>
+                    <button type="button" class="secondary-action" id="undoOpponentPitchBtn">Undo Pitch</button>
+                    <button type="button" class="secondary-action" id="undoOpponentPlayBtn">Undo Last Play</button>
+                  </div>
+                  <div class="opponent-outcomes" aria-label="Opponent plate appearance outcomes">
+                    <button type="button" class="choice-btn" data-opponent-result="1B">1B</button>
+                    <button type="button" class="choice-btn" data-opponent-result="2B">2B</button>
+                    <button type="button" class="choice-btn" data-opponent-result="3B">3B</button>
+                    <button type="button" class="choice-btn" data-opponent-result="HR">HR</button>
+                    <button type="button" class="choice-btn" data-opponent-result="BB">BB</button>
+                    <button type="button" class="choice-btn" data-opponent-result="HBP">HBP</button>
+                    <button type="button" class="choice-btn" data-opponent-result="ROE">Error</button>
+                    <button type="button" class="choice-btn" data-opponent-result="FC">FC</button>
+                    <button type="button" class="choice-btn" data-opponent-result="DP">DP</button>
+                    <button type="button" class="choice-btn" data-opponent-result="K">K</button>
+                    <button type="button" class="choice-btn" data-opponent-result="GO">Groundout</button>
+                    <button type="button" class="choice-btn" data-opponent-result="FO">Flyout</button>
+                    <button type="button" class="choice-btn" data-opponent-result="LO">Lineout</button>
+                    <button type="button" class="choice-btn" data-opponent-result="SAC">Sacrifice</button>
+                  </div>
+                </div>
+              </section>
+
+              <div class="score-field-control-stack" aria-label="Field and pitch controls">
+                <section class="spray-panel" aria-label="Spray chart">
+                  <div class="score-field-toolbar mini-head">
+                    <span class="score-field-chip-label">Spray Chart</span>
+                    <select id="sprayFilter" aria-label="Spray chart filter">
+                      <option value="hitter" selected>Current hitter</option>
+                      <option value="current">Current game</option>
+                      <option value="hits">Game hits only</option>
+                      <option value="outs">Game outs only</option>
+                    </select>
+                  </div>
+                  <div class="spray-chart" id="sprayChart" role="button" tabindex="0" aria-label="Tap to set batted ball location">
+                    <div class="field-layer field-background" aria-hidden="true">
+                      <img class="field-background-art" src="assets/branding/oakmont-field-v6-legacy-compatible.svg?v=2026.12.16-build-364" alt="" aria-hidden="true">
+                    </div>
+                    <div class="field-layer position-marker-layer" aria-hidden="true"></div>
+                    <div class="field-layer spray-chart-overlay">
+                      <div class="spray-markers" id="sprayMarkers"></div>
+                    </div>
+                    <div class="field-layer base-runners-overlay field-runner-markers" id="runnerFieldMarkers"></div>
+                    <div class="run-score-feedback-layer" id="runScoreFeedbackLayer" aria-live="polite" aria-atomic="true"></div>
+                    <div class="score-field-hint" id="sprayHint">Tap the field after a ball is put in play.</div>
+                  </div>
+                </section>
+
+              <section class="runner-panel" aria-label="Runner tracker">
+                <div class="mini-head">
+                  <div>
+                    <h3>Runners On Base</h3>
+                    <span class="player-meta" id="runnerHint">Tap a runner badge to choose SB, CS, PO, Balk, or NR.</span>
+                  </div>
+                  <span class="player-meta" id="runnerSummary">Bases empty</span>
+                </div>
+                <div class="steal-grid">
+                  <button type="button" class="secondary-action" data-runner-action="steal" disabled>SB</button>
+                  <button type="button" class="secondary-action" data-runner-action="caught_stealing" disabled>CS</button>
+                  <button type="button" class="secondary-action" data-runner-action="pickoff" disabled>PO</button>
+                  <button type="button" class="secondary-action" data-runner-action="balk" disabled>BALK</button>
+                  <button type="button" class="secondary-action" data-runner-action="non_runner" disabled>NR</button>
+                </div>
+                <div class="runner-play-grid" id="runnerPlayControls" aria-label="Runner outs on batted ball">
+                  <span>Runner Out On Ball In Play</span>
+                  <button type="button" class="secondary-action" data-runner-out-base="first">Runner from 1B Out</button>
+                  <button type="button" class="secondary-action" data-runner-out-base="second">Runner from 2B Out</button>
+                  <button type="button" class="secondary-action" data-runner-out-base="third">Runner from 3B Out</button>
+                  <button type="button" class="primary-action" data-resolve-play>Resolve Play</button>
+                </div>
+              </section>
+
+              <section class="scoring-step-panel" id="scoringStepPanel" aria-label="Step-based scoring controls">
+                <div class="scoring-step-head">
+                  <div class="scoring-step-copy">
+                    <p class="eyebrow" id="scoringStepEyebrow">Pitch Mode</p>
+                    <h3 id="scoringStepTitle">Record Pitch</h3>
+                    <span id="scoringStepHint">Choose the pitch result.</span>
+                  </div>
+                </div>
+                <div class="pitch-feedback-layer" id="pitchFeedbackLayer" aria-live="polite" aria-atomic="true"></div>
+                <div class="action-feedback-layer" id="actionFeedbackLayer" aria-live="polite" aria-atomic="true"></div>
+                <div class="scoring-step-body" id="scoringStepBody"></div>
+              </section>
+
+              <div class="scoring-dock-footer" id="scoringDockFooter">
+                  <div class="scoring-dock-summary" id="scoringDockSummary">
+                    <article class="scoring-dock-summary-card scoring-dock-count-card">
+                      <span class="scoring-dock-kicker">Count</span>
+                      <strong class="scoring-dock-big" id="dockCountValue">0-0</strong>
+                      <span class="scoring-dock-meta" id="dockCountMeta">0 Balls � 0 Strikes</span>
+                    </article>
+                    <article class="scoring-dock-summary-card scoring-dock-pitcher-card" id="dockPitcherCard">
+                      <div class="scoring-dock-pitcher-topline">
+                        <span class="scoring-dock-kicker">Pitcher</span>
+                      </div>
+                      <div class="scoring-dock-pitcher-main">
+                        <span class="scoring-dock-pitcher-avatar" id="dockPitcherNumber">--</span>
+                        <div class="scoring-dock-pitcher-copy">
+                          <strong id="dockPitcherName">No pitcher</strong>
+                          <span class="scoring-dock-meta" id="dockPitcherPitchCount">Pitch Count: 0</span>
+                          <span class="scoring-dock-pitcher-breakdown" id="dockPitcherBreakdown">B: 0 | S: 0 | T: 0</span>
+                        </div>
+                        <button type="button" class="scoring-dock-change-pitcher-btn" id="dockChangePitcherBtn" aria-label="Change pitcher">Change</button>
+                      </div>
+                    </article>
+                    <article class="scoring-dock-summary-card scoring-dock-batter-card" id="dockBatterCard">
+                      <span class="scoring-dock-batter-number" id="dockBatterNumber">--</span>
+                      <div class="scoring-dock-batter-copy">
+                        <span class="scoring-dock-kicker">At Bat</span>
+                        <strong id="dockBatterName">No batter</strong>
+                        <span class="scoring-dock-meta scoring-dock-batter-game-line" id="dockBatterGameLine">0 for 0</span>
+                      </div>
+                      <button type="button" class="scoring-dock-position-pill scoring-dock-opponent-lineup-btn" id="dockOpponentLineupBtn" aria-label="Edit opponent lineup">
+                        <strong>Lineup</strong>
+                      </button>
+                    </article>
+                    <article class="scoring-dock-summary-card scoring-dock-season-card" id="dockSeasonCard">
+                      <span class="scoring-dock-kicker">Season</span>
+                      <span class="scoring-dock-season-line" id="dockBatterSeasonLine">.000 AVG | 0 HR | 0 RBI | .000 OBP</span>
+                    </article>
+                    <button type="button" class="scoring-dock-lineup-card" id="dockViewLineupBtn">
+                      <span class="scoring-dock-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                          <circle cx="9" cy="7" r="4"></circle>
+                          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                      </span>
+                      <strong>View Lineup</strong>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+
+              <form class="score-form" id="scoreForm" hidden>
+                <label>
+                  Batter
+                  <select id="batterSelect" name="batter"></select>
+                </label>
+                <input id="runsInput" name="runs" type="hidden" value="0">
+                <input id="rbiInput" name="rbi" type="hidden" value="0">
+                <div class="auto-score wide" id="autoScorePreview">Runs and RBI calculate when the play is saved.</div>
+                <input id="resultSelect" name="result" type="hidden" value="1B">
+                <input id="contactSelect" name="contact" type="hidden" value="none">
+                <input id="launchSelect" name="launch" type="hidden" value="none">
+                <div class="quick-outcomes wide" aria-label="Quick non-contact outcomes">
+                  <span>Quick end</span>
+                  <button type="button" class="choice-btn" data-choice-group="result" data-choice-value="BB">Walk</button>
+                  <button type="button" class="choice-btn" data-choice-group="result" data-choice-value="K">Strikeout</button>
+                  <button type="button" class="choice-btn" data-choice-group="result" data-choice-value="HBP">HBP</button>
+                </div>
+                <label class="wide">
+                  Coach note
+                  <input id="noteInput" name="note" autocomplete="off" placeholder="Two-strike approach, hit-and-run, baserunning read...">
+                </label>
+                <div class="button-row wide">
+                  <button type="button" class="secondary-action" id="undoBtn">Undo Last Play</button>
+                  <button type="button" class="secondary-action" id="viewCurrentScorebookBtn">View Scorebook</button>
+                  <button type="button" class="secondary-action" id="syncGameBtn">Sync Completed Game</button>
+                  <button type="button" class="secondary-action" id="endHalfBtn">End Half</button>
+                  <button type="button" class="secondary-action" id="finishGameBtn">Complete Game</button>
+                </div>
+                <div class="sync-status-row wide" id="syncStatusRow" aria-live="polite">
+                  <span class="player-meta" id="syncStatusText">Local scoring is ready.</span>
+                </div>
+              </form>
+            </div>
+
+            <div class="score-overlay-stack" id="scoreOverlayStack" aria-live="polite">
+              <section class="lineup-preview-card" id="lineupPreviewCard" hidden aria-label="Upcoming Lions hitters">
+                <div class="lineup-preview-head">
+                  <div>
+                    <p class="eyebrow" id="lineupPreviewEyebrow">Lions Batting</p>
+                    <h3 id="lineupPreviewTitle">Top Of The Inning</h3>
+                  </div>
+                  <button type="button" class="secondary-action compact-action" id="dismissLineupPreviewBtn">Close</button>
+                </div>
+                <div class="lineup-preview-list" id="lineupPreviewList"></div>
+              </section>
+              <section class="batter-intro-card" id="batterIntroCard" hidden aria-label="Now hitting">
+                <p class="eyebrow">Now Hitting</p>
+                <div class="batter-intro-main">
+                  <h3 id="batterIntroName">Current batter</h3>
+                  <span class="player-meta" id="batterIntroMeta">Lions at bat</span>
+                </div>
+                <div class="batter-intro-list" id="batterIntroList"></div>
+                <div class="button-row compact-row">
+                  <button type="button" class="primary-action" id="dismissBatterIntroBtn">Start At-Bat</button>
+                </div>
+              </section>
+            </div>
+
+            <aside class="play-panel" id="scoreSidePanel">
+              <div class="mini-head">
+                <h3>Current Lineup</h3>
+                <span id="lineupCount">0 active</span>
+              </div>
+              <ol class="lineup-list" id="liveLineup"></ol>
+              <div class="sub-panel" id="subPanel">
+                <h3>Substitute</h3>
+                <label>
+                  Lineup spot
+                  <select id="subSpotSelect"></select>
+                </label>
+                <label>
+                  Player
+                  <select id="subPlayerSelect"></select>
+                </label>
+                <label>
+                  Move type
+                  <select id="subTypeSelect">
+                    <option value="sub">Substitute</option>
+                    <option value="ph">Pinch hitter</option>
+                    <option value="append">Add hitter to end</option>
+                  </select>
+                </label>
+                <label>
+                  Game position
+                  <select id="subPositionSelect"></select>
+                </label>
+                <p class="player-meta" id="subMoveHint">Replace a hitter in an existing lineup spot or add a new hitter to the end of the order.</p>
+                <button type="button" class="secondary-action" id="applySubBtn">Apply</button>
+              </div>
+              <label class="opponent-lineup-editor">
+                Opponent lineup paste
+                <textarea id="scoreOpponentLineupInput" rows="5" placeholder="#12 Smith&#10;#4 Johnson&#10;One hitter per line"></textarea>
+              </label>
+              <div class="sub-panel opponent-sub-panel is-hidden" id="opponentSubPanel">
+                <h3>Opponent Lineup Move</h3>
+                <label>
+                  Action
+                  <select id="opponentMoveTypeSelect">
+                    <option value="sub">Substitute hitter</option>
+                    <option value="append">Add hitter to end</option>
+                  </select>
+                </label>
+                <label>
+                  Lineup spot
+                  <select id="opponentMoveSpotSelect"></select>
+                </label>
+                <label>
+                  Jersey number
+                  <input id="opponentMoveNumberInput" type="text" inputmode="numeric" placeholder="#">
+                </label>
+                <label>
+                  Hitter name
+                  <input id="opponentMoveNameInput" type="text" placeholder="New opponent hitter">
+                </label>
+                <p class="player-meta" id="opponentMoveHint">Replace a hitter in an existing lineup spot or add a new hitter to the end of the order.</p>
+                <button type="button" class="secondary-action" id="applyOpponentMoveBtn">Apply Opponent Move</button>
+              </div>
+            </aside>
+          </div>
+          <div class="score-bottom-strip">
+            <div class="current-batter-card" aria-label="Current batter">
+              <div class="current-batter-primary">
+                <span>Current batter</span>
+                <strong id="headerBatterDisplay">Current batter</strong>
+                <span class="current-batter-outcomes" id="headerBatterOutcomesDisplay" hidden>No previous plate appearances yet</span>
+                <div class="current-batter-status-row" id="headerBatterStatus" hidden>
+                  <span class="current-batter-status">
+                    <span>Count</span>
+                    <strong id="headerBatterCountDisplay">0-0</strong>
+                  </span>
+                  <span class="current-batter-status">
+                    <span>Outs</span>
+                    <strong id="headerBatterOutsDisplay">0</strong>
+                  </span>
+                </div>
+              </div>
+              <div class="current-batter-actions">
+                <button type="button" class="secondary-action current-batter-action" id="panelUndoPitchBtn">Undo Pitch</button>
+                <button type="button" class="secondary-action current-batter-action" id="dockUndoLastPlayBtn">Undo Play</button>
+              </div>
+            </div>
+            <p class="player-meta game-state-context" id="gameContext" hidden>Top 1, 0 outs</p>
+          </div>
+        </section>
+
+        <section class="view" id="scorebookView" data-panel="scorebook">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Scorebook</p>
+              <h2>Traditional game sheet</h2>
+            </div>
+            <label class="scorebook-game-picker">
+              Game
+              <select id="scorebookGameSelect"></select>
+            </label>
+          </div>
+          <p class="player-meta scorebook-meta" id="scorebookGameMeta">Active game</p>
+          <div class="scorebook-layout">
+            <section class="scorebook-panel">
+              <div class="mini-head">
+                <h3>Lions Batting</h3>
+                <span>Inning boxes from scored ABs</span>
+              </div>
+              <div class="scorebook-table-wrap">
+                <table class="scorebook-table">
+                  <thead id="scorebookHead"></thead>
+                  <tbody id="scorebookBody"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="scorebook-panel">
+              <div class="mini-head">
+                <h3>Opponent Batting</h3>
+                <span>Simple opponent scoring log</span>
+              </div>
+              <div class="scorebook-table-wrap">
+                <table class="scorebook-table">
+                  <thead id="opponentScorebookHead"></thead>
+                  <tbody id="opponentScorebookBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="gamesView" data-panel="games">
+          <div id="publicSchedule" data-lions-v8 hidden></div>
+          <div class="section-head schedule-page-head">
+            <div class="schedule-page-title">
+              <p class="eyebrow">Schedule & Scores</p>
+              <h2>Schedule & Scores</h2>
+              <p class="player-meta">View your upcoming games, results, and team schedule.</p>
+            </div>
+          </div>
+          <form class="game-form" id="gameForm" data-admin-only hidden>
+            <div class="team-side-card wide" id="gameSetupTeamIndicator">
+              <span>Away: Lions</span>
+              <strong>Home: Opponent</strong>
+            </div>
+            <label>
+              Opponent
+              <select id="opponentInput" name="opponent">
+                <option value="">Select opponent</option>
+              </select>
+            </label>
+            <label>
+              Lions are
+              <select id="gameLionsSideInput" name="lionsSide">
+                <option value="home">Home team</option>
+                <option value="away">Away team</option>
+              </select>
+            </label>
+            <label>
+              Date
+              <input id="gameDateInput" name="date" type="date">
+            </label>
+            <label>
+              Time
+              <input id="gameTimeInput" name="time" type="time">
+            </label>
+            <label>
+              Location
+              <select id="gameLocationInput" name="location">
+                <option value="">Select field location</option>
+                <option value="Herschel Park">Herschel Park</option>
+                <option value="John Herb Field">John Herb Field</option>
+                <option value="Bauerstown">Bauerstown</option>
+                <option value="Joe Natoli Field">Joe Natoli Field</option>
+                <option value="Mellon Park">Mellon Park</option>
+                <option value="Riverside Park">Riverside Park</option>
+                <option value="Graham Park">Graham Park</option>
+              </select>
+            </label>
+            <label>
+              Game Type
+              <select id="gameTypeInput" name="gameType">
+                <option value="regular">Regular Season</option>
+                <option value="postseason">Postseason / Playoff</option>
+              </select>
+            </label>
+            <div class="button-row wide game-form-actions">
+              <button type="submit" class="primary-action">Save Game</button>
+              <button type="button" class="secondary-action" id="cancelGameCreateBtn">Cancel</button>
+            </div>
+          </form>
+          <div class="record-summary" id="recordSummary" hidden></div>
+          <div class="schedule-toolbar">
+            <div class="game-filter-row" id="gameFilterRow" aria-label="Filter games">
+              <button type="button" class="secondary-action is-active" data-game-filter="regular">Regular Season</button>
+              <button type="button" class="secondary-action" data-game-filter="postseason">Post Season</button>
+            </div>
+            <div class="schedule-toolbar-side">
+              <div class="schedule-toolbar-actions">
+                <label class="schedule-season-chip" for="scheduleSeasonSelect" aria-label="Choose schedule season">
+                  <span class="schedule-season-chip-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                      <path d="M8 3v4M16 3v4M3 10h18"></path>
+                    </svg>
+                  </span>
+                  <span class="schedule-season-chip-label">2026 Season</span>
+                  <select id="scheduleSeasonSelect" class="schedule-season-select" aria-label="Schedule season"></select>
+                  <span class="schedule-season-chip-caret" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 6l4 4 4-4"></path>
+                    </svg>
+                  </span>
+                </label>
+                <button type="button" class="secondary-action" id="scheduleBracketBuilderBtn" data-admin-only hidden>Playoff Bracket</button>
+                <button type="button" class="primary-action" id="scheduleGameBtn" data-admin-only hidden>Create Game</button>
+              </div>
+            </div>
+          </div>
+          <section class="playoff-bracket-editor schedule-shell-card" id="playoffBracketEditor" data-admin-only hidden>
+            <div class="schedule-shell-head playoff-bracket-editor-head">
+              <div>
+                <p class="eyebrow">Admin</p>
+                <h3>Playoff Bracket Editor</h3>
+              </div>
+              <div class="schedule-shell-head-actions playoff-bracket-editor-actions">
+                <button type="button" class="secondary-action compact-action" id="playoffBracketTemplateBtn">Pittsburgh Preset</button>
+                <button type="button" class="secondary-action compact-action" id="playoffBracketSeedBtn">Auto-Seed</button>
+                <button type="button" class="secondary-action compact-action" id="playoffBracketAddRoundBtn">Add Matchup</button>
+                <button type="button" class="secondary-action compact-action" id="playoffBracketPreviewBtn">View Bracket</button>
+                <button type="button" class="primary-action compact-action" id="playoffBracketSaveBtn">Save / Publish</button>
+              </div>
+            </div>
+            <div class="playoff-bracket-editor-body">
+              <div class="playoff-bracket-editor-fields">
+                <label>
+                  Bracket Title
+                  <input id="playoffBracketTitleInput" autocomplete="off" placeholder="2026 AA Playoff Bracket">
+                </label>
+                <label>
+                  Season
+                  <select id="playoffBracketSeasonSelect" aria-label="Bracket season"></select>
+                </label>
+                <p class="player-meta" id="playoffBracketEditorStatus">Create a playoff bracket from postseason games.</p>
+              </div>
+              <div class="playoff-bracket-editor-rounds" id="playoffBracketEditorRounds"></div>
+            </div>
+          </section>
+          <div class="schedule-dashboard" id="scheduleDashboard" hidden>
+            <div class="schedule-dashboard-main">
+              <section class="schedule-shell-card schedule-feature-shell">
+                <div class="schedule-shell-head">
+                  <div>
+                    <p class="eyebrow">Upcoming Games</p>
+                    <h3>Next Game</h3>
+                  </div>
+                  <button type="button" class="schedule-shell-link" id="scheduleCalendarLink">
+                    <span>View Full Schedule</span>
+                    <svg class="inline-chevron-icon inline-chevron-icon--right" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <path class="inline-chevron-icon-main" d="M6 3l5 5-5 5"></path>
+                      <path class="inline-chevron-icon-claw" d="M3.5 5.25 6.25 8 3.5 10.75"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="schedule-shell-body" id="scheduleFeaturedBody"></div>
+              </section>
+              <section class="schedule-shell-card schedule-list-shell">
+                <div class="schedule-shell-head">
+                  <div>
+                    <p class="eyebrow">Upcoming Games</p>
+                    <h3>Next 2 Games</h3>
+                  </div>
+                </div>
+                <div class="schedule-shell-body" id="scheduleUpcomingBody"></div>
+              </section>
+            </div>
+            <div class="schedule-dashboard-side">
+              <section class="schedule-shell-card schedule-results-shell">
+                <div class="schedule-shell-head">
+                  <div>
+                    <p class="eyebrow">Completed Games</p>
+                    <h3>Recent Results</h3>
+                  </div>
+                  <div class="schedule-shell-head-actions">
+                    <button type="button" class="schedule-shell-link" id="scheduleResultsArchiveLink">
+                      <span>View All Results</span>
+                      <svg class="inline-chevron-icon inline-chevron-icon--right" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path class="inline-chevron-icon-main" d="M6 3l5 5-5 5"></path>
+                        <path class="inline-chevron-icon-claw" d="M3.5 5.25 6.25 8 3.5 10.75"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="schedule-shell-body" id="scheduleResultsBody"></div>
+              </section>
+            </div>
+          </div>
+          <section class="schedule-calendar-view" id="scheduleCalendarView" hidden>
+            <div class="schedule-calendar-shell">
+              <div class="schedule-calendar-head">
+                <div class="schedule-calendar-title">
+                  <p class="eyebrow">Full Schedule</p>
+                  <h3>Calendar</h3>
+                  <p class="player-meta">View the full schedule and results for the current season.</p>
+                </div>
+                <div class="schedule-calendar-controls">
+                  <button type="button" class="schedule-shell-link" id="scheduleCalendarBackLink">
+                    <svg class="inline-chevron-icon inline-chevron-icon--left" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <path class="inline-chevron-icon-main" d="M10 3 5 8l5 5"></path>
+                      <path class="inline-chevron-icon-claw" d="M12.5 5.25 9.75 8l2.75 2.75"></path>
+                    </svg>
+                    <span>Back to Schedule</span>
+                  </button>
+                  <button type="button" class="secondary-action" id="scheduleCalendarTodayBtn">Today</button>
+                  <div class="schedule-calendar-nav">
+                    <button type="button" class="secondary-action" id="scheduleCalendarPrevBtn" aria-label="Previous month">
+                      <svg class="inline-chevron-icon inline-chevron-icon--left" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path class="inline-chevron-icon-main" d="M10 3 5 8l5 5"></path>
+                        <path class="inline-chevron-icon-claw" d="M12.5 5.25 9.75 8l2.75 2.75"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="secondary-action" id="scheduleCalendarNextBtn" aria-label="Next month">
+                      <svg class="inline-chevron-icon inline-chevron-icon--right" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path class="inline-chevron-icon-main" d="M6 3l5 5-5 5"></path>
+                        <path class="inline-chevron-icon-claw" d="M3.5 5.25 6.25 8 3.5 10.75"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <label class="schedule-season-chip schedule-calendar-month-chip" for="scheduleCalendarMonthSelect" aria-label="Choose calendar month">
+                    <span class="schedule-season-chip-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                        <path d="M8 3v4M16 3v4M3 10h18"></path>
+                      </svg>
+                    </span>
+                    <select id="scheduleCalendarMonthSelect" class="schedule-calendar-month-select" aria-label="Calendar month"></select>
+                    <span class="schedule-season-chip-caret" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 6l4 4 4-4"></path>
+                      </svg>
+                    </span>
+                  </label>
+                </div>
+              </div>
+              <div class="schedule-calendar-weekdays" id="scheduleCalendarWeekdays" aria-hidden="true">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+              </div>
+              <div class="schedule-calendar-grid" id="scheduleCalendarGrid"></div>
+              <div class="schedule-calendar-footer" id="scheduleCalendarFooter">
+                <div class="schedule-calendar-legend">
+                  <span><i class="schedule-calendar-legend-mark is-home"></i>Home</span>
+                  <span><i class="schedule-calendar-legend-mark is-away"></i>Away</span>
+                  <span><i class="schedule-calendar-legend-mark is-completed"></i>Completed</span>
+                </div>
+                <span class="player-meta">All times shown in ET</span>
+              </div>
+            </div>
+          </section>
+          <div class="games-grid" id="gamesGrid"></div>
+          <div class="games-archive-note" id="gamesArchiveNote"></div>
+          <section class="lineup-builder" id="gameEditPanel">
+            <div class="mini-head">
+              <div>
+                <h3 id="gameEditTitle">Edit Game</h3>
+                <span class="player-meta">Update opponent, time, location, and notes.</span>
+              </div>
+              <button type="button" class="secondary-action" id="closeGameEditBtn">Close</button>
+            </div>
+            <div class="game-edit-grid">
+              <div class="team-side-card wide" id="editTeamIndicator">
+                <span>Away: Lions</span>
+                <strong>Home: Opponent</strong>
+              </div>
+              <label>Opponent <input id="editOpponentInput" autocomplete="off"></label>
+              <label>Lions are
+                <select id="editLionsSideInput">
+                  <option value="home">Home team</option>
+                  <option value="away">Away team</option>
+                </select>
+              </label>
+              <label>Date <input id="editDateInput" type="date"></label>
+              <label>Time <input id="editTimeInput" type="time"></label>
+              <label>Location
+                <select id="editLocationInput">
+                  <option value="">Select field location</option>
+                  <option value="Herschel Park">Herschel Park</option>
+                  <option value="John Herb Field">John Herb Field</option>
+                  <option value="Bauerstown">Bauerstown</option>
+                  <option value="Joe Natoli Field">Joe Natoli Field</option>
+                  <option value="Mellon Park">Mellon Park</option>
+                  <option value="Riverside Park">Riverside Park</option>
+                  <option value="Graham Park">Graham Park</option>
+                </select>
+              </label>
+              <label>Game Type
+                <select id="editGameTypeInput">
+                  <option value="regular">Regular Season</option>
+                  <option value="postseason">Postseason / Playoff</option>
+                </select>
+              </label>
+              <label class="wide">Notes <input id="editNotesInput" autocomplete="off"></label>
+              <button type="button" class="primary-action" id="saveGameEditBtn">Save Game Details</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="lineupSetupView" data-panel="lineupSetup">
+          <div class="pregame-shell lineup-builder" id="lineupBuilderPanel">
+            <header class="pregame-header">
+              <div>
+                <p class="eyebrow">Pre-Game Setup</p>
+                <h2>Lineup Builder</h2>
+                <p class="player-meta">Set batting order, assign defensive positions, and lock the lineup before scoring starts.</p>
+              </div>
+              <div class="pregame-context" id="lineupBuilderContext">Lions vs Opponent | 6:00 PM | Home Field</div>
+            </header>
+
+            <div class="pregame-grid">
+              <section class="starting-lineup-panel">
+                <div class="pregame-panel-head">
+                  <div>
+                    <h3 id="lineupBuilderTitle">Starting Lineup</h3>
+                    <p class="player-meta">Use the arrow buttons to set batting order. Choose one active position for each starter.</p>
+                  </div>
+                  <button type="button" class="secondary-action" id="useLastLineupBtn">Use Last Lineup</button>
+                </div>
+                <div class="lineup-builder-rows" id="lineupBuilderRows"></div>
+              </section>
+
+              <aside class="bench-panel">
+                <section class="bench-card">
+                  <div class="pregame-panel-head">
+                    <div>
+                      <h3>Bench / Available Players</h3>
+                      <p class="player-meta">Fill the first nine spots, then add extra hitters or tap a row to swap.</p>
+                    </div>
+                    <button type="button" class="secondary-action" id="lineupTemplatesBtn">Templates</button>
+                  </div>
+                  <div class="bench-list" id="lineupBenchList"></div>
+                </section>
+
+                <section class="starting-pitcher-card">
+                  <div>
+                    <p class="eyebrow">Defense</p>
+                    <h3>Starting Pitcher</h3>
+                    <p class="player-meta">Set the pitcher outside the batting order when using a DH.</p>
+                  </div>
+                  <label>
+                    Pitcher
+                    <select id="lineupPitcherSelect"></select>
+                  </label>
+                  <div class="lineup-pitcher-meta" id="lineupPitcherStats"></div>
+                </section>
+
+                <section class="ready-check-card">
+                  <p class="eyebrow">Ready Check</p>
+                  <div class="ready-check-list" id="lineupReadyCheck"></div>
+                </section>
+
+                <div class="pregame-actions">
+                  <button type="button" class="secondary-action" id="cancelLineupBuilderBtn">Cancel</button>
+                  <button type="button" class="secondary-action" id="addOpponentLineupBtn">Add Opponent Lineup</button>
+                  <button type="button" class="primary-action" id="confirmLineupBtn">Confirm Lineup & Start Game</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <div class="pregame-shell lineup-builder opponent-lineup-setup" id="opponentLineupPanel">
+            <header class="pregame-header">
+              <div>
+                <p class="eyebrow">Optional Setup</p>
+                <h2>Opponent Lineup</h2>
+                <p class="player-meta">Enter the opponent batting order now, or start the game and update it later from Score Game.</p>
+              </div>
+              <div class="pregame-context" id="opponentLineupContext">Opponent batting order | Optional</div>
+            </header>
+
+            <div class="pregame-grid opponent-lineup-grid">
+              <section class="starting-lineup-panel">
+                <div class="pregame-panel-head">
+                  <div>
+                    <h3>Opponent Batting Order</h3>
+                    <p class="player-meta">Type names in order. Blank spots will use Batter 1, Batter 2, and so on.</p>
+                  </div>
+                  <div class="opponent-lineup-actions">
+                    <button type="button" class="secondary-action compact-action opponent-lineup-import-btn" id="importOpponentRosterBtn">Load NABA Roster</button>
+                    <button type="button" class="secondary-action compact-action opponent-lineup-add-btn" id="addOpponentHitterBtn">Add Hitter</button>
+                  </div>
+                </div>
+                <div class="opponent-lineup-rows" id="opponentLineupRows"></div>
+              </section>
+
+              <aside class="bench-panel">
+                <section class="ready-check-card">
+                  <p class="eyebrow">Optional</p>
+                  <div class="ready-check-list">
+                    <div class="ready-check-item is-ready"><span>OK</span>Can start without opponent names</div>
+                    <div class="ready-check-item is-ready"><span>OK</span>Editable later in Score Game</div>
+                  </div>
+                </section>
+
+                <section class="bench-card opponent-lineup-help">
+                  <div class="pregame-panel-head">
+                    <div>
+                      <h3>Quick Entry</h3>
+                      <p class="player-meta">Use tab or return to move down the order quickly on iPad.</p>
+                    </div>
+                  </div>
+                  <p class="player-meta">Positions can be added later when opponent defensive tracking is expanded. For now, this keeps the scoring order clean and fast.</p>
+                </section>
+
+                <section class="bench-card opponent-roster-import-card" id="opponentRosterImportPanel" hidden>
+                  <div class="pregame-panel-head opponent-roster-import-head">
+                    <div>
+                      <h3>NABA Roster</h3>
+                      <p class="player-meta" id="opponentRosterImportStatus">Load a roster to fill batting spots from the league site.</p>
+                    </div>
+                  </div>
+                  <label class="opponent-roster-search">
+                    <span>Find Player</span>
+                    <input id="opponentRosterSearch" type="search" placeholder="Search roster" autocomplete="off">
+                  </label>
+                  <div class="opponent-roster-list" id="opponentRosterList"></div>
+                </section>
+
+                <div class="pregame-actions">
+                  <button type="button" class="secondary-action" id="backToLineupBuilderBtn">Back</button>
+                  <button type="button" class="primary-action" id="startFromOpponentLineupBtn">Start Game</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="financeView" data-panel="finance" data-admin-only>
+          <div class="section-head finance-page-head">
+            <div>
+              <p class="eyebrow">Admin</p>
+              <h2>Season financial planner</h2>
+              <p class="player-meta">Track team fees, player dues, contributions, payments, and outstanding balances by season.</p>
+            </div>
+            <div class="finance-page-actions">
+              <button type="button" class="secondary-action compact-action" id="financeExportTransactionsBtn">Export Transactions</button>
+              <button type="button" class="secondary-action compact-action" id="financeRefreshBtn">Refresh</button>
+              <button type="button" class="primary-action" id="financeSaveBtn">Save Planner</button>
+            </div>
+          </div>
+          <div class="finance-planner-status" id="financePlannerStatus">Loading planner...</div>
+          <div class="finance-planner" id="financePlannerBody"></div>
+        </section>
+
+        <section class="view" id="rosterView" data-panel="roster">
+          <div id="publicRoster" data-lions-v8 hidden></div>
+          <div class="section-head roster-page-head">
+            <div class="roster-page-title">
+              <p class="eyebrow">Roster</p>
+              <h2>Player cards</h2>
+            </div>
+            <button class="primary-action" id="addPlayerBtn" data-admin-only hidden>Add Player</button>
+          </div>
+          <form class="player-form roster-player-form" id="playerForm">
+            <label class="roster-search-field">
+              <span class="roster-search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-3.5-3.5"></path>
+                </svg>
+              </span>
+              <input id="rosterSearchInput" placeholder="Search player name..." autocomplete="off">
+            </label>
+            <div class="roster-player-details" id="rosterPlayerDetails" hidden>
+              <input id="playerNumber" placeholder="#   e.g. 12" autocomplete="off" inputmode="numeric">
+              <input id="playerName" placeholder="Player name" autocomplete="off" required>
+              <input id="playerPositions" placeholder="Positions   C, SS, INF" autocomplete="off" list="rosterPositionOptions">
+              <select id="playerPrimaryPosition">
+                <option value="UTL">Primary Pos   UTL</option>
+                <option value="COACH">Primary Pos   Coach</option>
+                <option value="P">Primary Pos   P</option>
+                <option value="C">Primary Pos   C</option>
+                <option value="INF">Primary Pos   INF</option>
+                <option value="1B">Primary Pos   1B</option>
+                <option value="2B">Primary Pos   2B</option>
+                <option value="3B">Primary Pos   3B</option>
+                <option value="SS">Primary Pos   SS</option>
+                <option value="LF">Primary Pos   LF</option>
+                <option value="CF">Primary Pos   CF</option>
+                <option value="RF">Primary Pos   RF</option>
+                <option value="OF">Primary Pos   OF</option>
+                <option value="DH">Primary Pos   DH</option>
+              </select>
+              <select id="playerBats">
+                <option value="R">Bats  R</option>
+                <option value="L">Bats  L</option>
+                <option value="S">Bats  S</option>
+              </select>
+              <select id="playerThrows">
+                <option value="R">Throws  R</option>
+                <option value="L">Throws  L</option>
+                <option value="S">Throws  S</option>
+              </select>
+              <input id="playerHeight" placeholder="Height   6'1&quot;" autocomplete="off">
+              <input id="playerWeight" placeholder="Weight   195 lbs" autocomplete="off">
+              <button class="primary-action" id="savePlayerBtn" type="submit">Save Player</button>
+              <button class="ghost-action" id="cancelPlayerEditBtn" type="button" data-admin-only hidden>Cancel</button>
+            </div>
+            <datalist id="rosterPositionOptions">
+              <option value="COACH"></option>
+              <option value="UTL"></option>
+              <option value="P"></option>
+              <option value="C"></option>
+              <option value="INF"></option>
+              <option value="1B"></option>
+              <option value="2B"></option>
+              <option value="3B"></option>
+              <option value="SS"></option>
+              <option value="LF"></option>
+              <option value="CF"></option>
+              <option value="RF"></option>
+              <option value="OF"></option>
+              <option value="DH"></option>
+            </datalist>
+          </form>
+            <div class="roster-toolbar roster-toolbar-shell">
+              <div class="roster-toolbar-main">
+                <label>
+                  Roster view
+                <select id="rosterFilter">
+                  <option value="active">Active players</option>
+                  <option value="inactive">Inactive players</option>
+                  <option value="all">All players</option>
+                </select>
+              </label>
+              <span class="player-meta" id="rosterFilterSummary">Showing active players</span>
+            </div>
+              <div class="roster-toolbar-actions">
+                <div class="roster-view-toggle" role="group" aria-label="Roster layout">
+                  <button type="button" class="secondary-action compact-action is-active" id="rosterCardsViewBtn" data-roster-view="cards">Cards</button>
+                  <button type="button" class="secondary-action compact-action" id="rosterListViewBtn" data-roster-view="list">List</button>
+                </div>
+              </div>
+            </div>
+          <div class="roster-grid" id="rosterGrid"></div>
+          <div class="stats-table-wrap roster-list-shell" id="rosterListShell" hidden>
+            <div class="stats-table-shell-head">
+              <div class="stats-table-head-copy">
+                <h3 class="stats-subhead">Roster List</h3>
+                <p class="player-meta" id="rosterListMeta">Full roster snapshot.</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+                <table class="stats-table roster-list-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Player</th>
+                      <th>Pos</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rosterListBody"></tbody>
+                </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="statsView" data-panel="stats">
+          <div id="publicStats" data-lions-v8 hidden></div>
+          <div class="section-head stats-page-head">
+            <div class="stats-page-title">
+              <p class="eyebrow">Stats</p>
+              <h2>Season roster stats</h2>
+              <p class="player-meta">View advanced stats and leaderboards for this season.</p>
+            </div>
+            <div class="stats-page-actions">
+              <span class="player-meta stats-page-updated">Updates from completed and in-progress games</span>
+              <button type="button" class="secondary-action compact-action" id="bulkStatEditBtn" data-admin-only hidden>Enter Game Stats</button>
+              <label class="schedule-season-chip" for="statsSeasonSelect" aria-label="Choose stats season">
+                <span class="schedule-season-chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4.5" width="18" height="16" rx="2.5"></rect>
+                    <path d="M8 2.8v3.4M16 2.8v3.4M3 9.3h18"></path>
+                  </svg>
+                </span>
+                <span class="schedule-season-chip-label">2026 Season</span>
+                <select id="statsSeasonSelect" class="schedule-season-select" aria-label="Stats season"></select>
+                <span class="schedule-season-chip-caret" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 7.5 10 12.5 15 7.5"></path>
+                  </svg>
+                </span>
+              </label>
+              <label class="schedule-season-chip stats-game-type-chip" for="statsGameTypeSelect" aria-label="Choose stats split">
+                <span class="schedule-season-chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6.5h16"></path>
+                    <path d="M7 12h10"></path>
+                    <path d="M10 17.5h4"></path>
+                  </svg>
+                </span>
+                <span class="schedule-season-chip-label">All Games</span>
+                <select id="statsGameTypeSelect" class="schedule-season-select" aria-label="Stats split"></select>
+                <span class="schedule-season-chip-caret" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 7.5 10 12.5 15 7.5"></path>
+                  </svg>
+                </span>
+              </label>
+            </div>
+          </div>
+          <div class="stats-focus-banner" id="statsFocusBanner" hidden>
+            <div class="stats-focus-copy">
+              <strong id="statsFocusLabel">Showing stats for one player.</strong>
+              <span class="player-meta">Across all games in the selected season.</span>
+            </div>
+            <button type="button" class="secondary-action compact-action" id="clearStatsFocusBtn">Show Full Team</button>
+          </div>
+          <article class="stats-dashboard-empty" id="statsDashboardEmpty" hidden>
+            <p class="eyebrow">Lions Analytics</p>
+            <h3>No season stats yet.</h3>
+            <p>Score a game to populate the Lions dashboard.</p>
+          </article>
+          <article class="stats-snapshot-card">
+            <div class="mini-head">
+              <h3 class="stats-subhead">Team Stats Snapshot</h3>
+            </div>
+            <div class="stats-snapshot-grid" id="statsSnapshotGrid"></div>
+          </article>
+          <section class="stats-dashboard-grid" id="statsDashboardGrid">
+            <article class="stats-spotlight-card" id="statsPlayerSpotlight">
+              <p class="player-meta">Player Spotlight</p>
+            </article>
+            <div class="stats-profile-carousel" aria-label="Team profile cards">
+              <article class="stats-profile-card" id="statsOffensiveProfile">
+                <p class="player-meta">Team Offensive Profile</p>
+              </article>
+              <article class="stats-profile-card" id="statsPitchingProfile">
+                <p class="player-meta">Team Pitching Profile</p>
+              </article>
+            </div>
+          </section>
+          <article class="stats-leaders-shell">
+            <div class="stats-mode-tabs" id="statsModeTabs" role="tablist" aria-label="Stats mode">
+              <button type="button" class="stats-mode-tab is-active" data-stats-mode="hitting" role="tab" aria-selected="true">Hitting</button>
+              <button type="button" class="stats-mode-tab" data-stats-mode="pitching" role="tab" aria-selected="false">Pitching</button>
+            </div>
+            <div class="mini-head stats-leaders-head">
+              <h3 class="stats-subhead" id="statsLeadersSectionTitle">Hitting Leaders</h3>
+            </div>
+            <div class="leader-grid stats-leader-grid" id="leadersGrid"></div>
+            <section class="stats-hot-bats" id="statsHotBats">
+              <div class="mini-head">
+                <div>
+                  <h3 class="stats-subhead">Hot Bats</h3>
+                  <p class="player-meta">Hottest Bats across the past 3 games</p>
+                </div>
+              </div>
+              <div class="stats-hot-bats-grid" id="statsHotBatsGrid"></div>
+            </section>
+          </article>
+          <article class="stats-spray-shell">
+            <div class="stats-spray-feature">
+              <div class="stats-spray-preview" aria-hidden="true">
+                <div class="field-layer field-background stats-field-background">
+                  <img class="field-background-art stats-field-background-art" src="assets/branding/oakmont-field-v6-legacy-compatible.svg?v=2026.12.16-build-364" alt="" aria-hidden="true">
+                </div>
+                <div class="stats-spray-preview-markers" id="statsSprayPreviewMarkers"></div>
+              </div>
+              <div class="stats-spray-copy">
+                <div class="mini-head">
+                  <h3 class="stats-subhead">Spray Chart</h3>
+                </div>
+                <p class="player-meta" id="statsSpraySummary">See where your team is putting balls in play.</p>
+                <div class="stats-spray-legend" aria-label="Spray chart legend">
+                  <span><span class="stats-spray-legend-dot hit"></span>Hit</span>
+                  <span><span class="stats-spray-legend-dot out"></span>Out</span>
+                </div>
+                <div class="stats-spray-actions">
+                  <button type="button" class="secondary-action spray-toggle" id="toggleStatsSprayBtn">
+                    <span>Open Spray Chart</span>
+                    <svg class="inline-chevron-icon inline-chevron-icon--right" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <path class="inline-chevron-icon-main" d="M6 3l5 5-5 5"></path>
+                      <path class="inline-chevron-icon-claw" d="M3.5 5.25 6.25 8 3.5 10.75"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="stats-tendencies-panel" id="statsTendenciesPanel"></div>
+            </div>
+          </article>
+          <div class="stats-table-wrap" id="statsHittingSection">
+            <div class="stats-table-shell-head">
+              <div class="stats-table-head-copy">
+                <h3 class="stats-subhead">Hitting Stats</h3>
+                <p class="player-meta" id="statsHittingMeta">Full season roster batting lines.</p>
+              </div>
+              <div class="stats-table-actions">
+                <label class="stats-desktop-player-filter" for="desktopHitPlayerSelect">
+                  Player
+                  <select id="desktopHitPlayerSelect" aria-label="Filter hitting stats by player"></select>
+                </label>
+                <button type="button" class="secondary-action" id="statsHittingExportBtn">Export</button>
+              </div>
+            </div>
+            <p class="stats-mobile-hint">Swipe sideways to see more stats.</p>
+            <div class="stats-mobile-controls">
+              <label>
+                Player
+                <select id="mobileHitPlayerSelect"></select>
+              </label>
+              <label>
+                Game
+                <select id="mobileHitGameSelect"></select>
+              </label>
+            </div>
+            <div class="stats-mobile-list" id="mobileHittingStatsList"></div>
+            <div class="stats-table-scroll">
+              <table class="stats-table stats-table-hitting">
+                <thead>
+                  <tr>
+                    <th><button type="button" data-hit-sort="name" title="Player Name" aria-label="Player Name">Player</button></th>
+                    <th><button type="button" data-hit-sort="gp" title="Games Played" aria-label="Games Played">GP</button></th>
+                    <th><button type="button" data-hit-sort="pa" title="Plate Appearances" aria-label="Plate Appearances">PA</button></th>
+                    <th><button type="button" data-hit-sort="ab" title="At Bats" aria-label="At Bats">AB</button></th>
+                    <th><button type="button" data-hit-sort="h" title="Hits" aria-label="Hits">H</button></th>
+                    <th><button type="button" data-hit-sort="singles" title="Singles" aria-label="Singles">1B</button></th>
+                    <th><button type="button" data-hit-sort="doubles" title="Doubles" aria-label="Doubles">2B</button></th>
+                    <th><button type="button" data-hit-sort="triples" title="Triples" aria-label="Triples">3B</button></th>
+                    <th><button type="button" data-hit-sort="hr" title="Home Runs" aria-label="Home Runs">HR</button></th>
+                    <th><button type="button" data-hit-sort="avg" title="Batting Average" aria-label="Batting Average">AVG</button></th>
+                    <th><button type="button" data-hit-sort="ops" title="On-base Plus Slugging" aria-label="On-base Plus Slugging">OPS</button></th>
+                    <th><button type="button" data-hit-sort="runs" title="Runs Scored" aria-label="Runs Scored">R</button></th>
+                    <th><button type="button" data-hit-sort="obp" title="On-base Percentage" aria-label="On-base Percentage">OBP</button></th>
+                    <th><button type="button" data-hit-sort="slg" title="Slugging Percentage" aria-label="Slugging Percentage">SLG</button></th>
+                    <th><button type="button" data-hit-sort="rbi" title="Runs Batted In" aria-label="Runs Batted In">RBI</button></th>
+                    <th><button type="button" data-hit-sort="bb" title="Walks" aria-label="Walks">BB</button></th>
+                    <th><button type="button" data-hit-sort="hbp" title="Hit By Pitch" aria-label="Hit By Pitch">HBP</button></th>
+                    <th><button type="button" data-hit-sort="k" title="Strikeouts" aria-label="Strikeouts">K</button></th>
+                    <th><button type="button" data-hit-sort="sb" title="Stolen Bases" aria-label="Stolen Bases">SB</button></th>
+                    <th><button type="button" data-hit-sort="cs" title="Caught Stealing" aria-label="Caught Stealing">CS</button></th>
+                    <th><button type="button" data-hit-sort="po" title="Picked Off" aria-label="Picked Off">PO</button></th>
+                    <th><button type="button" data-hit-sort="roe" title="Reached on Error" aria-label="Reached on Error">ROE</button></th>
+                    <th><button type="button" data-hit-sort="errors" title="Errors" aria-label="Errors">E</button></th>
+                    <th id="hittingStatsEditHeader" data-admin-only hidden>Edit</th>
+                  </tr>
+                </thead>
+                <tbody id="hittingStatsBody"></tbody>
+              </table>
+            </div>
+            <section class="stats-player-game-log" id="hittingPlayerGameLog" aria-live="polite" hidden></section>
+          </div>
+          <div class="stats-table-wrap" id="statsPitchingSection">
+            <div class="stats-table-shell-head">
+              <div class="stats-table-head-copy">
+                <h3 class="stats-subhead">Pitching Stats</h3>
+                <p class="player-meta" id="statsPitchingMeta">Season pitching lines and run prevention.</p>
+              </div>
+              <div class="stats-table-actions">
+                <label class="stats-desktop-player-filter" for="desktopPitPlayerSelect">
+                  Player
+                  <select id="desktopPitPlayerSelect" aria-label="Filter pitching stats by player"></select>
+                </label>
+                <button type="button" class="secondary-action" id="statsPitchingExportBtn">Export</button>
+              </div>
+            </div>
+            <p class="stats-mobile-hint">Swipe sideways to see more stats.</p>
+            <div class="stats-mobile-controls">
+              <label>
+                Player
+                <select id="mobilePitPlayerSelect"></select>
+              </label>
+              <label>
+                Game
+                <select id="mobilePitGameSelect"></select>
+              </label>
+            </div>
+            <div class="stats-mobile-list" id="mobilePitchingStatsList"></div>
+            <div class="stats-table-scroll">
+              <table class="stats-table stats-table-pitching">
+                <thead>
+                  <tr>
+                    <th><button type="button" data-pit-sort="name" title="Player Name" aria-label="Player Name">Player</button></th>
+                    <th><button type="button" data-pit-sort="wins" title="Wins" aria-label="Wins">W</button></th>
+                    <th><button type="button" data-pit-sort="losses" title="Losses" aria-label="Losses">L</button></th>
+                    <th><button type="button" data-pit-sort="noDecision" title="No Decisions" aria-label="No Decisions">ND</button></th>
+                    <th><button type="button" data-pit-sort="outs" title="Innings Pitched" aria-label="Innings Pitched">IP</button></th>
+                    <th><button type="button" data-pit-sort="pitches" title="Number of Pitches" aria-label="Number of Pitches">NP</button></th>
+                    <th><button type="button" data-pit-sort="balls" title="Balls Thrown" aria-label="Balls Thrown">Ball</button></th>
+                    <th><button type="button" data-pit-sort="strikes" title="Strikes Thrown" aria-label="Strikes Thrown">Str</button></th>
+                    <th><button type="button" data-pit-sort="strikeRate" title="Strike Percentage" aria-label="Strike Percentage">Str%</button></th>
+                    <th><button type="button" data-pit-sort="batters" title="Batters Faced" aria-label="Batters Faced">BF</button></th>
+                    <th><button type="button" data-pit-sort="h" title="Hits Allowed" aria-label="Hits Allowed">H</button></th>
+                    <th><button type="button" data-pit-sort="runs" title="Runs Allowed" aria-label="Runs Allowed">R</button></th>
+                    <th><button type="button" data-pit-sort="era" title="Earned Run Average" aria-label="Earned Run Average">ERA</button></th>
+                    <th><button type="button" data-pit-sort="bb" title="Walks Allowed" aria-label="Walks Allowed">BB</button></th>
+                    <th><button type="button" data-pit-sort="hbp" title="Hit Batters" aria-label="Hit Batters">HBP</button></th>
+                    <th><button type="button" data-pit-sort="k" title="Strikeouts" aria-label="Strikeouts">K</button></th>
+                    <th><button type="button" data-pit-sort="kRate" title="Strikeout Percentage" aria-label="Strikeout Percentage">K%</button></th>
+                    <th><button type="button" data-pit-sort="bbRate" title="Walk Percentage" aria-label="Walk Percentage">BB%</button></th>
+                    <th><button type="button" data-pit-sort="kbb" title="Strikeout-to-Walk Ratio" aria-label="Strikeout-to-Walk Ratio">K/BB</button></th>
+                    <th><button type="button" data-pit-sort="k9" title="Strikeouts per Nine Innings" aria-label="Strikeouts per Nine Innings">K/9</button></th>
+                    <th><button type="button" data-pit-sort="r9" title="Runs Allowed per Nine Innings" aria-label="Runs Allowed per Nine Innings">R/9</button></th>
+                    <th><button type="button" data-pit-sort="whip" title="Walks and Hits per Inning Pitched" aria-label="Walks and Hits per Inning Pitched">WHIP</button></th>
+                    <th><button type="button" data-pit-sort="pitchesPerInning" title="Pitches per Inning" aria-label="Pitches per Inning">P/IP</button></th>
+                    <th id="pitchingStatsEditHeader" data-admin-only hidden>Edit</th>
+                  </tr>
+                </thead>
+                <tbody id="pitchingStatsBody"></tbody>
+              </table>
+            </div>
+            <section class="stats-player-game-log" id="pitchingPlayerGameLog" aria-live="polite" hidden></section>
+          </div>
+        </section>
+
+        <section class="view highlights-page" id="highlightsView" data-panel="highlights">
+          <div id="publicMedia" data-lions-v8 hidden></div>
+          <div class="section-head highlights-page-head">
+            <div>
+              <p class="eyebrow">Highlights</p>
+              <h2>Game highlights</h2>
+              <p class="player-meta">Game recaps, walk-offs, defensive gems, and player moments.</p>
+            </div>
+          </div>
+          <section class="public-highlight-featured" id="publicHighlightFeatured" aria-label="Featured highlight"></section>
+          <section class="highlights-library-panel" aria-label="Highlight library">
+            <div class="highlights-controls">
+              <div class="highlight-filter-chips" id="highlightFilterChips" role="list" aria-label="Filter highlights"></div>
+              <label class="highlight-search-wrap">
+                <span class="sr-only">Search highlights</span>
+                <span class="highlight-search-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="6.5"></circle>
+                    <path d="M16 16l4 4"></path>
+                  </svg>
+                </span>
+                <input id="highlightSearchInput" type="search" placeholder="Search highlights..." autocomplete="off">
+              </label>
+            </div>
+            <div class="public-highlights-grid" id="publicHighlightsGrid"></div>
+            <p class="player-meta public-highlights-status" id="publicHighlightsStatus">No highlights loaded.</p>
+          </section>
+          <div class="highlights-admin-tools" id="highlightsAdminTools" data-admin-only hidden>
+            <div class="mini-head highlights-admin-head">
+              <div>
+                <p class="eyebrow">Admin</p>
+                <h3>Highlight Manager</h3>
+              </div>
+              <span class="player-meta">Manage YouTube links for completed games.</span>
+            </div>
+            <div class="highlights-admin-grid">
+            <form class="highlight-form" id="highlightForm">
+              <div class="mini-head">
+                <div>
+                  <p class="eyebrow">Game Highlights</p>
+                  <h3 id="highlightFormTitle">Add Highlight</h3>
+                </div>
+                <button type="button" class="secondary-action compact-action" id="highlightResetBtn">Clear</button>
+              </div>
+              <label>
+                Completed Game
+                <select id="highlightsGameSelect"></select>
+              </label>
+              <label>
+                YouTube URL
+                <input id="highlightUrlInput" type="url" placeholder="https://youtu.be/..." autocomplete="off" required>
+              </label>
+              <label>
+                Title
+                <input id="highlightTitleInput" placeholder="Walk-off single" autocomplete="off" required>
+              </label>
+              <label>
+                Description
+                <textarea id="highlightDescriptionInput" rows="4" placeholder="Short context for this clip"></textarea>
+              </label>
+              <fieldset class="highlight-tag-picker" id="highlightTagPicker">
+                <legend>Tags</legend>
+                <label class="highlight-tag-option">
+                  <input type="checkbox" value="game-recaps" data-highlight-tag-input>
+                  <span>Game Recap</span>
+                </label>
+                <label class="highlight-tag-option">
+                  <input type="checkbox" value="walk-offs" data-highlight-tag-input>
+                  <span>Walk-Off</span>
+                </label>
+                <label class="highlight-tag-option">
+                  <input type="checkbox" value="top-plays" data-highlight-tag-input checked>
+                  <span>Top Play</span>
+                </label>
+                <label class="highlight-tag-option">
+                  <input type="checkbox" value="player-highlights" data-highlight-tag-input>
+                  <span>Player Highlight</span>
+                </label>
+                <label class="highlight-tag-option">
+                  <input type="checkbox" value="pitching" data-highlight-tag-input>
+                  <span>Pitching</span>
+                </label>
+                <label class="highlight-tag-option">
+                  <input type="checkbox" value="defense" data-highlight-tag-input>
+                  <span>Defense / Fielding</span>
+                </label>
+              </fieldset>
+              <label class="highlight-season-video-option">
+                <input id="highlightSeasonVideoInput" type="checkbox">
+                <span>
+                  <strong>Season Highlight Video</strong>
+                  <small>Use this clip on the homepage season video card.</small>
+                </span>
+              </label>
+              <div class="highlight-tag-grid">
+                <label>
+                  Inning
+                  <input id="highlightInningInput" placeholder="B6" autocomplete="off">
+                </label>
+                <label>
+                  Play Type
+                  <input id="highlightPlayTypeInput" list="highlightPlayTypeOptions" placeholder="RBI single" autocomplete="off">
+                </label>
+              </div>
+              <datalist id="highlightPlayTypeOptions">
+                <option value="Single"></option>
+                <option value="Double"></option>
+                <option value="Triple"></option>
+                <option value="Home Run"></option>
+                <option value="RBI"></option>
+                <option value="Defensive Play"></option>
+                <option value="Strikeout"></option>
+                <option value="Stolen Base"></option>
+              </datalist>
+              <label>
+                Players
+                <select id="highlightPlayersSelect" multiple size="6"></select>
+              </label>
+              <button type="submit" class="primary-action" id="highlightSaveBtn">Save Highlight</button>
+            </form>
+
+            <section class="highlights-list-shell">
+              <div class="mini-head">
+                <div>
+                  <p class="eyebrow">Saved Records</p>
+                  <h3>Selected Game</h3>
+                </div>
+                <span class="player-meta" id="highlightsStatus">No highlights loaded.</span>
+              </div>
+              <div class="highlights-list" id="highlightsList"></div>
+            </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="archiveView" data-panel="archive">
+          <div id="publicArchive" data-lions-v8 hidden></div>
+          <div class="section-head archive-page-head">
+            <div class="archive-page-title">
+              <p class="eyebrow">Past Games</p>
+              <h2>Past Games</h2>
+              <p class="player-meta">Browse and review your past games.</p>
+            </div>
+          </div>
+          <div class="archive-toolbar">
+            <div class="archive-toolbar-spacer" aria-hidden="true"></div>
+            <div class="archive-toolbar-side">
+              <div class="archive-toolbar-actions">
+                <label class="schedule-season-chip" for="archiveSeasonSelect" aria-label="Choose archive season">
+                  <span class="schedule-season-chip-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                      <path d="M8 3v4M16 3v4M3 10h18"></path>
+                    </svg>
+                  </span>
+                  <span class="schedule-season-chip-label">2026 Season</span>
+                  <select id="archiveSeasonSelect" class="schedule-season-select" aria-label="Archive season"></select>
+                  <span class="schedule-season-chip-caret" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 6l4 4 4-4"></path>
+                    </svg>
+                  </span>
+                </label>
+                <label class="schedule-season-chip archive-game-type-chip" for="archiveGameTypeSelect" aria-label="Choose past game type">
+                  <span class="schedule-season-chip-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 9h12"></path>
+                      <path d="M7 4h10v4a5 5 0 0 1-10 0V4Z"></path>
+                      <path d="M9 20h6"></path>
+                      <path d="M12 13v7"></path>
+                    </svg>
+                  </span>
+                  <span class="schedule-season-chip-label">Regular Season</span>
+                  <select id="archiveGameTypeSelect" class="schedule-season-select" aria-label="Past game type">
+                    <option value="regular">Regular Season</option>
+                    <option value="postseason">Post Season</option>
+                  </select>
+                  <span class="schedule-season-chip-caret" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 6l4 4 4-4"></path>
+                    </svg>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <section class="archive-postseason-bracket playoff-bracket-shell" id="archivePostseasonBracketPanel" hidden>
+            <div class="archive-postseason-bracket-head">
+              <div>
+                <p class="eyebrow">Postseason</p>
+                <h3 id="archivePostseasonBracketTitle">Playoff Bracket</h3>
+                <p class="player-meta" id="archivePostseasonBracketMeta">Select a Lions game in the bracket to open its box score.</p>
+              </div>
+              <button type="button" class="secondary-action compact-action archive-bracket-toggle" id="archiveBracketToggleBtn" aria-expanded="true">Minimize Bracket</button>
+            </div>
+            <div class="playoff-bracket-grid archive-bracket-grid" id="archiveBracketGrid"></div>
+            <div class="playoff-bracket-empty" id="archiveBracketEmpty" hidden>
+              <h3>No playoff bracket yet.</h3>
+              <p class="player-meta">Create postseason games or use the admin bracket editor to build the bracket.</p>
+            </div>
+          </section>
+          <section class="lineup-builder" id="gameSummaryPanel">
+            <div class="mini-head">
+              <div>
+                <h3 id="gameSummaryTitle">Game Summary</h3>
+                <span class="player-meta" id="gameSummaryMeta">Completed game details</span>
+              </div>
+              <button type="button" class="secondary-action" id="closeGameSummaryBtn">Close</button>
+            </div>
+            <div id="gameSummaryBody"></div>
+          </section>
+          <div class="archive-grid" id="archiveGrid"></div>
+        </section>
+
+        <section class="view" id="playoffBracketView" data-panel="bracket">
+          <div id="publicBracket" data-lions-v8 hidden></div>
+          <div class="section-head playoff-bracket-page-head">
+            <div>
+              <p class="eyebrow">Postseason</p>
+              <h2 id="playoffBracketPageTitle">Playoff Bracket</h2>
+              <p class="player-meta" id="playoffBracketPageMeta">Postseason matchups and results.</p>
+            </div>
+            <div class="schedule-page-actions">
+              <button type="button" class="secondary-action compact-action" id="playoffBracketScheduleBtn">Schedule</button>
+              <button type="button" class="secondary-action compact-action" id="playoffBracketPastGamesBtn">Past Games</button>
+            </div>
+          </div>
+          <section class="playoff-bracket-shell">
+            <div class="playoff-bracket-grid" id="playoffBracketGrid"></div>
+            <div class="playoff-bracket-empty" id="playoffBracketEmpty" hidden>
+              <h3>No playoff bracket yet.</h3>
+              <p class="player-meta">Create postseason games or use the admin bracket editor to build the bracket.</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="boxScoreView" data-panel="boxscore">
+          <div id="publicBoxScore" data-lions-v8 hidden></div>
+          <div class="box-score-mobile-head">
+            <div class="box-score-mobile-head-top">
+              <button type="button" class="box-score-mobile-back" id="boxScoreMobileBackBtn" aria-label="Back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 5L8 12L15 19"></path>
+                </svg>
+              </button>
+              <p class="eyebrow">Box Score</p>
+              <button type="button" class="secondary-action box-score-mobile-return" id="boxScoreMobileReturnBtn">Past Games</button>
+            </div>
+            <div class="box-score-mobile-title-block">
+              <h2 id="boxScoreMobileTitle">Game box score</h2>
+              <p class="box-score-mobile-meta-primary" id="boxScoreMobileMetaPrimary">Choose a game to view the box score.</p>
+              <p class="box-score-mobile-meta-secondary" id="boxScoreMobileMetaSecondary"></p>
+            </div>
+          </div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Box Score</p>
+              <h2 id="boxScoreTitle">Game box score</h2>
+            </div>
+            <div class="button-row">
+              <label class="scorebook-game-picker">
+                Game
+                <select id="boxScoreGameSelect"></select>
+              </label>
+              <div class="box-score-game-nav" aria-label="Box score game navigation">
+                <button type="button" class="secondary-action compact-action" id="boxScorePrevGameBtn">Previous Game</button>
+                <button type="button" class="secondary-action compact-action" id="boxScoreNextGameBtn">Next Game</button>
+              </div>
+              <button type="button" class="secondary-action" id="boxScoreEditBtn" data-admin-only hidden>Edit Box Score</button>
+              <button type="button" class="secondary-action" id="boxScoreBackBtn">Back to Past Games</button>
+            </div>
+          </div>
+          <p class="player-meta scorebook-meta" id="boxScoreMeta">Choose a game to view the box score.</p>
+          <div class="box-score-summary-shell">
+            <section class="box-score-card box-score-summary" id="boxScoreSummary"></section>
+          </div>
+          <section class="box-score-card box-score-stars-card" id="boxScoreStars"></section>
+          <div class="box-score-mobile-toolbar">
+            <label class="scorebook-game-picker box-score-mobile-picker">
+              Game
+              <select id="boxScoreMobileGameSelect"></select>
+            </label>
+            <div class="box-score-game-nav box-score-mobile-game-nav" aria-label="Box score game navigation">
+              <button type="button" class="secondary-action compact-action" id="boxScoreMobilePrevGameBtn">Prev</button>
+              <button type="button" class="secondary-action compact-action" id="boxScoreMobileNextGameBtn">Next</button>
+            </div>
+            <button type="button" class="secondary-action box-score-mobile-share" id="boxScoreMobileShareBtn">Share</button>
+            <button type="button" class="secondary-action box-score-mobile-edit" id="boxScoreMobileEditBtn" data-admin-only hidden>Edit</button>
+          </div>
+          <section class="box-score-card">
+            <div class="mini-head">
+              <h3>Line Score</h3>
+              <span>Runs, hits, and errors by team</span>
+            </div>
+            <p class="box-score-mobile-hint">Swipe sideways to see the full line score.</p>
+            <div class="box-score-table-wrap">
+              <table class="box-score-table line-score-table">
+                <thead id="boxScoreLineHead"></thead>
+                <tbody id="boxScoreLineBody"></tbody>
+              </table>
+            </div>
+          </section>
+          <div class="box-score-tabs" id="boxScoreTeamTabs" role="tablist" aria-label="Box score team"></div>
+          <button type="button" class="secondary-action box-score-mobile-stats-btn" id="boxScoreMobileStatsBtn">View Full Stats</button>
+          <section class="box-score-card box-score-detail-card">
+            <div class="mini-head">
+              <h3 id="boxScoreBattingTitle">Batting</h3>
+              <span data-mobile-label="Scroll for more">Full hitting line, base running, and rates</span>
+            </div>
+            <p class="box-score-mobile-hint">Swipe sideways to see the full batting line.</p>
+            <div class="box-score-table-wrap">
+              <table class="box-score-table batting-box-table">
+                <thead id="boxScoreBattingHead"></thead>
+                <tbody id="boxScoreBattingBody"></tbody>
+                <tfoot id="boxScoreBattingFoot"></tfoot>
+              </table>
+            </div>
+          </section>
+          <section class="box-score-card box-score-detail-card">
+            <div class="mini-head">
+              <h3 id="boxScorePitchingTitle">Pitching</h3>
+              <span data-mobile-label="Scroll for more">Current v1 pitching line</span>
+            </div>
+            <p class="box-score-mobile-hint">Swipe sideways to see the full pitching line.</p>
+            <div class="box-score-table-wrap">
+              <table class="box-score-table pitching-box-table">
+                <thead>
+                  <tr>
+                    <th>Pitcher</th>
+                    <th>IP</th>
+                    <th>H</th>
+                    <th>R</th>
+                    <th>ER</th>
+                    <th>BB</th>
+                    <th>SO</th>
+                  </tr>
+                </thead>
+                <tbody id="boxScorePitchingBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+      <nav class="mobile-bottom-nav" aria-label="Primary mobile navigation">
+        <button class="mobile-bottom-nav-tab is-active" data-view="home" type="button">
+          <span class="mobile-bottom-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.75 10.5L12 3.75L20.25 10.5V19.25C20.25 19.8023 19.8023 20.25 19.25 20.25H14.75V14.75H9.25V20.25H4.75C4.19772 20.25 3.75 19.8023 3.75 19.25V10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          <span>Home</span>
+        </button>
+        <button class="mobile-bottom-nav-tab" data-view="standings" type="button">
+          <span class="mobile-bottom-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 19.25H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 15.5V9.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 15.5V5.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15.5V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 9.75L12 5.75L17 12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          <span>Standings</span>
+        </button>
+        <button class="mobile-bottom-nav-tab" data-view="games" type="button">
+          <span class="mobile-bottom-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 3.75V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 3.75V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 9.5H20" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+          <span>Schedule</span>
+        </button>
+        <button class="mobile-bottom-nav-tab" data-view="roster" type="button">
+          <span class="mobile-bottom-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3.75" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 18.75C5.5 15.5744 8.07436 13 11.25 13H12.75C15.9256 13 18.5 15.5744 18.5 18.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span>Roster</span>
+        </button>
+        <button class="mobile-bottom-nav-tab" data-view="stats" type="button">
+          <span class="mobile-bottom-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 19.25V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 19.25V5.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 19.25V13.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span>Stats</span>
+        </button>
+        <button class="mobile-bottom-nav-tab" data-view="highlights" type="button">
+          <span class="mobile-bottom-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.25L15 12L10 14.75V9.25Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          <span>Clips</span>
+        </button>
+        <button class="mobile-bottom-nav-tab" data-view="archive" type="button">
+          <span class="mobile-bottom-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 10H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 14H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span>Past Games</span>
+        </button>
+      </nav>
+    </div>
+
+    <div data-lions-v8 class="v8-shell">
+      <footer class="v8-footer">
+        <div class="v8-wrap">
+          <div class="v8-brand"><img alt="" src="assets/branding/2027/lions-head.svg" width="56" height="56"><span><strong>OAKMONT LIONS</strong><small>BASEBALL CLUB</small></span></div>
+          <p>Pittsburgh NABA · AA Division</p>
+          <div class="v8-footer-access">
+            <span>Team Operations</span>
+            <button class="v8-button v8-secondary" data-v8-staff type="button">Team Staff Sign In <svg class="v8-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M5 4h7v7"/></svg></button>
+          </div>
+        </div>
+      </footer>
+      <nav aria-label="Mobile navigation" class="v8-bottom">
+          <a data-v8-view="home" href="/"><svg aria-hidden="true" class="v8-icon" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"/></svg>Home</a>
+          <a data-v8-view="games" href="/schedule"><svg aria-hidden="true" class="v8-icon" viewBox="0 0 24 24"><path d="M3 5h18v16H3z M7 3v4 M17 3v4 M3 10h18"/></svg>Schedule</a>
+          <a data-v8-view="stats" href="/stats"><svg aria-hidden="true" class="v8-icon" viewBox="0 0 24 24"><path d="M5 21V11 M12 21V3 M19 21V8"/></svg>Stats</a>
+          <a data-v8-view="roster" href="/roster"><svg aria-hidden="true" class="v8-icon" viewBox="0 0 24 24"><path d="M16 21v-3a4 4 0 00-4-4H8a4 4 0 00-4 4v3 M10 10a4 4 0 100-8 4 4 0 000 8 M20 21v-3a4 4 0 00-3-4 M16 2a4 4 0 010 8"/></svg>Roster</a>
+          <button type="button" id="v8-menu-toggle" aria-haspopup="dialog" aria-controls="v8-drawer" aria-expanded="false"><svg class="v8-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h.5 M12 12h.5 M19 12h.5" stroke-width="2.8" stroke-linecap="round"/></svg>More</button>
+      </nav>
+    </div>
+
+    <div class="modal-backdrop" id="adminAuthModal" hidden>
+      <div class="modal-card admin-auth-card" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
+        <div class="mini-head">
+          <h3 id="adminAuthTitle">Team Staff Sign In</h3>
+          <span class="player-meta" id="adminAuthModeLabel">Public view is read-only.</span>
+        </div>
+        <p class="player-meta" id="adminAuthMessage" role="status">Sign in with your Supabase admin account to unlock scoring and editing.</p>
+        <label class="wide">
+          Email
+          <input id="adminEmailInput" type="email" autocomplete="username" placeholder="Email address">
+        </label>
+        <label class="wide">
+          Password
+          <input id="adminPasswordInput" type="password" autocomplete="current-password" placeholder="Enter admin password">
+        </label>
+        <div class="button-row">
+          <button type="button" class="secondary-action" id="adminAuthCancelBtn">Cancel</button>
+          <button type="button" class="primary-action" id="adminAuthSubmitBtn">Sign In</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="gameHighlightsModal" hidden>
+      <div class="modal-card game-highlights-modal-card" role="dialog" aria-modal="true" aria-labelledby="gameHighlightsTitle">
+        <div class="mini-head">
+          <div>
+            <p class="eyebrow">Highlights</p>
+            <h3 id="gameHighlightsTitle">Game Highlights</h3>
+            <span class="player-meta" id="gameHighlightsMeta"></span>
+          </div>
+          <button type="button" class="secondary-action compact-action" id="closeGameHighlightsBtn">Close</button>
+        </div>
+        <div class="game-highlights-body" id="gameHighlightsBody"></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="quickScoreModal" hidden>
+      <div class="modal-card quick-score-modal-card" role="dialog" aria-modal="true" aria-labelledby="quickScoreTitle">
+        <div class="mini-head">
+          <div>
+            <h3 id="quickScoreTitle">Quick Score</h3>
+            <span class="player-meta" id="quickScoreMeta">Save final score</span>
+          </div>
+          <button type="button" class="compact-action" id="quickScoreCloseBtn" aria-label="Close quick score">Close</button>
+        </div>
+        <form id="quickScoreForm" class="quick-score-form">
+          <label>
+            <span id="quickScoreLionsLabel">Lions</span>
+            <input id="quickScoreLionsInput" name="lionsScore" type="number" min="0" max="99" step="1" inputmode="numeric">
+          </label>
+          <label>
+            <span id="quickScoreOpponentLabel">Opponent</span>
+            <input id="quickScoreOpponentInput" name="opponentScore" type="number" min="0" max="99" step="1" inputmode="numeric">
+          </label>
+          <div class="button-row wide">
+            <button type="button" class="secondary-action" id="quickScoreCancelBtn">Cancel</button>
+            <button type="submit" class="primary-action">Save Final Score</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="boxScoreEditModal" data-admin-only hidden>
+      <div class="modal-card box-score-edit-modal-card" role="dialog" aria-modal="true" aria-labelledby="boxScoreEditTitle">
+        <div class="mini-head">
+          <div>
+            <h3 id="boxScoreEditTitle">Edit Box Score</h3>
+            <span class="player-meta" id="boxScoreEditMeta">Update line score totals</span>
+          </div>
+          <button type="button" class="compact-action" id="boxScoreEditCloseBtn" aria-label="Close box score editor">Close</button>
+        </div>
+        <form id="boxScoreEditForm" class="box-score-edit-form">
+          <div class="box-score-edit-grid" id="boxScoreEditFields"></div>
+          <div class="button-row wide">
+            <button type="button" class="secondary-action" id="boxScoreEditCancelBtn">Cancel</button>
+            <button type="submit" class="primary-action">Save Box Score</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <template id="playerCardTemplateLegacy">
+      <article class="player-card">
+        <div class="player-card-logo" aria-hidden="true"></div>
+        <div class="player-card-overlay" aria-hidden="true"></div>
+        <div class="player-card-content">
+          <div class="player-topline">
+            <div>
+              <span class="number-pill"></span>
+              <div class="player-card-copy">
+                <h3></h3>
+                <p></p>
+              </div>
+            </div>
+            <div class="player-card-actions">
+              <button type="button" class="ghost-action player-edit-btn" data-player-edit>Edit</button>
+              <label class="active-toggle">
+                <span>Active</span>
+                <input type="checkbox">
+              </label>
+            </div>
+          </div>
+          <div class="player-grade-chip" data-player-grade>
+            <span class="player-grade-icon" aria-hidden="true">★</span>
+            <span class="player-grade-copy">
+              <strong data-player-grade-label>Starter</strong>
+              <span data-player-grade-value>0</span>
+            </span>
+          </div>
+          <div class="stat-strip"></div>
+          <div class="grade-row">
+            <label>Contact <input data-grade="contact" type="range" min="20" max="80"></label>
+            <label>Power <input data-grade="power" type="range" min="20" max="80"></label>
+            <label>Speed <input data-grade="speed" type="range" min="20" max="80"></label>
+            <label>Defense <input data-grade="defense" type="range" min="20" max="80"></label>
+          </div>
+          <button type="button" class="secondary-action roster-card-detail-btn" data-player-stats>View Stats</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="playerCardTemplate">
+      <article class="player-card">
+        <div class="player-card-content player-card-content--profile">
+          <div class="player-card-topline">
+            <div class="player-card-topline-main">
+              <span class="number-pill"></span>
+              <span class="player-card-topline-dot" aria-hidden="true"></span>
+              <span class="player-card-topline-positions" data-player-positions-summary></span>
+            </div>
+            <span class="player-position-pill" data-player-primary-position></span>
+          </div>
+          <div class="player-card-divider" aria-hidden="true"></div>
+          <div class="player-card-identity">
+            <div class="player-silhouette" aria-hidden="true">
+              <img data-player-silhouette-image alt="" loading="lazy">
+            </div>
+            <div class="player-card-copy">
+              <h3></h3>
+              <p data-player-card-meta></p>
+            </div>
+          </div>
+          <div class="player-card-divider" aria-hidden="true"></div>
+          <div class="player-card-info-list">
+            <div class="player-card-info-row">
+              <div class="player-card-info-label">
+                <span class="roster-meta-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 6.5L17.5 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M17.5 6.5L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M8 8.5L4.75 5.25C4.06 4.56 4.06 3.44 4.75 2.75C5.44 2.06 6.56 2.06 7.25 2.75L10.5 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 15.5L19.25 18.75C19.94 19.44 19.94 20.56 19.25 21.25C18.56 21.94 17.44 21.94 16.75 21.25L13.5 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>Bats / Throws</span>
+              </div>
+              <strong data-player-bats-throws></strong>
+            </div>
+            <div class="player-card-divider" aria-hidden="true"></div>
+            <div class="player-card-info-row">
+              <div class="player-card-info-label">
+                <span class="roster-meta-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3.75" y="7.25" width="16.5" height="9.5" rx="2" stroke="currentColor" stroke-width="1.9"/>
+                    <path d="M7 7.25V11.5M11 7.25V9.75M15 7.25V11.5M19 7.25V9.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>Height / Weight</span>
+              </div>
+              <strong data-player-height-weight></strong>
+            </div>
+          </div>
+          <button type="button" class="primary-action roster-card-detail-btn" data-player-stats>
+            <span class="roster-card-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 18V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 18V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18 18V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>View Stats</span>
+          </button>
+          <div class="roster-card-admin-actions" data-roster-admin-actions data-admin-only hidden>
+            <button type="button" class="ghost-action compact-action" data-player-edit>
+              <span class="roster-card-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 16.75V20H7.25L17.05 10.2L13.8 6.95L4 16.75Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                  <path d="M12.9 7.85L16.15 11.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M14.7 6.05L15.95 4.8C16.67 4.08 17.83 4.08 18.55 4.8L19.2 5.45C19.92 6.17 19.92 7.33 19.2 8.05L17.95 9.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Edit</span>
+            </button>
+            <button type="button" class="ghost-action compact-action roster-remove-btn" data-player-remove>
+              <span class="roster-card-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 7.5H19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M9 4.75H15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M8 7.5V18.25C8 19.2165 8.7835 20 9.75 20H14.25C15.2165 20 16 19.2165 16 18.25V7.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10.25 10.5V16.5M13.75 10.5V16.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Remove</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <div class="lions-win-overlay" id="lionsWinOverlay" hidden aria-hidden="true">
+      <div class="lions-win-scene">
+        <div class="lions-win-backdrop"></div>
+        <div class="lions-win-burst"></div>
+        <img
+          src="assets/win-animation/gold-spark-texture.png?v=jan15-r5"
+          alt=""
+          class="lions-win-sparks"
+          id="lionsWinSparks"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true">
+        <div class="lions-win-slashes" aria-hidden="true">
+          <img src="assets/win-animation/claw-slash-1.png?v=jan15-r5" alt="" class="lions-win-claw lions-win-claw-1" loading="lazy" decoding="async">
+          <img src="assets/win-animation/claw-slash-2.png?v=jan15-r5" alt="" class="lions-win-claw lions-win-claw-2" loading="lazy" decoding="async">
+          <img src="assets/win-animation/claw-slash-3.png?v=jan15-r5" alt="" class="lions-win-claw lions-win-claw-3" loading="lazy" decoding="async">
+        </div>
+        <div class="lions-win-logo-shell">
+          <div class="lions-win-logo-glow"></div>
+          <img
+            src="assets/win-animation/lion-win-logo.png?v=jan15-r5"
+            alt="Oakmont Lions win logo"
+            class="lions-win-logo"
+            id="lionsWinLogo"
+            loading="eager"
+            decoding="async">
+        </div>
+        <div class="lions-win-copy">
+          <div class="lions-win-title" id="lionsWinText">LIONS WIN</div>
+          <div class="lions-win-detail" id="lionsWinDetail">Lions 0 - 0 Opponent</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="half-inning-overlay" id="halfInningOverlay" hidden aria-hidden="true">
+      <div class="half-inning-center">
+        <div class="half-inning-flash" id="halfInningFlash"></div>
+        <div class="half-inning-line" id="halfInningLineTop"></div>
+        <div class="half-inning-title" id="halfInningTitle">TOP 1ST</div>
+        <div class="half-inning-subtitle" id="halfInningSubtitle">Lions batting</div>
+        <div class="half-inning-line half-inning-line-bottom" id="halfInningLineBottom"></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="lineupFocusModal" hidden>
+      <div class="modal-card lineup-focus-modal" role="dialog" aria-modal="true" aria-labelledby="lineupFocusTitle">
+        <div class="mini-head">
+          <div>
+            <p class="eyebrow" id="lineupFocusEyebrow">View Lineup</p>
+            <h3 id="lineupFocusTitle">Lineup Overlay</h3>
+          </div>
+          <button type="button" class="secondary-action compact-action" id="closeLineupFocusBtn">Close</button>
+        </div>
+        <p class="player-meta" id="lineupFocusHint">This placeholder will become the full in-game lineup overlay.</p>
+        <div class="lineup-focus-body" id="lineupFocusBody"></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="gameActionsModal" hidden>
+      <div class="modal-card game-actions-modal" role="dialog" aria-modal="true" aria-labelledby="gameActionsTitle">
+        <div class="mini-head">
+          <div>
+            <p class="eyebrow">Game Actions</p>
+            <h3 id="gameActionsTitle">Manage This Game</h3>
+          </div>
+          <button type="button" class="secondary-action compact-action" id="closeGameActionsBtn">Close</button>
+        </div>
+        <div class="game-actions-grid">
+          <button type="button" class="secondary-action" id="gameActionsSyncBtn">Sync Completed Game</button>
+          <button type="button" class="secondary-action" id="gameActionsEndHalfBtn">End Half</button>
+          <button type="button" class="secondary-action" id="gameActionsCompleteBtn">Complete Game</button>
+          <button type="button" class="secondary-action" id="gameActionsPostponeBtn">Postpone Game</button>
+          <button type="button" class="secondary-action danger-action" id="gameActionsRestartBtn">Restart Game</button>
+        </div>
+        <p class="player-meta" id="gameActionsStatusText">Local scoring is ready on this iPad.</p>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="pitcherSelectModal" hidden>
+      <div class="modal-card pitcher-select-modal" role="dialog" aria-modal="true" aria-labelledby="pitcherSelectTitle">
+        <div class="mini-head">
+          <div>
+            <p class="eyebrow">Pitching Change</p>
+            <h3 id="pitcherSelectTitle">Select Pitcher</h3>
+          </div>
+          <button type="button" class="secondary-action compact-action" id="closePitcherSelectBtn">Close</button>
+        </div>
+        <p class="player-meta" id="pitcherSelectHint">Choose an eligible Lions pitcher. The game situation stays intact.</p>
+        <div class="pitcher-select-list" id="pitcherSelectList"></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="statsSprayModal" hidden>
+      <div class="modal-card stats-spray-modal-card" role="dialog" aria-modal="true" aria-labelledby="statsSprayModalTitle">
+        <div class="mini-head">
+          <div>
+            <p class="eyebrow">Stats</p>
+            <h3 id="statsSprayModalTitle">Spray Chart</h3>
+          </div>
+          <button type="button" class="secondary-action compact-action" id="closeStatsSprayBtn">Close</button>
+        </div>
+        <div class="stats-spray-panel" id="statsSprayPanel">
+          <div class="stats-spray-controls">
+            <label>
+              Player
+              <select id="statsSprayPlayerSelect"></select>
+            </label>
+            <label>
+              Game
+              <select id="statsSprayGameSelect"></select>
+            </label>
+            <label>
+              Result
+              <select id="statsSprayResultFilter" aria-label="Filter spray chart by result">
+                <option value="all" selected>All results</option>
+                <option value="hits">Hits only</option>
+                <option value="outs">Outs only</option>
+              </select>
+            </label>
+          </div>
+          <div class="spray-chart stats-spray-chart" id="statsSprayChart" aria-label="Player spray chart">
+            <div class="field-layer field-background stats-field-background" aria-hidden="true">
+                <img class="field-background-art stats-field-background-art" src="assets/branding/oakmont-field-v6-legacy-compatible.svg?v=2026.12.16-build-364" alt="" aria-hidden="true">
+            </div>
+            <div class="field-layer stats-spray-chart-overlay">
+              <div class="spray-markers stats-spray-markers" id="statsSprayMarkers"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="bulkStatEditModal" data-admin-only hidden>
+      <div class="modal-card bulk-stat-edit-modal" role="dialog" aria-modal="true" aria-labelledby="bulkStatEditTitle">
+        <div class="mini-head">
+          <div>
+            <p class="eyebrow">Game Stats</p>
+            <h3 id="bulkStatEditTitle">Enter Game Stats</h3>
+          </div>
+          <button type="button" class="secondary-action compact-action" id="bulkStatEditCloseBtn">Close</button>
+        </div>
+        <form class="bulk-stat-edit-form" id="bulkStatEditForm">
+          <div class="bulk-stat-edit-toolbar">
+            <label class="bulk-stat-game-picker" for="bulkStatEditGameSelect">
+              <span>Game</span>
+              <select id="bulkStatEditGameSelect" aria-label="Choose game for bulk stat entry"></select>
+            </label>
+            <div class="bulk-stat-mode-tabs" id="bulkStatEditModeTabs" role="tablist" aria-label="Bulk stat entry mode">
+              <button type="button" class="secondary-action compact-action is-active" data-bulk-stat-mode="hitting" role="tab" aria-selected="true">Hitting</button>
+              <button type="button" class="secondary-action compact-action" data-bulk-stat-mode="pitching" role="tab" aria-selected="false">Pitching</button>
+            </div>
+          </div>
+          <p class="player-meta" id="bulkStatEditMeta">Select a completed or scored game, then enter each player line.</p>
+          <div class="bulk-stat-edit-body" id="bulkStatEditBody"></div>
+          <div class="stat-edit-actions">
+            <button type="button" class="secondary-action" id="bulkStatEditCancelBtn">Cancel</button>
+            <button type="submit" class="primary-action" id="bulkStatEditSaveBtn">Save All Stats</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="statEditGameSelectModal" data-admin-only hidden>
+      <div class="modal-card stat-edit-select-modal" role="dialog" aria-modal="true" aria-labelledby="statEditGameSelectTitle">
+        <div class="mini-head">
+          <div>
+            <p class="eyebrow">Game Stats</p>
+            <h3 id="statEditGameSelectTitle">Select Game to Edit</h3>
+          </div>
+          <button type="button" class="secondary-action compact-action" id="closeStatEditGameSelectBtn">Close</button>
+        </div>
+        <p class="player-meta" id="statEditGameSelectHint">Choose the game-level line to correct.</p>
+        <div class="stat-edit-game-list" id="statEditGameSelectList"></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="statEditGameModal" data-admin-only hidden>
+      <div class="modal-card stat-edit-modal" role="dialog" aria-modal="true" aria-labelledby="statEditGameTitle">
+        <div class="mini-head">
+          <div>
+            <p class="eyebrow">Game-Level Source</p>
+            <h3 id="statEditGameTitle">Edit Game Stats</h3>
+          </div>
+          <button type="button" class="secondary-action compact-action" id="closeStatEditGameBtn">Close</button>
+        </div>
+        <p class="player-meta" id="statEditGameMeta">Only game-level inputs are editable. Season rates recalculate after save.</p>
+        <form class="stat-edit-form" id="statEditGameForm">
+          <div class="stat-edit-grid">
+            <label>POS<select id="statEditPosition" name="position"></select></label>
+            <label>AB<input id="statEditAb" name="ab" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>H<input id="statEditH" name="h" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>RISP AB<input id="statEditRispAB" name="rispAB" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>RISP H<input id="statEditRispH" name="rispH" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>1B<input id="statEditSingles" name="singles" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>2B<input id="statEditDoubles" name="doubles" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>3B<input id="statEditTriples" name="triples" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>HR<input id="statEditHr" name="hr" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>BB<input id="statEditBb" name="bb" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>HBP<input id="statEditHbp" name="hbp" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>K<input id="statEditK" name="k" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>ROE<input id="statEditRoe" name="roe" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>E<input id="statEditErrors" name="errors" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>FC<input id="statEditFc" name="fc" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>SAC<input id="statEditSac" name="sac" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>DP<input id="statEditDp" name="dp" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>GO<input id="statEditGo" name="go" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>LO<input id="statEditLo" name="lo" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>FO<input id="statEditFo" name="fo" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>SB<input id="statEditSb" name="sb" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>CS<input id="statEditCs" name="cs" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>PO<input id="statEditPo" name="po" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>RBI<input id="statEditRbi" name="rbi" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>Runs<input id="statEditRuns" name="runs" type="number" min="0" step="1" inputmode="numeric"></label>
+          </div>
+
+          <section class="stat-edit-spray-section" aria-label="Spray chart editor">
+            <div class="stat-edit-spray-head">
+              <div>
+                <h4>Spray Chart</h4>
+                <p class="player-meta">Choose a result type, then tap the mini field to add that location. Remove dots from the list below.</p>
+              </div>
+              <div class="stat-edit-spray-mode" role="group" aria-label="Spray result type">
+                <button type="button" class="secondary-action compact-action is-active" data-stat-edit-spray-mode="1B">1B</button>
+                <button type="button" class="secondary-action compact-action" data-stat-edit-spray-mode="2B">2B</button>
+                <button type="button" class="secondary-action compact-action" data-stat-edit-spray-mode="3B">3B</button>
+                <button type="button" class="secondary-action compact-action" data-stat-edit-spray-mode="HR">HR</button>
+                <button type="button" class="secondary-action compact-action" data-stat-edit-spray-mode="SAC">SAC</button>
+                <button type="button" class="secondary-action compact-action" data-stat-edit-spray-mode="GO">GO</button>
+                <button type="button" class="secondary-action compact-action" data-stat-edit-spray-mode="LO">LO</button>
+                <button type="button" class="secondary-action compact-action" data-stat-edit-spray-mode="FO">FO</button>
+              </div>
+            </div>
+            <div class="spray-chart stat-edit-spray-chart" id="statEditSprayChart" role="button" tabindex="0" aria-label="Tap to add a spray chart location">
+              <div class="field-layer field-background" aria-hidden="true">
+                <img class="field-background-art" src="assets/branding/oakmont-field-v6-legacy-compatible.svg?v=2026.12.16-build-364" alt="" aria-hidden="true">
+              </div>
+              <div class="field-layer stats-spray-chart-overlay">
+                <div class="spray-markers stats-spray-markers" id="statEditSprayMarkers"></div>
+              </div>
+            </div>
+            <div class="stat-edit-spray-list" id="statEditSprayList"></div>
+          </section>
+
+          <div class="stat-edit-actions">
+            <button type="button" class="secondary-action danger-action" id="clearStatEditGameBtn" hidden>Clear Saved Line</button>
+            <button type="button" class="secondary-action" id="cancelStatEditGameBtn">Cancel</button>
+            <button type="submit" class="primary-action" id="saveStatEditGameBtn">Save Game Stats</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="pitchingStatEditGameSelectModal" data-admin-only hidden>
+      <div class="modal-card stat-edit-select-modal" role="dialog" aria-modal="true" aria-labelledby="pitchingStatEditGameSelectTitle">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Pitching Stats</p>
+            <h3 id="pitchingStatEditGameSelectTitle">Select Game to Edit</h3>
+          </div>
+          <button type="button" class="secondary-action compact-action" id="closePitchingStatEditGameSelectBtn">Close</button>
+        </div>
+        <p class="player-meta" id="pitchingStatEditGameSelectHint">Choose the game-level pitching line to correct.</p>
+        <div class="stat-edit-game-list" id="pitchingStatEditGameSelectList"></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="pitchingStatEditGameModal" data-admin-only hidden>
+      <div class="modal-card stat-edit-modal" role="dialog" aria-modal="true" aria-labelledby="pitchingStatEditGameTitle">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Pitching Stats</p>
+            <h3 id="pitchingStatEditGameTitle">Edit Pitching Stats</h3>
+          </div>
+          <button type="button" class="secondary-action compact-action" id="closePitchingStatEditGameBtn">Close</button>
+        </div>
+        <p class="player-meta" id="pitchingStatEditGameMeta">Only game-level pitching inputs are editable. Season rates recalculate after save.</p>
+        <form class="stat-edit-form" id="pitchingStatEditGameForm">
+          <div class="stat-edit-grid">
+            <label>IP<input id="pitchingStatEditIp" name="ip" type="text" inputmode="decimal" placeholder="0.0"></label>
+            <label>NP<input id="pitchingStatEditPitches" name="pitches" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>Balls<input id="pitchingStatEditBalls" name="balls" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>Strikes<input id="pitchingStatEditStrikes" name="strikes" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>BF<input id="pitchingStatEditBatters" name="batters" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>H<input id="pitchingStatEditH" name="h" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>HR<input id="pitchingStatEditHr" name="hr" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>R<input id="pitchingStatEditRuns" name="runs" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>ER<input id="pitchingStatEditEarnedRuns" name="earnedRuns" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>BB<input id="pitchingStatEditBb" name="bb" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>HBP<input id="pitchingStatEditHbp" name="hbp" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>K<input id="pitchingStatEditK" name="k" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>SV<input id="pitchingStatEditSv" name="sv" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>Decision<select id="pitchingStatEditDecision" name="decision">
+              <option value="">None</option>
+              <option value="win">Win</option>
+              <option value="loss">Loss</option>
+              <option value="noDecision">No Decision</option>
+            </select></label>
+          </div>
+
+          <div class="stat-edit-actions">
+            <button type="button" class="secondary-action" id="cancelPitchingStatEditGameBtn">Cancel</button>
+            <button type="submit" class="primary-action" id="savePitchingStatEditGameBtn">Save Pitching Stats</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="/supabase-config.js"></script><script src="desk-connect.js?v=d0b685566ba9a918"></script><script src="desk-entry.js"></script><script src="identity/visitor.js"></script>
+    <script src="dexie.min.js?v=jan15-r5"></script>
+    
+    <script src="storage.js?v=jan15-r5"></script>
+    <script src="matchup-images.js?v=jan15-r5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1" crossorigin="anonymous" integrity="sha384-V+KTTH5qFQ2FKXkwDJbJkd5KhuoOBeWMCGwL6IS/ahG129RyLqS6OGJVfo2DPCyJ"></script>
+    
+    <script src="supabase-storage.js?v=jan15-r5"></script><script src="desk-projection.js"></script>
+    <script src="bracket-engine.js?v=jan15-r5"></script>
+    
+    
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" crossorigin="anonymous" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY"></script>
+    <script src="launch-stories.js"></script>
+    <script src="offseason.js?v=jan15-r5"></script>
+    <link rel="stylesheet" href="styles/v8/pregame.css?v=jan15-r5">
+    <script src="opponent-cache.js?v=jan15-r5"></script>
+    <link rel="stylesheet" href="milestone-fonts.css?v=jan15-r5">
+    <script src="milestone-ui.js?v=jan15-r5"></script>
+    <script src="milestone-art.js?v=jan15-r5"></script>
+    <script src="milestones.js?v=jan15-r5"></script>
+    <script src="pregame.js?v=jan15-r5"></script>
+    <script src="game-day.js?v=ol40062031"></script>
+    <script src="public-schedule.js?v=jan15-r5"></script>
+    <script src="mobile-statistics.js?v=jan15-r5"></script>
+    <script src="public-analytics.js?v=jan15-r5"></script>
+    <script src="public-batting.js?v=jan15-r5"></script>
+    <script src="public-pitching.js?v=jan15-r5"></script>
+    <script src="spray-field.js?v=jan15-r5"></script>
+    <script src="public-spray.js?v=jan15-r5"></script>
+    <script src="lions-archive.js?v=bfa34f514e297ef8"></script>
+    <script src="leaders.js?v=jan15-r5"></script>
+    <script src="public-stats.js?v=df8a718a7fd16d5c"></script>
+    <script src="roster-data.js?v=jan15-r5"></script>
+    <script src="player-profile.js?v=871603c9f883a410"></script>
+    <script src="public-roster.js?v=40bb55b615f0cdfe"></script>
+    <script src="public-standings.js?v=jan15-r5"></script>
+    <script src="public-bracket.js?v=jan15-r5"></script>
+    <script src="public-archive.js?v=jan15-r5"></script>
+    <script src="public-box-score.js?v=jan15-r5"></script>
+    <script src="public-news.js?v=jan15-r5"></script>
+    <script src="public-media.js?v=jan15-r5"></script>
+    <script src="venue-directory.js?v=jan15-r5"></script>
+    <script src="club-schedule.js?v=jan15-r5"></script>
+    <script src="club-roster.js?v=jan15-r5"></script>
+    <script src="finance-journal.js?v=jan15-r5"></script>
+    <script src="club-finance.js?v=jan15-r5"></script>
+    <script src="content-publishing.js?v=jan15-r5"></script>
+    <script src="content-images.js?v=jan15-r5"></script>
+    <script src="desk-library.js?v=bddf507c48760759"></script><script src="desk-content.js?v=private27"></script>
+    <script src="season-control.js?v=jan15-r5"></script>
+    <script src="league-branding.js?v=jan15-r5"></script><script src="league-directory.js?v=jan15-r5"></script><script src="club-league.js?v=jan15-r5"></script><script src="club-score.js?v=jan15-r5"></script><script src="clubhouse.js?v=private27"></script>
+    <script src="app.js?v=jan15-r5"></script>
+  </body>
+</html>

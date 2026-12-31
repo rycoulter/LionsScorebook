@@ -1,0 +1,189 @@
+// Corrections are transient and never become scoring inputs.
+const inningView=(()=>{
+ let active=[],epoch=0,high=0,last='',season=0,end=0,wall=0,timer
+ const ok=x=>{if(!x)throw Error('unavailable')}
+ const fresh=()=>performance.now()<end&&Date.now()<wall&&!document.hidden&&navigator.onLine
+ const eligible=(g,r)=>g&&g.id===r.id&&g.status==='final'&&g.date===r.date&&g.opponent===r.opponent&&g.gameType===r.phase&&
+   g.lionsSide===r.side&&g.score?.lions===r.final[0]&&g.score?.opponent===r.final[1]&&
+   !g.private&&!g.isPrivate&&g.visibility!=='private'&&g.published!==false&&!g.cancelledAt&&!g.canceledAt&&!g.reopened&&!g.unconfirmed&&
+   g.confirmed!==false&&!g.disputed&&!g.disputedAt&&!g.dispute&&!g.scoreDisputed&&!g.manualRecord
+ function matches(rows){
+  return publicHistoryStatus==='ready'&&!isAdminMode()&&rows.every(r=>{
+    const found=state.games.filter(g=>g.id===r.id)
+    return found.length===1&&eligible(found[0],r)
+  })
+ }
+ function repaint(){
+  if(isAdminMode())return
+  if(currentView==='boxscore')renderBoxScore()
+  if(currentView==='games'&&document.querySelector('.pg-body'))renderGames()
+ }
+ function drop(){
+  clearTimeout(timer)
+  const old=active.length
+  active=[];end=wall=0
+  if(old)repaint()
+ }
+ function stop(){++epoch;drop()}
+ function bind(revision){
+  if(season!==revision){season=revision;stop()}
+  if(season)refresh()
+ }
+ async function refresh(){
+  if(!season||document.hidden||!navigator.onLine||publicHistoryStatus!=='ready'||isAdminMode()){stop();return}
+  const seq=++epoch,start=performance.now(),now=Date.now()
+  try{
+   const nonce=crypto.randomUUID()
+   const reply=await fetch(lionsBase+'lions-public/innings/'+nonce,{credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(5000)})
+   ok(reply.status===200&&/(^|,\s*)no-store(,|$)/i.test(reply.headers.get('cache-control')||''))
+   const d=await reply.json()
+   if(seq!==epoch)return
+   ok(d.nonce===nonce&&d.season===season&&Number.isSafeInteger(d.generation)&&d.generation>0&&d.generation>=high)
+   ok(Array.isArray(d.rows)&&[0,14].includes(d.rows.length)&&new Set(d.rows.map(r=>r.id)).size===d.rows.length)
+   const serial=JSON.stringify([season,d.rows])
+   ok(d.generation!==high||serial===last)
+   for(const r of d.rows){
+    ok(Object.keys(r).sort().join(',')==='date,final,id,lines,opponent,phase,side'&&['home','away'].includes(r.side)&&['regular','postseason'].includes(r.phase))
+    ok(Array.isArray(r.lines)&&r.lines.length===2&&Array.isArray(r.final)&&r.final.length===2)
+    const home=r.side==='home'?0:1
+    for(const [k,line] of r.lines.entries()){
+     ok(Array.isArray(line)&&line.length===7&&line.every((v,i)=>v==='X'?i===6&&k===home&&r.final[k]>r.final[1-k]:Number.isSafeInteger(v)&&v>=0&&v<=99))
+     ok(line.reduce((a,b)=>a+(b==='X'?0:b),0)===r.final[k])
+    }
+   }
+   ok(matches(d.rows)&&!document.hidden&&navigator.onLine&&performance.now()-start<5000&&Date.now()-now<5000)
+   const changed=serial!==last||active.length!==d.rows.length
+   high=d.generation;last=serial;active=d.rows
+   end=start+45000;wall=now+45000
+   clearTimeout(timer);timer=setTimeout(stop,Math.max(0,end-performance.now()))
+   if(changed)repaint()
+  }catch{if(seq===epoch)stop()}
+ }
+ function line(g){
+  const r=active.find(r=>r.id===g.id)
+  if(!r||!fresh()||!matches(active)||!eligible(g,r))return null
+  return {lions:r.lines[0].slice(),opponent:r.lines[1].slice()}
+ }
+ addEventListener('pagehide',stop)
+ addEventListener('offline',stop)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ setInterval(()=>{if(season)refresh()},30000)
+ return {bind,line}
+})()
+
+
+// Public release only. Refresh as one approved snapshot, never use staff storage.
+window.launchAlbums=null
+window.launchRoster=null
+;(()=>{
+ let epoch=0,high=0,last='',loaded=false
+ const requireValue=b=>{if(!b)throw Error('release unavailable')}
+ function apply(data){
+  const x=data.pages
+  requireValue(data.schema===2&&data.published===true&&x.season===2026&&x.schedule==='unpublished'&&x.revision===data.revision&&Number.isSafeInteger(x.revision)&&x.revision>=high)
+  const snapshot=JSON.stringify(data)
+  if(high===x.revision){requireValue(snapshot===last);if(loaded){inningView.bind(high);return}}
+  const roster=x.roster.map(p=>({...p}))
+  const players=new Map(roster.map(p=>[p.id,p]))
+  requireValue(players.size===roster.length&&roster.length>0&&roster.every(p=>p.active===true&&/^p-[a-z0-9-]{8,56}$/.test(p.id)))
+  const games=data.results.map(g=>{
+   const d=x.details.find(row=>row.id===g.id)
+   requireValue(d&&(d.availability==='final-only'||d.batting.length&&d.pitching.length)&&g.status==='final')
+   const game=createGame({id:g.id,opponent:g.opponent,date:g.date,lionsSide:g.side,status:'final',gameType:g.postseason?'postseason':'regular'})
+   game.score={lions:g.lions,opponent:g.visitor,home:g.side==='home'?g.lions:g.visitor,away:g.side==='away'?g.lions:g.visitor}
+   if(d.availability==='final-only'){
+    requireValue(Object.keys(d).length===3&&['home','away'].includes(g.side))
+    game.publicDetailsHeld=true
+    if(d.line!==null){
+     requireValue(Object.keys(d.line).length===2)
+     game.confirmedLineFrames=7
+     game.boxScoreLineEdits=Object.fromEntries(['lions','opponent'].map(k=>{
+      const a=d.line[k]
+      requireValue(Array.isArray(a)&&a.length===7&&a.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=99)&&a.reduce((s,n)=>s+n,0)===game.score[k])
+      return [k,{runs:game.score[k],runsByInning:Object.fromEntries(a.map((n,i)=>[i+1,n]))}]
+     }))
+    }
+    return game
+   }
+   game.hittingStatEdits=Object.fromEntries(d.batting.map(b=>{
+    requireValue(players.has(b.id))
+    return [b.id,normalizeHittingStatEdit({stats:b.stats,sprays:b.sprays.map((s,i)=>({...s,id:g.id+'-'+b.id+'-'+i}))},b.id,game)]
+   }))
+   game.pitchingStatEdits=Object.fromEntries(d.pitching.map(b=>{
+    requireValue(players.has(b.id))
+    return [b.id,normalizePitchingStatEdit({stats:{...b.stats,decision:({W:'win',L:'loss',ND:'noDecision'})[b.decision]||''}},b.id,game)]
+   }))
+   const frames=d.lions.innings.length
+   requireValue(frames>0&&frames<=99&&frames===d.opponent.innings.length&&['home','away'].includes(g.side))
+   const home=g.side==='home'?'lions':'opponent'
+   game.confirmedLineFrames=frames
+   for(const key of ['lions','opponent']){
+    const values=d[key].innings
+    let total=0
+    for(const [i,v] of values.entries()){
+     if(Number.isSafeInteger(v)&&v>=0&&v<=99){total+=v;continue}
+     requireValue(key===home&&i===frames-1&&v?.status==='unplayed'&&v.played===false&&v.outs===null&&v.runs===null&&v.inning===frames&&Object.keys(v).length===5)
+     requireValue(key==='lions'?g.lions>g.visitor:g.visitor>g.lions)
+     requireValue(d.pitching.reduce((n,p)=>n+p.stats.outs,0)===3*(frames-(key==='opponent'?1:0)))
+     game.confirmedUnplayed=key
+    }
+    requireValue(total===(key==='lions'?g.lions:g.visitor))
+   }
+   game.boxScoreLineEdits=Object.fromEntries(['lions','opponent'].map(k=>[k,{runs:k==='lions'?g.lions:g.visitor,hits:d[k].hits,errors:d[k].errors,runsByInning:Object.fromEntries(d[k].innings.flatMap((r,i)=>Number.isInteger(r)?[[i+1,r]]:[]))}]))
+   return game
+  })
+  requireValue(games.length>0&&games.length===x.details.length)
+  const news=normalizeNewsArticles(x.news.map(v=>{
+   const {id,title,date,summary,bodyHtml}=v
+   const row={id,title,date,summary,bodyHtml,createdAt:date+'T12:00:00Z'}
+   if(v.art){
+    requireValue(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,89}$/.test(id)&&[v.art.cover,v.art.thumb].every(h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h)))
+    const route=lionsBase+'lions-public/recap-art/'+id+'/'+x.revision+'/'
+    row.imageUrl=route+'cover/'+v.art.cover
+    row.thumbnailUrl=route+'thumb/'+v.art.thumb
+   }
+   return row
+  }),games)
+  const clips=normalizeHighlights(x.videos.map(v=>({...v,youtubeUrl:'https://www.youtube.com/watch?v='+v.youtubeVideoId})),games)
+  requireValue(news.length===x.news.length&&clips.length===x.videos.length)
+  const bracket=x.bracket?normalizePlayoffBracket({title:x.bracket.title,season:'2026',isPublic:true,status:'published',rounds:x.bracket.rounds.map((r,i)=>({id:'release-r'+i,name:r.title,order:i+1,bracketSide:'winners',matchups:r.gameIds.map((gameId,j)=>({id:'release-'+i+'-'+j,linkedGameId:gameId,order:j+1,bracketSide:'winners'}))}))},games):null
+  if(loaded&&currentView==='highlights'){publicMedia.leave();document.querySelector('dialog.pg-view[open]')?.close()}
+  Object.assign(state,{roster,games,highlights:clips,newsArticles:news,playoffBracket:bracket||{season:'2026',status:'draft',isPublic:false,rounds:[]}})
+  window.launchRoster=roster
+  window.launchAlbums=x.galleries
+  window.ScorebookLeagueStandingsCache=x.standings
+  publicHistoryStatus='ready'
+  high=x.revision;last=snapshot;loaded=true;inningView.bind(high)
+  render()
+  if(currentView==='roster')publicRoster.mount()
+ }
+ function clear(){
+  inningView.bind(0)
+  ++epoch
+  if(loaded&&currentView==='highlights'){publicMedia.leave();document.querySelector('dialog.pg-view[open]')?.close()}
+  if(currentView==='roster')document.querySelector('#publicRoster')?.replaceChildren()
+  loaded=false
+  window.launchAlbums=window.launchRoster=window.ScorebookLeagueStandingsCache=null
+  Object.assign(state,{roster:[],games:[],highlights:[],newsArticles:[],playoffBracket:{season:'2026',isPublic:false,status:'draft',rounds:[]}})
+  publicHistoryStatus='unavailable'
+  render()
+ }
+ async function refresh(){
+  const token=++epoch
+  try{
+   if(!await launchCheck||document.hidden||!navigator.onLine)return
+   const r=await fetch(lionsBase+'lions-public/season',{credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)})
+   requireValue(r.ok&&r.headers.get('cache-control')?.includes('no-store'))
+   const data=await r.json()
+   if(token===epoch&&!document.hidden)apply(data)
+  }catch{if(token===epoch)clear()}
+ }
+ addEventListener('load',refresh,{once:true})
+ addEventListener('pagehide',clear)
+ addEventListener('pageshow',e=>{if(e.persisted)refresh()})
+ addEventListener('offline',clear)
+ addEventListener('online',refresh)
+ addEventListener('focus',refresh)
+ document.addEventListener('visibilitychange',()=>document.hidden?clear():refresh())
+ setInterval(()=>{if(!document.hidden)refresh()},120000)
+})()
