@@ -140,7 +140,7 @@
         await Promise.all([...doc.images].map(i=>i.decode()))
         if (!box.isConnected || broken) return
         clearTimeout(timeout)
-        const d = {title:'A new era is coming.',copy:'The new look of Oakmont Lions Baseball.',welcome:'THE LIONS. REIMAGINED.',support:'Website coming soon. January 15, 2027 at 1 PM Eastern.'}
+        const d = {title:'A new era is coming.',copy:'The new look of Oakmont Lions Baseball.',welcome:'THE LIONS. REIMAGINED.',support:'Website Coming Soon...'}
         let previous
         render = ms => {
           const state = Date.now()>=siteAt ? 'handoff' : ms < 0 ? 'teaser' : arrived < end && !reduced.matches && ms < 2600 ? 'sweep' : 'hold'
