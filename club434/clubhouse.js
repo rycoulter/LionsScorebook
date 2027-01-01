@@ -176,7 +176,7 @@ const clubhouse = (() => {
     page=dest; id=game; tab=section; dirty=false; draft=null;
     root.innerHTML=`<aside id="clubMenu" aria-label="Clubhouse navigation"><header><img width="46" height="46" style="object-fit:contain" src="assets/branding/2027/lions-head.svg" alt="">Oakmont Lions<br>Clubhouse</header>
       <button type="button" class="ccClose" data-do="more">Close menu ×</button>
-      ${Object.keys(labels).map(k=>(groups[k]?`<small>${groups[k]}</small>`:"")+btn(k,labels[k],"",page===k)+(k==="highlights"&&isAdminMode()&&accessMode==="admin"&&supabaseAdminEmail?(milestones.available()?'<button type="button" id="milestoneEntry" data-do="milestones">Milestone Watch</button>':'')+(milestones.available()?btn("readBadges","Career badges · Read only")+btn("championship","Trophy Case · Championships"):"")+'<button type="button" id="creativeEntry" data-do="creative">Creative Studio</button>':"")).join("")}</aside>
+      ${Object.keys(labels).map(k=>(groups[k]?`<small>${groups[k]}</small>`:"")+btn(k,labels[k],"",page===k)+(k==="games"&&location.origin==='https://www.oakmontlions.com'&&isAdminMode()&&accessMode==="admin"&&supabaseAdminEmail?btn("aaLocal","Playoff bracket"):"")+(k==="highlights"&&isAdminMode()&&accessMode==="admin"&&supabaseAdminEmail?(milestones.available()?'<button type="button" id="milestoneEntry" data-do="milestones">Milestone Watch</button>':'')+(milestones.available()?btn("readBadges","Career badges · Read only")+btn("championship","Trophy Case · Championships"):"")+'<button type="button" id="creativeEntry" data-do="creative">Creative Studio</button>':"")).join("")}</aside>
       <section class="workspace"><header><button type="button" class="ccMenu" data-do="more" aria-controls="clubMenu" aria-label="Clubhouse menu" aria-expanded="false">☰</button><img class="ccMenu" width="34" height="34" alt="" style="object-fit:contain" src="assets/branding/2027/lions-head.svg"><b>Clubhouse<em class="ccCrumb"> / ${labels[page]}</em></b> <span>${e(page==="dash"?publicSeasonYear():currentLeagueSeason())} Season · Admin</span></header><h1 ${page==="center"||page==="dash"||controlPage()||isContent(page)||page==="roster"||finance&&page==="finance"||league&&page==="standings"?"hidden":""}>${page==="games"?"Schedule Management":labels[page]}</h1>${content()}</section>
 `;
     if(page==="center")paintCenter();
@@ -211,6 +211,10 @@ const clubhouse = (() => {
     const b=ev.target.closest("[data-do]");
     if(!b||!isAdminMode())return;
     const k=b.dataset.do, key=b.dataset.id;
+    if(k==='aaLocal'&&location.origin==='https://www.oakmontlions.com'){
+      const actor=supabaseAdminEmail
+      return aaOpen(root,()=>root.open&&isAdminMode()&&accessMode==='admin'&&!!actor&&supabaseAdminEmail===actor,()=>state.games,discard)
+    }
     if(k==="championship"&&milestones.canPractice()){
       const actor=supabaseAdminEmail
       const valid=()=>root.open&&isAdminMode()&&accessMode==='admin'&&!!actor&&actor===supabaseAdminEmail&&milestones.canPractice()
@@ -880,3 +884,31 @@ const clubhouse = (() => {
   }
   return api;
 })();
+
+function aaFeed(games,m,d){
+ const oak=d.teams.indexOf('Oakmont Lions')+1
+ if(!oak||![m.seedA,m.seedB].includes(oak))return []
+ const other=oak===m.seedA?m.seedB:m.seedA
+ return games.flatMap(g=>{
+  const rev=g.revision??Date.parse(g.updatedAt)
+  if(!g.id||games.filter(x=>x.id===g.id).length!==1||g.gameType!=='postseason'||!/^2027-/.test(g.date)||g.opponent!==d.teams[other-1]||!['home','away'].includes(g.lionsSide)||!Number.isSafeInteger(rev)||rev<=0||(g.division!=null&&g.division!=='AA')||!['completed','final','live','in_progress','active','postponed','scheduled'].includes(g.status))return []
+  const home=g.lionsSide==='home'
+  return [{id:g.id,rev,actualDivision:g.division??null,year:2027,division:'AA',phase:g.gameType,date:g.date,home:home?oak:other,away:home?other:oak,h:g.score?.[home?'lions':'opponent'],v:g.score?.[home?'opponent':'lions'],status:({completed:'final',active:'live',in_progress:'live'})[g.status]||g.status}]
+ })
+}
+function aaOpen(root,allowed,read,discard){
+ if(!allowed()||!discard())return
+ const dlg=document.createElement('dialog'),f=document.createElement('iframe'),b=document.createElement('button')
+ dlg.style.cssText='width:98vw;height:96dvh;max-width:98vw;max-height:96dvh;background:#080f1c;padding:6px;border:0;margin:auto'
+ f.title='Playoff bracket';f.style.cssText='display:block;width:100%;height:calc(100% - 46px);border:0'
+ f.aaAllowed=()=>allowed()&&dlg.open
+ f.aaRequest=cmd=>{if(!f.aaAllowed())throw Error();return window.ScorebookSupabase.getClient().rpc('aa27_staff',{cmd})}
+ f.aaFeed=(m,d)=>f.aaAllowed()?aaFeed(f.aaSource||[],m,d):[]
+ b.textContent='← Clubhouse';b.style.cssText='height:42px;color:white;background:#112840;border:1px solid #e4ad52'
+ function exit(){if(!allowed()||!f.contentWindow?.aaDirty?.()||confirm('Discard unsaved bracket changes?'))dlg.close()}
+ b.onclick=exit;dlg.oncancel=e=>{e.preventDefault();exit()}
+ f.src='/club434/aa27.html';dlg.append(b,f);document.body.append(dlg);dlg.showModal()
+ const timer=setInterval(()=>{if(!allowed())dlg.close()},150)
+ dlg.onclose=()=>{clearInterval(timer);dlg.remove()}
+}
+if(typeof module!=='undefined')module.exports=aaFeed

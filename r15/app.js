@@ -11430,10 +11430,10 @@ function homeOffseasonCompactTwoWingLayout(bracket = {}) {
   const leftColumns = [
     { title: "Opening", matchups: bracketMatchupsForCodes(lookup, ["BYE-1", "AA-1", "AA-6"]) },
     { title: "Qualifiers", matchups: bracketMatchupsForCodes(lookup, ["AA-4", "AA-7"]) },
-    { title: "Semifinal", matchups: bracketMatchupsForCodes(lookup, ["AA-10"]) }
+    { title: "Semifinal", matchups: bracketMatchupsForCodes(lookup, ["AA-10","AA-12"]) }
   ].filter((column) => column.matchups.length);
   const rightColumns = [
-    { title: "Semifinal", matchups: bracketMatchupsForCodes(lookup, ["AA-9"]) },
+    { title: "Semifinal", matchups: bracketMatchupsForCodes(lookup, ["AA-9","AA-11"]) },
     { title: "Qualifiers", matchups: bracketMatchupsForCodes(lookup, ["AA-5", "AA-8"]) },
     { title: "Opening", matchups: bracketMatchupsForCodes(lookup, ["AA-3", "AA-2"]) }
   ].filter((column) => column.matchups.length);
@@ -17224,6 +17224,23 @@ function autoPlayoffBracketFromPostseasonGames(season = state.playoffBracket?.se
 
 function playoffBracketDisplayData(season = state.playoffBracket?.season || String(currentLeagueSeason()), options = {}) {
   const targetSeason = String(season || currentLeagueSeason());
+  if(location.origin==='https://www.oakmontlions.com'&&!isAdminMode()&&publicHistoryStatus==='ready'&&!playoffBracketPreviewDraft){
+    if(targetSeason==='2026'){
+      const refs=[{"id": "review-4583362", "date": "2026-07-18", "time": "13:30", "opponent": "Bauerstown Turtles", "phase": "postseason", "side": "home", "final": [4, 8], "lines": null}, {"id": "review-4583487", "date": "2026-07-19", "time": "14:00", "opponent": "South Side Eagles", "phase": "postseason", "side": "home", "final": [10, 0], "lines": null}, {"id": "review-4584213", "date": "2026-07-25", "time": "10:00", "opponent": "South Oakland Ducks", "phase": "postseason", "side": "home", "final": [2, 1], "lines": null}, {"id": "review-4585157", "date": "2026-07-25", "time": "12:30", "opponent": "Pittsburgh D2", "phase": "postseason", "side": "away", "final": [1, 5], "lines": [[0, 0, 1, 0, 0, 0, 0], [0, 0, 5, 0, 0, 0, "X"]]}]
+      const model=AA.history26(refs)
+      for(const m of model.rounds[0].matchups)if(m.linkedGameId){
+        const r=refs.find(x=>x.id==='review-'+m.linkedGameId)
+        const matches=state.games.filter(g=>g.id===r.id&&g.status==='final'&&g.date===r.date&&g.gameType===r.phase&&g.lionsSide===r.side&&g.opponent===r.opponent&&g.score?.lions===r.final[0]&&g.score?.opponent===r.final[1])
+        m.linkedGameId=matches.length===1?r.id:''
+      }
+      return model
+    }
+    if(targetSeason==='2027'){
+      const snap=aaLive.get()
+      if(snap)return snap
+      return {season:'2027',rounds:[],isPublic:false,status:'draft'}
+    }
+  }
   if (playoffBracketPreviewDraft && !options.ignorePreview) return normalizePlayoffBracket(playoffBracketPreviewDraft, state.games);
   const saved = normalizePlayoffBracket(state.playoffBracket, state.games);
   if (playoffBracketRounds(saved).some((round) => round.matchups.length) && String(saved.season || "") === targetSeason) return saved;
@@ -17680,6 +17697,10 @@ function renderPlayoffBracket() {
 }
 
 function bracketSeasonOptions() {
+  if(location.origin==='https://www.oakmontlions.com')return [...new Set(['2027','2026',...aaLocalSeasons()])]
+  return aaLocalSeasons()
+}
+function aaLocalSeasons() {
   const seasons = seededLeagueSeasonSet(state.playoffBracket?.season || "");
   state.games.forEach((game) => {
     const season = String(game?.date || "").slice(0, 4);
@@ -26208,3 +26229,184 @@ if (false) {
   });
 }
 
+
+// Local seven-seed AA bracket. Game keys are permanent. Seeds identify teams only within a locked draw.
+const AA=(()=>{
+const teams=['Pittsburgh D2','Oakmont Lions','BiscuitvilleTownSquare Bandidos','South Hills Devils','South Oakland Ducks','South Side Eagles','Bauerstown Turtles']
+const code=n=>n===0?'BYE-1':n<=12?'AA-'+n:'AAPNC-'+(n-12)
+const archive=[
+[1,'07-17',9,12],[2,'07-18',6,2],[3,'07-18',4,8,'4583362'],[4,'07-18',10,7],[5,'07-19',0,10],[6,'07-19',0,10,'4583487'],[7,'07-25',1,2,'4584213'],[8,'07-24',2,8],[9,'07-25',11,4],[10,'07-25',5,1,'4585157'],[13,'07-26',7,8],[14,'08-01',2,3]]
+function check(v,reason){if(!v)throw Error(reason)}
+const blank=()=>({year:2027,teams:[...teams],games:{},links:{},reset:true})
+function resolve(d){
+ check([2026,2027].includes(d.year)&&typeof d.reset==='boolean','Invalid draw')
+ check(d.teams.length===7&&d.teams.every(t=>typeof t==='string'&&t.trim()&&t.length<=60)&&new Set(d.teams.map(t=>t.trim().toLowerCase().replace(/\s+/g,' '))).size===7,'Enter seven distinct teams in seed order.')
+ const all=[],by={},used=new Set()
+ const src=(type,n)=>({type,matchupCode:code(n),seed:by[n][type]})
+ const W=n=>src('winner',n),L=n=>src('loser',n)
+ const name=s=>d.teams[s-1]||'TBD'
+ function game(n,a,b,round,active=true){
+  if(typeof a==='number')a={type:'seed',seed:a}
+  if(typeof b==='number')b={type:'seed',seed:b}
+  const pair=[a.seed,b.seed],id=code(n),raw=d.games[n],bye=n===0
+  const ready=!!(active&&pair[0]&&pair[1]&&!bye)
+  check(!ready||pair[0]!==pair[1],'Duplicate team in '+id)
+  if(raw)check(ready&&String(pair)===String(raw.pair),'Hold '+id+' for review. The teams changed. Preserve the existing game.')
+  let r=raw
+  if(raw?.link){
+   const g=d.links[raw.link]
+   check(!used.has(raw.link)&&g&&g.id===raw.link&&g.year===d.year&&g.phase==='postseason'&&g.division==='AA'&&g.rev===raw.rev&&Number.isInteger(g.home)&&Number.isInteger(g.away)&&[g.home,g.away].sort().join()===pair.slice().sort().join()&&g.home!==g.away&&g.date===raw.date,'Reconcile the linked game and revision first.')
+   used.add(raw.link)
+   r={...raw,status:g.status,scores:g.home===pair[0]?[g.h,g.v]:[g.v,g.h]}
+  }
+  let status=bye?'bye':r?.status||'scheduled',scores=r?.scores||[null,null]
+  check(['scheduled','live','postponed','final','forfeit','bye'].includes(status)&&(!raw||status!=='bye'),'Invalid game status')
+  check(!raw||(!raw.date||validDate(raw.date,d.year))&&(!raw.time||/^([01]\d|2[0-3]):[0-5]\d$/.test(raw.time))&&(!raw.field||typeof raw.field==='string'&&raw.field.length<=70),'Check season, date, time or field.')
+  if(['final','forfeit'].includes(status))check(validDate(r.date,d.year),'Date required.')
+  const scored=['live','final'].includes(status)
+  if(scored)check(scores.length===2&&scores.every(v=>Number.isInteger(v)&&v>=0&&v<=999),'Enter both scores as whole runs.')
+  else scores=[null,null]
+  if(status==='final')check(scores[0]!==scores[1],'A tied game cannot advance.')
+  if(status==='forfeit')check(!raw.link&&['A','B'].includes(raw.decision)&&raw.reason?.trim(),'Record the official forfeit decision and reason.')
+  const winner=bye?'A':status==='forfeit'?r.decision:status==='final'?(scores[0]>scores[1]?'A':'B'):''
+  let note=bye?'Seed 1 advances':status==='forfeit'?'Forfeit · no stats':n===15?'If needed':n===11||n===12?'Semifinal reset':!ready?'Awaiting results':''
+  const m={n,id,matchupCode:id,roundNumber:round,slotA:a,slotB:b,teamA:name(a.seed),teamB:bye?'Bye':name(b.seed),seedA:a.seed||'',seedB:b.seed||'',winner,
+   scoreA:scores[0]??'',scoreB:scores[1]??'',status:status==='forfeit'?'final':status,isBye:bye,bracketSection:n>12?'championship':bye?'bye':[6,7,8].includes(n)?'losers':'winners',
+   seriesGameNumber:n>12?n-12:0,ready,dateLabel:r?.date?new Date(r.date+'T12:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}):'',timeLabel:r?.time||'',location:r?.field||'',linkedGameId:r?.link||'',note}
+  all.push(m)
+  return by[n]={winner:winner?pair[winner==='A'?0:1]:null,loser:winner&&!bye?pair[winner==='A'?1:0]:null,m}
+ }
+ game(0,1,0,1);game(1,4,5,1);game(2,3,6,1);game(3,2,7,1)
+ game(4,W(0),W(1),2);game(5,W(3),W(2),2);game(6,L(2),L(3),2)
+ game(7,L(4),W(6),3);game(8,L(1),L(5),3)
+ function semi(n,top,bottom,reset){
+  const r=game(n,W(top),W(bottom),4)
+  if(d.reset&&r.m.winner==='B'){game(reset,W(top),W(bottom),5);return W(reset)}
+  return W(n)
+ }
+ const left=semi(10,4,7,12),right=semi(9,5,8,11)
+ let winsA=0,winsB=0
+ for(let i=13;i<=15;i++){
+  const g=game(i,left,right,5+i-12,i===13||i===14&&!!by[13].winner||i===15&&winsA===1&&winsB===1)
+  if(g.winner===left.seed&&g.winner)winsA++
+  if(g.winner===right.seed&&g.winner)winsB++
+ }
+ for(const n in d.games)check(by[n]&&n!=='0','Review dependent game '+code(+n)+' before changing the result.')
+ const win=winsA===2?left.seed:winsB===2?right.seed:null
+ const championshipResult={bestOf:3,winsA,winsB,teamA:name(left.seed),teamB:name(right.seed),isComplete:!!win,championTeamName:win?name(win):'',gamesPlayed:winsA+winsB}
+ return {season:String(d.year),status:'published',isPublic:true,subtitle:'NABA AA · Double elimination',rounds:[{matchups:all}],championshipResult}
+}
+const validDate=(s,y)=>typeof s==='string'&&s.startsWith(y+'-')&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s
+function update(d,n,r,reason){
+ check(d.year===2027,'History is read-only.')
+ check(['live','scheduled','postponed','final','forfeit'].includes(r.link?r.source?.status:r.status),'Missing status.')
+ const current=resolve(d).rounds[0].matchups.find(m=>m.n===n)
+ check(current?.ready,'Await prior confirmed results.')
+ const next=structuredClone(d),prev=d.games[n]
+ if(prev&&['final','forfeit'].includes(prev.link?d.links[prev.link].status:prev.status))check(reason?.trim(),'Enter a correction reason.')
+ if(!r.link&&['final','forfeit'].includes(r.status))check(reason?.trim(),'Record the source or official ruling for this result.')
+ if(prev?.link)check(prev.link===r.link,'Correct the linked game at its source.')
+ const pair=[current.seedA,current.seedB]
+ if(r.link){
+  const g=r.source
+  check(g&&g.id===r.link&&Number.isInteger(g.rev)&&g.rev>0,'Missing linked result.')
+  const old=d.links[g.id]
+  if(old)check(g.rev>old.rev||JSON.stringify(g)===JSON.stringify(old),'Stale game revision.')
+  next.links[g.id]=structuredClone(g)
+  next.games[n]={pair,link:g.id,rev:g.rev,date:g.date,field:r.field,time:r.time}
+ }else next.games[n]={pair,date:r.date,field:r.field,time:r.time,status:r.status,scores:r.scores,decision:r.decision,reason}
+ resolve(next)
+ return next
+}
+function history26(rows){
+ const d={...blank(),year:2026}
+ for(const [n,md,a,b,id] of archive){
+  const m=resolve(d).rounds[0].matchups.find(x=>x.n===n)
+  const pair=[m.seedA,m.seedB],date='2026-'+md
+  d.games[n]={pair,status:'final',scores:[a,b],date}
+  if(id){
+   const hits=rows.filter(x=>x.id==='review-'+id)
+   check(hits.length===1&&hits[0].side===(n===10?'away':'home'),'History ID or side mismatch.')
+   const r=hits[0],home=r.side==='home',oak=pair.indexOf(2)
+   check(oak>=0&&r.phase==='postseason'&&r.date===date&&d.teams[pair[1-oak]-1]===r.opponent&&String(r.final)===String(oak?[b,a]:[a,b]),'History mismatch '+id)
+   d.links[id]={id,year:2026,phase:'postseason',division:'AA',rev:1,home:pair[home?oak:1-oak],away:pair[home?1-oak:oak],date,h:r.final[home?0:1],v:r.final[home?1:0],status:'final'}
+   d.games[n]={pair,date,link:id,rev:1}
+  }
+ }
+ return resolve(d)
+}
+// Rebuild in dependency order. Keep every displaced result in the private audit trail.
+function reconcile(d,read,reason,change){
+ check(reason?.trim(),'Enter a ruling or correction reason.')
+ check(d.year===2027,'History is read-only.')
+ resolve(d)
+ let work={...structuredClone(d),games:{},links:{},holds:[...(d.holds||[])]}
+ for(const n of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]){
+  const prior=d.games[n]
+  if(!prior&&change?.n!==n)continue
+  const m=resolve(work).rounds[0].matchups.find(x=>x.n===n)
+  if(!m?.ready||prior&&String(prior.pair)!==String([m.seedA,m.seedB])){
+   check(prior&&change?.n!==n,'Resolve the changed matchup before entering this result.')
+   work.holds.push({n,record:structuredClone(prior),source:prior.link?d.links[prior.link]:null,reason})
+   continue
+  }
+  const r=change?.n===n?change.row:prior
+  if(prior?.link)check(r.link===prior.link,'Keep the linked game.')
+  if(r.link){
+   const hits=read(m,d).filter(g=>g.id===r.link)
+   check(hits.length===1,'Missing or ambiguous source for '+code(n))
+   const g=hits[0],prev=d.links[g.id]
+   check(!work.links[g.id],'Duplicate scoring link.')
+   check(!prev||g.rev>prev.rev||JSON.stringify(g)===JSON.stringify(prev),'Stale game revision.')
+   work=update(work,n,{...r,source:g},reason)
+  }else work=update(work,n,r,change?.n===n?reason:prior.reason)
+ }
+ return work
+}
+function fan(d){
+ check(!d.holds?.length,'Review held results first.')
+ const model=resolve(d)
+ for(const m of model.rounds[0].matchups)m.linkedGameId=''
+ return model
+}
+return {reconcile,fan,blank,resolve,history26,update,code,teams,archive}
+})()
+if(typeof module!=='undefined')module.exports=AA
+
+
+
+
+  const AA_PUBLIC_URL="https://oxtikmowvunvicgvvdqa.supabase.co", AA_PUBLIC_KEY="sb_publishable_LGv3_bhJ1K2xpGQmP8Wktw_-etjR4O1";
+const aaLive=(()=>{
+ let value=null,ticket=0,stamp='',running=false
+ const visible=()=>!document.hidden&&currentView==='bracket'&&String(playoffBracketViewSeason)==='2027'
+ function show(model){
+  value=model
+  const tag=JSON.stringify(model)
+  if(tag===stamp)return
+  stamp=tag
+  if(visible())renderPlayoffBracket()
+ }
+ async function sync(){
+  if(!visible()){ticket++;running=false;show(null);return}
+  if(running)return
+  running=true
+  const token=++ticket
+  try{
+   const r=await fetch(AA_PUBLIC_URL+'/rest/v1/rpc/aa27_fan',{method:'POST',body:'{}',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(7500),headers:{'Content-Type':'application/json',apikey:AA_PUBLIC_KEY}})
+   if(!r.ok)throw Error()
+   const d=await r.json()
+   if(token===ticket)show(d?AA.fan(d):null)
+  }catch{if(token===ticket)show(null)}
+  finally{if(token===ticket)running=false}
+ }
+ setInterval(sync,30000)
+ window.addEventListener('focus',sync)
+ document.addEventListener('visibilitychange',sync)
+ window.addEventListener('offline',()=>{ticket++;running=false;show(null)})
+ window.addEventListener('online',sync)
+ window.addEventListener('pageshow',sync)
+ let last=false
+ setInterval(()=>{if(visible()!==last){last=visible();sync()}},400)
+ return {get:()=>value}
+})()
