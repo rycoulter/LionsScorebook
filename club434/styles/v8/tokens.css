@@ -1,0 +1,135 @@
+/* Import only for redesigned public views. No root or element defaults. */
+[data-lions-v8] {
+  --v8-navy: #03162d;
+  --v8-gold: #d6a151;
+  --v8-deep: #080f1c;
+  --v8-strip: #0b1b2d;
+  --v8-surface: #101e30;
+  --v8-cream: #f4f1ea;
+  --v8-white: #fff;
+  --v8-muted: #a9b8c8;
+  --v8-slate: #526174;
+  --v8-bronze: #8a5523;
+  --v8-line: #ffffff20;
+  --v8-paper-line: #c9c4b9;
+  --v8-tag: #06111fce;
+  --v8-hover: #ffffff0c;
+  --v8-selected: #d6a15116;
+  --v8-backdrop: #020812b8;
+  --v8-disabled: .7;
+
+  --v8-bg: var(--v8-deep);
+  --v8-text: var(--v8-white);
+  --v8-secondary: var(--v8-muted);
+  --v8-accent: var(--v8-gold);
+  --v8-divider: var(--v8-line);
+  --v8-focus: 2px solid var(--v8-accent);
+  --v8-focus-offset: 3px;
+
+  --v8-body: "Lions Inter", Inter, Arial, sans-serif;
+  --v8-heading: "Lions Barlow Condensed", "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --v8-regular: 400;
+  --v8-medium: 500;
+  --v8-semibold: 600;
+  --v8-bold: 700;
+  --v8-heavy: 800;
+  --v8-black: 900;
+  --v8-micro: 9px;
+  --v8-label: 11px;
+  --v8-small: 12px;
+  --v8-base: 14px;
+  --v8-title: 46px;
+  --v8-leading: .9;
+  --v8-section: 29px;
+  --v8-story: 31px;
+  --v8-note: 25px;
+  --v8-highlight: 32px;
+  --v8-metric: 31px;
+  --v8-leader: 31px;
+  --v8-count: 52px;
+  --v8-side-title: 29px;
+
+  --v8-space-1: 4px;
+  --v8-space-2: 8px;
+  --v8-space-3: 12px;
+  --v8-space-4: 16px;
+  --v8-space-5: 20px;
+  --v8-space-6: 24px;
+  --v8-space-7: 28px;
+  --v8-space-8: 32px;
+  --v8-space-10: 40px;
+  --v8-flat: 0;
+  --v8-field-radius: 4px;
+  --v8-close-radius: 5px;
+  --v8-toggle-radius: 6px;
+  --v8-dialog-radius: 8px;
+  --v8-shadow: none;
+  --v8-drawer-shadow: -16px 0 50px #0005;
+  --v8-duration: 220ms;
+  --v8-ease: ease-out;
+  --v8-max: 1440px;
+  --v8-gutter: var(--v8-space-4);
+  --v8-panel-padding: 13px 16px;
+  --v8-cta-padding: 10px 12px;
+  --v8-cta-height: 44px;
+  --v8-cta-size: var(--v8-small);
+  --v8-target: 44px;
+  --v8-icon-size: 22px;
+  --v8-header-height: 64px;
+  --v8-tab-height: 64px;
+  --v8-drawer-width: min(360px, 92vw);
+  --v8-safe-top: env(safe-area-inset-top, 0px);
+  --v8-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --v8-bottom-space: calc(70px + var(--v8-safe-bottom));
+}
+
+@media (width > 760px) {
+  [data-lions-v8] {
+    --v8-title: clamp(52px, 5.5vw, 82px);
+    --v8-leading: .84;
+    --v8-section: 36px;
+    --v8-story: 36px;
+    --v8-note: 29px;
+    --v8-highlight: clamp(30px, 4vw, 48px);
+    --v8-metric: 40px;
+    --v8-leader: 35px;
+    --v8-count: 88px;
+    --v8-side-title: 48px;
+    --v8-micro: 10px;
+    --v8-gutter: var(--v8-space-6);
+    --v8-panel-padding: 18px 22px;
+    --v8-cta-padding: 13px 15px;
+    --v8-cta-height: 46px;
+    --v8-cta-size: var(--v8-base);
+  }
+}
+@media (width > 900px) {
+  [data-lions-v8] {
+    --v8-header-height: 76px;
+    --v8-bottom-space: 0px;
+  }
+}
+@media (width > 1000px) {
+  [data-lions-v8] { --v8-gutter: var(--v8-space-10); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lions-v8] { --v8-duration: 0ms; }
+}
+
+/* Only color native rails. Leave width, pointer targets and overlay behavior to the OS. */
+:root {
+  --lions-scroll-track:#101e30;
+  --lions-scroll-thumb:#ad936b;
+  --lions-scroll-active:#d6a151;
+}
+@media (forced-colors: none) {
+  html { scrollbar-color:var(--lions-scroll-thumb) var(--lions-scroll-track); }
+  :where([data-lions-v8],#club) :is(.ba-scroll,dialog,[role="region"]):is(:hover,:focus-within) {
+    scrollbar-color:var(--lions-scroll-active) var(--lions-scroll-track);
+  }
+  @supports not (scrollbar-color: auto) {
+    :is(html,body,[data-lions-v8] *,#club,#club *)::-webkit-scrollbar-track { background:var(--lions-scroll-track); }
+    :is(html,body,[data-lions-v8] *,#club,#club *)::-webkit-scrollbar-thumb { background:var(--lions-scroll-thumb); }
+    :is(html,body,[data-lions-v8] *,#club,#club *)::-webkit-scrollbar-thumb:is(:hover,:active) { background:var(--lions-scroll-active); }
+  }
+}

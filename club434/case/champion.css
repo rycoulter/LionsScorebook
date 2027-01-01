@@ -1,0 +1,25 @@
+#tcVerify{box-sizing:border-box;color:#f6f8fe;background:#101d33;border:1px solid #41516a;border-radius:18px;width:min(95vw,620px);max-height:92dvh;padding:0;font:16px/1.45 system-ui;overflow:auto}
+#tcVerify::backdrop{background:#030912bf}
+#tcVerify header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #43526a;padding:14px 18px;gap:8px}
+#tcVerify h2,#tcVerify h3{font-size:1.2em;color:#ffd675;margin:0}
+#tcVerify .tcBody{padding:0 18px 18px;overflow-wrap:anywhere}
+#tcVerify :is(select,button){font:inherit;min-height:44px;color:inherit;background:#203450;border:1px solid #8296b4;padding:7px 12px;border-radius:9px;max-width:100%}
+#tcVerify select{width:100%}
+#tcVerify :is(.gold,#reviewTitle){background:#ffd16a;color:#091830;font-weight:700}
+#tcVerify :disabled{opacity:.65}
+#tcVerify :focus-visible{outline:3px solid #73d7ff;outline-offset:3px}
+#tcVerify fieldset{min-width:0;border:1px solid #526787;border-radius:10px}
+#tcVerify :is(label,fieldset,#confirmTitle,h3){display:block;margin:14px 0}
+#tcVerify input{width:20px;height:20px;accent-color:#ffd16a;vertical-align:middle}
+#tcVerify [role=status]{color:#ffe295}
+#tcVerify input[type=text]{width:100%;height:44px;box-sizing:border-box;font:inherit;color:#112039;background:white;padding:8px}#tcVerify ul{padding:0;list-style:none}#tcVerify li{padding:6px 0;border-bottom:1px solid #41516a}
+
+#tcVerify li img{vertical-align:middle;object-fit:contain;margin-right:6px}#tcVerify #pickNone{margin-left:4px}
+
+#tcVerify summary{cursor:pointer;color:#ffd675;font-weight:700;padding:.65rem 0}
+#tcVerify :is(button,select,summary,input):focus-visible{outline:3px solid #83d5ff;outline-offset:3px}
+#tcVerify #cups{max-height:28dvh;overflow:auto;margin:0}
+#tcVerify button:disabled{opacity:.6;cursor:default}
+#tcVerify #recipientCount{font-size:.95rem;color:#dfe9ff}
+#tcVerify #choices button{margin-block:4px}
+@media(max-width:420px){#tcVerify #pickNone{margin-left:0}#tcVerify #choices button{width:100%}}

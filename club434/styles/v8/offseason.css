@@ -1,0 +1,175 @@
+/* Opt in only when the public offseason renderer occupies Home. */
+#homeView.is-offseason-page:has(.v8-offseason) { margin: 0; padding: 0; max-width: none; }
+.v8-offseason {
+  overflow-wrap: anywhere;
+  line-height: normal;
+  --oh-gap: var(--v8-space-6);
+}
+.v8-offseason :is(h1,h2,h3) {
+  margin: 0;
+  font: var(--v8-heavy) var(--v8-note)/1 var(--v8-heading);
+  letter-spacing: normal;
+}
+.v8-offseason :is(h2,.oh-film h3,.v8-panel h3,.oh-metrics small) { text-transform: uppercase; }
+.v8-offseason p { margin: 0; line-height: 1.5; }
+.v8-offseason button:not(.v8-button) {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+}
+.v8-offseason button:focus-visible { outline: var(--v8-focus); outline-offset: 3px; }
+.v8-offseason button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.v8-offseason button.oh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--v8-gold);
+  font-weight: var(--v8-bold);
+  min-height: var(--v8-target);
+  font-size: var(--v8-small);
+}
+.v8-offseason .v8-section-head { align-items: center; padding-bottom: 6px; }
+.v8-offseason .v8-section-head .v8-eyebrow { margin-bottom: 4px; }
+.v8-offseason .oh-mast { display: grid; gap: 12px; padding: 0 0 16px; }
+.oh-feature { position: relative; isolation: isolate; background: var(--v8-navy); }
+.oh-feature img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: center 53%; }
+.oh-feature .v8-badge { position: absolute; top: 10px; left: 10px; }
+.oh-copy { padding: 15px 16px 4px; }
+.oh-copy .v8-title { margin: 6px 0 8px; }
+.oh-copy p { color: var(--v8-muted); font-size: var(--v8-small); }
+.oh-countdown {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 0 10px;
+  margin-inline: var(--v8-gutter);
+  background: var(--v8-surface);
+  padding: 13px 15px;
+  border-left: 3px solid var(--v8-gold);
+}
+.oh-countdown h2 { font-size: var(--v8-side-title); line-height: .95; margin: 5px 0; }
+.oh-countdown p { color: var(--v8-muted); font-size: var(--v8-label); }
+.oh-days { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.oh-days strong { color: var(--v8-gold); font: var(--v8-heavy) var(--v8-count)/.9 var(--v8-heading); }
+.oh-days small { font-weight: var(--v8-bold); font-size: var(--v8-micro); letter-spacing: 1.5px; }
+.oh-countdown .v8-button, .oh-schedule-note, .oh-countdown > :first-child:has(+ .oh-schedule-note) { grid-column: 1/-1; }
+.oh-schedule-note { margin: 8px 0 10px; padding-top: 10px; border-top: 1px solid var(--v8-divider); }
+.oh-schedule-note .v8-eyebrow { display: none; }
+.oh-band { background: var(--v8-strip); border-block: 1px solid var(--v8-divider); }
+.oh-rewind { padding-block: 15px 17px; }
+.oh-rewind h2 { font-size: 23px; }
+.oh-rewind button.oh-link { display: none; }
+.oh-rewind .oh-status { margin-top: 10px; color: var(--v8-muted); }
+.oh-status[data-state="loading"] { color: var(--v8-gold); }
+.oh-status[data-state="ready"] { color: var(--v8-text); }
+.oh-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 10px; }
+.oh-metrics > div { padding: 0 4px; text-align: center; }
+.oh-metrics > div + div { border-left: 1px solid var(--v8-divider); }
+.oh-metrics small { color: var(--v8-muted); font-weight: var(--v8-semibold); letter-spacing: .2px; font-size: 9px; }
+.oh-editorial, .oh-pair, .oh-film, .oh-story { display: grid; gap: var(--oh-gap); grid-template-columns: minmax(0,1fr); }
+.oh-editorial, .oh-leaders, .oh-highlights { padding-block: var(--oh-gap); }
+.oh-story, .oh-pair { gap: var(--v8-space-3); }
+.oh-story, .oh-note { position: relative; align-items: center; }
+.oh-story img, .oh-film img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.v8-offseason img.is-mark { object-fit: contain; padding: 10%; background: var(--v8-navy); }
+.oh-story .v8-story { margin: 7px 0; }
+.oh-story p, .oh-note p, .oh-film p, .oh-row small, .oh-leaders article p { color: var(--v8-secondary); }
+.oh-story button::after, .oh-note button::after { position: absolute; inset: 0; content: ""; }
+.oh-note { padding: 12px 0 18px; }
+.oh-note + .oh-note { border-top: 1px solid var(--v8-divider); }
+.oh-note .v8-note { margin: 6px 0; }
+.oh-note .v8-eyebrow { font-size: 10px; }
+.oh-leaders h3 { font-size: 25px; margin-bottom: 8px; }
+.oh-leaders button.oh-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 8px 0;
+  border-top: 1px solid var(--v8-divider);
+  font-weight: var(--v8-semibold);
+}
+.oh-row small { display: block; font-size: var(--v8-label); font-weight: var(--v8-regular); margin-top: 4px; }
+.oh-row strong { flex: none; }
+.oh-film { gap: 0; background: var(--v8-surface); }
+.oh-film > div { padding: 16px; align-self: center; }
+.oh-film h3 { font-size: var(--v8-highlight); line-height: .95; margin: 8px 0; }
+.oh-film button.oh-link { font-size: var(--v8-base); font-weight: var(--v8-semibold); }
+@media (max-width: 360px) {
+  .oh-days small { letter-spacing: .5px; }
+  .oh-countdown .v8-eyebrow { letter-spacing: 1px; font-size: 10px; }
+  .oh-metrics .v8-value { font-size: 25px; }
+  .v8-offseason .v8-section-head { gap: 6px; }
+}
+@media (width > 760px) {
+  .v8-offseason .oh-mast {
+    grid-template-columns: minmax(0,1.5fr) minmax(0,1fr);
+    gap: 16px;
+    padding: 25px var(--v8-gutter) 30px;
+  }
+  .oh-feature { min-height: 390px; display: flex; align-items: flex-end; }
+  .oh-feature img {
+    position: absolute;
+    inset: 0;
+    height: calc(100% - 72px);
+    z-index: -2;
+    object-position: center bottom;
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
+  .oh-feature::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg,#06111ff5,#06111f95 27%,transparent 65%),
+      radial-gradient(ellipse 42% 15% at 10% 54%, #03162db0, transparent);
+  }
+  .oh-feature .v8-badge { top: 16px; left: 16px; }
+  .oh-copy { padding: 28px 32px 18px; }
+  .oh-copy .v8-title { margin: 10px 0 14px; }
+  .oh-copy p { color: #e3eaf1; font-size: var(--v8-base); }
+  .oh-countdown {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 20px;
+    padding: 23px;
+    margin: 0;
+    border: 0;
+    border-top: 4px solid var(--v8-gold);
+  }
+  .oh-countdown h2 { margin: 10px 0 5px; }
+  .oh-countdown p { font-size: var(--v8-base); margin: 5px 0; }
+  .oh-days { flex-direction: row; gap: 10px; align-items: baseline; border-bottom: 1px solid var(--v8-divider); padding: 10px 0 18px; }
+  .oh-days small { font-size: var(--v8-label); }
+  .oh-schedule-note { border: 0; padding: 0; margin: 0; }
+  .oh-schedule-note .v8-eyebrow { display: block; }
+  .oh-rewind { display: flex; align-items: center; gap: 24px; min-height: 88px; padding-block: 0; }
+  .oh-rewind h2 { font-size: 26px; }
+  .oh-metrics, .oh-rewind .oh-status { margin: 0; flex: 1; }
+  .oh-metrics > div { padding-inline: 10px; border-left: 1px solid var(--v8-divider); text-align: left; }
+  .oh-metrics small { font-size: 10px; letter-spacing: 1px; }
+  .oh-editorial, .oh-highlights { padding-block: 32px 40px; }
+  .oh-editorial { grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); gap: 25px; }
+  .oh-story { grid-template-columns: 46% minmax(0,1fr); gap: 22px; }
+  .oh-story img { aspect-ratio: 16/10; }
+  .oh-leaders { padding-block: 30px 36px; }
+  .oh-pair { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; }
+  .oh-leaders button.oh-row { padding: 10px 0; }
+  .oh-film { grid-template-columns: 1.3fr 1fr; }
+  .oh-film img { height: 100%; max-height: 300px; }
+  .oh-film > div { padding: 24px; }
+}
+@media (width > 1000px) {
+  .v8-offseason .oh-mast { grid-template-columns: minmax(0,1.9fr) minmax(290px,1fr); gap: 24px; }
+  .oh-feature { min-height: 410px; }
+  .oh-countdown { padding: 27px 28px; }
+  .oh-rewind button.oh-link { display: inline-flex; font-weight: var(--v8-regular); }
+  .oh-metrics > div { padding-inline: 18px; }
+  .oh-editorial { gap: 40px; }
+}

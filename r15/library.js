@@ -102,7 +102,7 @@ function description(value){
 }
 function picture(p,large=false,eager=false){
  const alt=description(p.alt)||description(p.caption)
- return '<img '+(large||eager?'':'loading="lazy" ')+'decoding="async" src="/r15/features/'+p.art+'.webp" alt="'+e(alt)+'">'
+ return '<img '+(large||eager?'':'loading="lazy" ')+'decoding="async" src="'+(p.stream===true?lionsBase+'club434-media/public/'+p.id+'/'+(large?'display':'thumb'):'/r15/features/'+p.art+'.webp')+'" alt="'+e(alt)+'">'
 }
 function metadata(a){
  const game=a.game&&state.games.find(g=>g.id===a.game)

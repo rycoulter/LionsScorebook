@@ -1,0 +1,238 @@
+body:has(#club[open]){overflow:hidden}
+#club{margin:0;padding:0;border:0;width:100%;height:100dvh;max-width:none;max-height:none;background:var(--v8-deep);color:white;font:14px/1.45 "Lions Inter",sans-serif;overflow:auto}
+#club[open]{display:grid;grid-template-columns:222px minmax(0,1fr)}
+#club :is(header,h1,h3,strong,small){text-transform:uppercase}
+#club header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid #293747;color:#a9b8c8;font-size:12px}
+#club aside{position:sticky;top:0;overflow:auto;height:100dvh;background:#03162d;padding:0 14px 18px}
+#club aside header{font:800 22px/1 var(--v8-heading);justify-content:start;color:white;margin-bottom:14px}
+#club aside small{display:block;margin:20px 10px 6px;color:#a9b8c8;font-weight:700;letter-spacing:1.4px}
+#club .workspace{padding:0 clamp(14px,3vw,52px) 100px;min-width:0;width:100%;max-width:1520px;margin:auto;margin-top:0}
+#club h1,#club h3,#club .gd-teams h2{font:800 24px/1 var(--v8-heading);color:white;text-transform:uppercase;margin:0 0 16px}
+#club h1{font-size:clamp(36px,4vw,58px);border-left:5px solid #d6a151;padding-left:14px;margin:26px 0}
+#club .gd-teams h2{font-size:clamp(16px,5.8cqi,30px);margin:0}
+#club button,#club input,#club select{font:600 13px Inter,sans-serif;letter-spacing:normal;padding:10px;min-height:42px;max-width:100%;width:auto;background:#162a41;color:white;border:1px solid #34455a;border-radius:3px;box-shadow:none;margin:2px}
+#club button:hover{border-color:#d6a151}
+#club :focus-visible{outline:3px solid #ffcf76;outline-offset:-3px}
+#club aside button{display:block;width:100%;text-align:left;background:transparent;border-color:transparent}
+#club button.gold{background:#d6a151;color:#03162d;font-weight:800}
+#club .columns{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#club article{min-width:0;background:#101e30;border:1px solid #293747;padding:18px;overflow-wrap:anywhere}
+#club .gd-match{--mark:clamp(76px,9vw,140px);min-height:0;padding:16px;gap:14px}
+#club .gd-match.compact,#club .gd-match.banner{--mark:88px}
+#club p{margin:14px 0;color:#c8d5e5}
+#club .metrics{display:flex;text-align:center;justify-content:space-around;color:#a9b8c8}
+#club strong{display:block;color:#d6a151;font:800 40px var(--v8-heading)}
+@media(max-width:1000px){
+#club[open]{display:block}
+#club aside{display:none}
+#club.more aside{display:block;position:fixed;inset:0 0 0 auto;z-index:5;width:min(340px,100%);padding-bottom:100px;box-shadow:0 0 0 100vw #0009}
+}
+@media(max-width:850px){#club .columns{grid-template-columns:minmax(0,1fr)}#club article{padding:12px}#club header{font-size:10px}}
+#club .quick form{margin-top:18px;background:#03162d;padding:15px}
+#club .quick label{display:inline-grid;margin:5px}
+#club .banner{--mark:66px;margin-top:14px;gap:6px}
+#club .club-tabs{margin-bottom:12px}
+#club .scroll{overflow:auto;max-height:58vh;margin:14px 0}
+#club table{border-collapse:separate;border-spacing:0;min-width:100%;width:max-content;color:white}
+#club :is(td,th){background:#101e30;border:1px solid #26394b;text-align:center;padding:3px;font-size:13px;white-space:nowrap}
+#club th:first-child{position:sticky;left:0;z-index:1;text-align:left;padding:6px;max-width:170px;white-space:normal;background:#14253a}
+#club thead{position:sticky;top:0;z-index:2}
+#club tfoot{position:sticky;bottom:0;z-index:2;color:#ffcf76}
+#club td input{width:60px;margin:0;text-align:center}
+#club input:invalid{border-color:salmon}
+#club footer{background:none;padding:12px 0;text-align:left}
+#club #chartDialog{background:#101e30;border:1px solid #354962;color:white;width:min(900px,96vw);max-height:90dvh;padding:15px}
+#chartDialog::backdrop{background:#03162dd9}
+#club #diamond{position:relative;width:100%;aspect-ratio:4/3;background:center/contain no-repeat url("../../assets/branding/oakmont-field-v6-legacy-compatible.svg");cursor:crosshair;align-self:start}
+#club [data-point]{position:absolute;transform:translate(-50%,-50%);width:13px;height:13px;font-size:0;cursor:pointer}
+#club .sac{color:#70ff94}
+#club .picked{outline:2px solid white;border-radius:50%}
+#club [data-do=point]{display:block}
+#club [hidden]{display:none!important}
+#club footer p{margin-bottom:0}
+@media(max-width:550px){#club th:first-child{max-width:108px}#club .club-tabs button{font-size:12px;padding:7px}}
+#club [data-point].hit{color:var(--v8-gold)}
+#club label{min-width:0;max-width:100%;display:block}
+#club label select{display:block;width:calc(100% - 4px);min-width:0;text-overflow:ellipsis}
+#club :is(.workspace,article,.columns)>*{min-width:0}
+#club #points{max-height:300px;overflow:auto}
+#club tr[hidden]{display:none}
+#club .metrics div{min-width:0}
+#club #rates{margin:8px 0;color:var(--v8-gold);font-weight:700}
+#club .club-tabs{display:flex;overflow:auto}
+#club .club-tabs button{flex:none}
+@media(min-width:730px) and (max-width:850px){
+#club .columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#club .club-tabs{flex-wrap:wrap}
+#club .club-tabs button{flex:auto}
+#club dialog:not([open]){display:none}
+#club .wideClub{grid-column:1/-1}
+#club .metrics>div{flex:1;text-transform:uppercase;font-weight:700;font-size:12px}
+#club .metrics>div+div{border-left:1px solid #34455a}
+#club .gameActions,#club footer{margin-top:20px;border-top:1px solid #34455a;padding-top:20px}
+#club .boxLayout{display:grid;gap:24px;grid-template-columns:minmax(0,2.4fr) minmax(210px,1fr)}
+#club .boxLayout section{padding-left:20px;border-left:1px solid #34455a}
+#club .boxLayout input{width:48px;appearance:textfield}
+#club .boxLayout input::-webkit-inner-spin-button{appearance:none}
+@media(max-width:1199px){#club .boxLayout{display:block}#club .boxLayout section{padding:15px 0 0;border:0}}
+@media(min-width:1200px){#club .compact.gd-match{--mark:112px}}
+@media(max-width:550px){#club .metrics>div{font-size:10px}}
+
+/* Game Center. The Clubhouse dialog owns page scrolling. */
+#club .gc{margin-top:14px;min-width:0}
+
+#club .gc .ccHero h1{font-size:clamp(32px,4vw,48px)}
+#club .gc .ccHero select{background:var(--v8-deep);color:var(--v8-gold);min-height:44px}
+#club .gcTools{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+#club #gcSearch{width:100%;margin:0;min-height:44px;background:var(--v8-surface)}
+#club #gcSearch::placeholder{color:#b8c6d6}
+#club .gcFilters,#club .gcButtons{display:flex;flex-wrap:wrap;gap:6px}
+#club .gcFilters button,#club .gcButtons button,#club [data-do=gcBack]{margin:0;min-height:44px;font:700 17px/1.1 var(--v8-heading);text-transform:uppercase}
+#club .gcFilters button{flex:1 1 auto}
+#club .gcSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+#club .gcRows details{border:1px solid #33465e;margin-bottom:12px;background:var(--v8-surface)}
+#club .gcRows summary{background:#142940;cursor:pointer;padding:12px;font:700 20px/1 var(--v8-heading);text-transform:uppercase;color:white}
+#club .gameRow{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(70px,auto);align-items:center;gap:10px;width:100%;margin:0;padding:8px 9px;text-align:left;line-height:1.25;background:transparent;border:0;border-top:1px solid #304258;border-left:4px solid transparent;border-radius:0;overflow-wrap:anywhere}
+#club .gameRow:hover{background:#1b324d}
+#club .gameRow.selected{border-left-color:var(--v8-gold);background:#23364c}
+#club .gameRow img{width:40px;height:44px;object-fit:contain}
+#club .gameRow small{display:block;color:#bac8d8;text-transform:none;font:500 12px/1.4 "Lions Inter",sans-serif;margin-top:3px}
+#club .gameRow>span:last-child{text-align:right;color:var(--v8-gold);font:700 16px/1 var(--v8-heading);text-transform:uppercase}
+#club .gameRow>span:last-child small{font:700 19px/1.1 var(--v8-heading);color:white}
+#club .gcDetail{min-width:0;position:sticky;top:12px}
+#club .gcDetail:has(form){position:static}
+#club .gcPanel .gd-match{--mark:clamp(70px,24cqi,130px);padding:14px 6px}
+#club .gcPanel p{margin:6px 0}
+#club .gcButtons{margin:16px 0 10px}
+#club .gcButtons button{flex:1 1 44%}
+#club .gcButtons .gold{flex-basis:100%}
+#club .gcSave{font-size:13px;color:#c2d0e0}
+#club .gc [data-do=gcBack]{display:none}
+#club .gc .quick label{display:block}
+#club .gc .quick input{width:100%;display:block}
+@media(max-width:1100px){
+ #club .gcSplit{gap:10px}
+ #club .gameRow{grid-template-columns:32px minmax(0,1fr);gap:4px 8px;padding:7px 8px}
+ #club .gameRow img{width:32px}
+ #club .gameRow>span:last-child{grid-column:2;text-align:left;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ #club .gameRow>span:last-child small{margin:0}
+}
+@media(max-width:729px){
+ #club .gcSplit{display:block}
+ #club .gc .ccHero{display:flex;padding:12px;gap:6px}
+ #club .gc .ccHero h1{font-size:28px}
+ #club .gc .ccHero select{max-width:45%}
+ #club .gcFilters button{flex:1 1 42%;padding:8px}
+ #club .gc:not(.gcOpen) .gcDetail,#club .gcOpen :is(.gcRows,.gcTools){display:none}
+ #club .gc [data-do=gcBack]{display:block;margin:10px 0}
+ #club .gcDetail{position:static}
+}
+@media(max-height:700px){#club .gcDetail{position:static}}
+#club .gcPanel section:not(.gd-match){padding:12px;border:1px solid #34455a;background:var(--v8-surface);min-width:0}
+#club .gcDetail article{padding:0;border:none;background:none}
+#club .gcPanel h3{font-size:21px;margin:0 0 8px}
+#club .gcInfo{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:14px 0}
+#club .gcPanel dl{margin:0;font-size:13px}
+#club .gcPanel dl div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid #293c50}
+#club .gcPanel dd{margin:0;text-align:right;color:white}
+#club .gcPanel dt{color:#bfcddd}
+#club .gcSave button{margin:8px 0 0;color:var(--v8-gold);min-height:44px}
+#club .gcPanel .gcMeta{text-align:center;background:#101e30;padding:10px;margin:0}
+#club .gcPanel .gd-teams h2:after{display:block;font:700 12px "Lions Inter",sans-serif;color:#c7d4e5;margin-top:4px}
+#club .gcPanel[data-side=home] h2:first-of-type:after,#club .gcPanel[data-side=away] h2:last-of-type:after{content:"Home"}
+#club .gcPanel[data-side=away] h2:first-of-type:after,#club .gcPanel[data-side=home] h2:last-of-type:after{content:"Away"}
+#club .gcPanel .gd-teams h2{min-width:0;overflow-wrap:anywhere;text-align:center}
+#club #gcStatus{display:none}
+@media(min-width:1150px){
+ #club .gcTools{flex-direction:row-reverse;align-items:center}
+ #club .gcFilters button{font-size:16px;padding:7px}
+ #club .gcFilters{flex:1}
+ #club #gcSearch{width:22%}
+ #club .gcSplit{grid-template-columns:minmax(0,37fr) minmax(0,63fr)}
+ #club .gcButtons button,#club .gcButtons .gold{flex:1 1 auto}
+ #club .gcEvidence dl{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+}
+@media(min-width:730px) and (max-width:1149px){
+ #club .gcTools{flex-direction:column-reverse}
+ #club .gcFilters button{font-size:15px;padding:6px}
+ #club .gcPanel dl div{flex-wrap:wrap;gap:3px}
+}
+@media(max-width:729px){
+ #club .gcFilters{display:none}
+ #club .gc .ccHero:after{display:none}
+ #club #gcStatus{display:block;width:100%;margin:0;min-height:44px}
+ #club .gcInfo{grid-template-columns:1fr}
+ #club .gcSave{grid-row:1}
+ #club .gcButtons .gold{flex-basis:100%}
+}
+
+/* Command Center and staff entry */
+#adminAuthModal{background:#020913de;overflow:auto;padding:16px}
+#adminAuthModal .admin-auth-card{background:#101e30;color:white;border:1px solid #34455a;border-top:4px solid #d6a151;border-radius:4px;width:min(430px,100%);padding:26px;font:500 15px/1.5 "Lions Inter",sans-serif;margin:auto}
+#adminAuthModal .mini-head{display:flex;align-items:start;flex-direction:column-reverse}
+#adminAuthModal h3{font:800 36px/1 "Lions Barlow Condensed",sans-serif;text-transform:uppercase;color:white;margin:0}
+#adminAuthModal .player-meta,#adminAuthModal label{color:#dce5ed;font-size:14px}
+#adminAuthModal #adminAuthModeLabel{color:#d6a151;text-transform:uppercase;letter-spacing:2px;font-weight:700}
+#adminAuthModal input,#adminAuthModal button{background:#03162d;color:white;border:1px solid #71839a;border-radius:3px;min-height:46px;font:600 16px "Lions Inter",sans-serif}
+#adminAuthModal input{display:block;width:100%;margin:5px 0 16px}
+#adminAuthModal #adminAuthSubmitBtn{background:#d6a151;color:#03162d}
+#adminAuthModal :focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
+#club .workspace{padding-bottom:calc(22px + env(safe-area-inset-bottom));outline:none}
+#club aside small{color:var(--v8-gold);border-bottom:1px solid #826639;padding-bottom:4px}
+#club aside button,#club .cc button{font:700 17px/1.1 var(--v8-heading);text-transform:uppercase;min-height:44px}
+#club aside button{margin:0}
+#club .ccMenu,#club aside .ccClose{display:none}
+#club.more aside .ccClose{display:block;color:var(--v8-gold)}
+#club .cc,#club .cc .columns,#club .ccQuick,#club .ccButtons{display:grid;gap:14px}
+#club .cc{margin-top:12px}
+#club .ccHero{display:flex;align-items:center;justify-content:space-between;padding:20px;background:#191d21;position:relative;isolation:isolate}
+#club .ccHero:before,#club .ccHero:after{content:"";position:absolute;inset:0;z-index:-1}
+#club .ccHero:before{background:#d6a151;mask:url("../../assets/backgrounds/v9-cloud-mask.png") center/cover;opacity:.65}
+#club .ccHero:after{background:url("../../assets/branding/2027/lions-head.svg") 75% 34%/180px auto no-repeat;opacity:.38}
+#club .ccHero h1{margin:0;font-size:clamp(38px,4vw,64px)}
+#club .ccHero div{text-align:right;font:800 24px/1 var(--v8-heading);text-transform:uppercase}
+#club .ccHero small{display:block;font:700 16px var(--v8-heading);color:#ffcc78}
+#club .ccQuick,#club .cc .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#club .ccQuick button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px}
+#club .ccQuick svg{fill:none;stroke:var(--v8-gold);stroke-width:1.6;width:25px;height:25px}
+#club .cc button{margin:0;border-color:#657589;padding:8px}
+#club .cc button:hover{border-color:var(--v8-gold)}
+#club .cc article{padding:14px;border-color:#374960}
+#club .cc h3{margin-bottom:10px}
+#club .cc p{margin:8px 0}
+#club .ccGame{display:flex;flex-direction:column}
+#club .ccGame p{text-align:center;margin-bottom:12px}
+#club .ccGame .gd-status{display:none}
+#club .ccGame .gd-match{padding:12px 4px;flex:1}
+#club .ccButtons{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin-top:auto}
+#club .ccItems>div{display:grid;grid-template-columns:52px 1fr auto;align-items:center;border-top:1px solid #364456;padding:6px 0;gap:8px}
+#club .ccItems small,#club .ccShared{color:#efbd6e}
+#club .ccItems time{font-size:12px;color:#c4d1e0}
+#club .cc article>button{margin:3px 5px 0 0}
+@media(max-width:1180px){
+ #club .ccButtons{grid-template-columns:1fr 1fr}
+ #club .ccButtons button:first-child{grid-column:1/-1}
+ #club .ccButtons button:nth-child(2):last-child{grid-column:1/-1}
+ #club .ccQuick button{flex-direction:column;gap:4px}
+}
+@media(max-width:1000px){
+ #club .workspace>header{padding:calc(8px + env(safe-area-inset-top)) 0 8px;justify-content:start;gap:6px}
+ #club .workspace>header span{margin-left:auto}
+ #club .workspace>header b{font:700 17px var(--v8-heading);color:white}
+ #club .ccMenu{display:block;color:var(--v8-gold);font-size:22px}
+ #club.more aside{inset:0 auto 0 0;padding-top:env(safe-area-inset-top);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+@media(max-width:729px){
+ #club .ccQuick,#club .cc .metrics{grid-template-columns:1fr 1fr;gap:8px}
+ #club .ccHero{display:block;padding:14px}
+ #club .ccHero:after{background-position:right center;background-size:110px}
+ #club .ccHero h1{font-size:clamp(30px,9vw,42px);padding:0;border:0}
+ #club .ccHero div{display:flex;gap:12px;align-items:center;font-size:17px;margin-top:8px}
+ #club .cc .metrics>div:nth-child(odd){border:0}
+ #club .cc .metrics strong{font-size:32px}
+ #club .cc article{padding:10px}
+ #club .ccCrumb{display:none}
+ #club .workspace>header span{max-width:80px;text-align:right}
+ #club .cc .columns,#club .cc{gap:10px}
+}

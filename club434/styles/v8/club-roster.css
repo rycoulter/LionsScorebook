@@ -1,0 +1,167 @@
+/* Shared Clubhouse header. Leave public layouts and matchup banners alone. */
+#club .workspace:has(#rosterAdmin)>h1{display:none}
+#club :is(#rosterAdmin,#scheduleAdmin) .ccHero{margin-block:16px;padding:18px;gap:12px;display:flex;flex-wrap:wrap}
+#club :is(#rosterAdmin,#scheduleAdmin) .ccHero h1{font-size:clamp(32px,4vw,48px);margin:0}
+#club #scheduleAdmin .fm .ccHero{margin-top:0}
+#club #scheduleAdmin:has(>.fm[open]) > :not(.fm){display:none}
+#club #scheduleAdmin .fm .ccHero h1.fmTitle{font-size:clamp(32px,4vw,48px);color:white}
+@media(max-width:700px){#club #scheduleAdmin .fm .ccHero h1.fmTitle{font-size:clamp(26px,7vw,32px)}}
+#club #rosterAdmin{
+ --edge:#394d66;--gold:var(--v8-gold);--paper:#f4ecda;--ink:#0a182a;--cond:var(--v8-heading);
+ overflow-wrap:anywhere;
+ & :is(button,input,select){margin:0;min-height:42px;border:1px solid #52657d;background:#0c1c2e;color:white;font:600 14px "Lions Inter",sans-serif;border-radius:5px;min-width:0}
+ & button:hover{border-color:var(--gold);color:var(--gold)}
+ & :is(.gold,[aria-pressed=true]){background:var(--gold);color:var(--ink);border-color:var(--gold)}
+ & :is(.gold,[aria-pressed=true]):hover{background:#efbf75;color:var(--ink)}
+ & :is(.rmTop,.rmInfo,.rmTools,.rmTabs,.actions,.rmActions,.identity){display:flex;align-items:center;gap:9px}
+ & :is(.rmTop,.rmInfo,.actions,.rmTools){flex-wrap:wrap;justify-content:space-between}
+ & .rmInfo{color:#c1cfdf}
+ & .rmInfo span{color:white;font-weight:bold}
+ & [role=status]:not(:empty){margin:12px 0;color:#ffd792}
+ & .rmTools{margin:18px 0}
+ & .rmTools input{flex:2 1 190px}
+ & .rmTools select{flex:1 1 105px}
+ & .rmTabs{gap:0}
+ & .rmTabs button{border-radius:4px;flex:1;white-space:nowrap}
+ & :is(h2,h3){text-transform:uppercase;font-family:var(--cond);font-weight:800;margin:0}
+ & h2{font-size:34px;line-height:1.1}
+ & .rmPlayers.grid{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ & .grid .rmPlayer,& .identity{background:linear-gradient(110deg,#fffaf1,var(--paper));color:var(--ink);border-radius:8px;overflow:hidden}
+ & .grid .rmPlayer{display:grid;grid-template-columns:29% minmax(0,1fr);gap:3px 10px;padding-right:7px;align-items:center}
+ & .grid .rmNumber,& .identity b{background:linear-gradient(145deg,#182f4d,#051427);color:var(--gold);text-shadow:0 1px #000;-webkit-text-stroke:.65px #ffdd99;font:800 clamp(36px,3.5vw,58px)/1 var(--cond);display:grid;place-items:center;align-self:stretch}
+ & .grid .rmNumber{grid-row:1/6;border-right:3px solid var(--gold)}
+ & .grid h3,& .identity h3{font:800 23px/1 var(--cond);color:var(--ink);padding-top:12px}
+ & .grid .rmPlayer>span{font-size:12px;font-weight:650}
+ & .grid .rmBt:before{content:"B/T  "}
+ & .flag:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#32b871}
+ & .flag.off:before{background:#a47951}
+ & .rmActions{gap:6px}
+ & .grid .rmActions{padding:3px 0 8px;flex-wrap:wrap}
+ & .rmActions :is(a,button){font:700 16px var(--cond);text-transform:uppercase;border-radius:4px;display:inline-flex;align-items:center;min-height:34px;padding:5px 9px;text-decoration:none;color:inherit}
+ & .grid .rmActions button{background:transparent;border-color:#637182}
+ & .rmActions a:hover{text-decoration:underline}
+ & .grid .rmActions button:hover{color:var(--ink);background:#f7d28a}
+ & .list{border:1px solid var(--edge);border-radius:7px;background:#0b1929}
+ & .list :is(.rmPlayer,.rmLabels){display:grid;grid-template-columns:52px 1.3fr 1fr .55fr .75fr 154px;gap:12px;padding:7px 14px;align-items:center;border-bottom:1px solid #29394d}
+ & .rmLabels{font:700 16px var(--cond);background:#182940;text-transform:uppercase}
+ & .list .rmNumber{color:var(--gold);border:1px solid var(--gold);font:700 22px var(--cond);border-radius:5px;text-align:center}
+ & .list h3{font-size:20px}
+ & .list a{color:var(--gold)}
+ & .rmEdit{box-sizing:border-box;background:#0b1929;color:white;width:min(720px,95vw);max-width:none;max-height:95dvh;padding:22px;border:1px solid #61758d;border-radius:10px;overflow:auto}
+ & .rmEdit::backdrop{background:#020a16bb}
+ & .rmEdit .rmTabs{margin:16px 0}
+ & .identity{margin:14px 0;gap:18px;padding-right:10px;font-weight:650}
+ & .identity b{min-width:112px;font-size:54px;border:2px solid var(--gold);border-radius:6px}
+ & .identity div{padding:0 0 12px}
+ & .identity h3{font-size:28px;margin-bottom:6px}
+ & .inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0 16px}
+ & label,& legend{display:block;color:#e0e9f5;font-weight:600;font-size:13px}
+ & label :is(input,select){margin-top:5px;width:100%;max-width:100%}
+ & fieldset{border:none;min-width:0;padding:0;margin:0}
+ & [data-positions]{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+ & [data-positions] button{padding:5px 10px;min-width:40px}
+ & .rmEdit p,& .rmEdit small{font-size:13px;color:#b8c9dd}
+ & [role=alert]{color:#ffbc9b}
+ & .actions{position:sticky;bottom:-14px;background:#0b1929;padding-bottom:8px;justify-content:end;margin-top:16px;padding-top:14px;border-top:1px solid var(--edge)}
+ & [data-rm=toggle]{margin-right:auto;color:#ffcb80}
+ @media(max-width:1300px){
+   & .rmPlayers.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ }
+ @media(max-width:1000px){
+   & .rmPlayers.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+   & .rmEdit{width:100%;height:100dvh;max-height:none;inset:0;border:0;border-radius:0}
+   & .rmActions :is(button,a){min-height:42px}
+   & .grid .rmNumber{font-size:50px}
+   & .rmTools input{flex-basis:100%}
+ }
+ @media(max-width:700px){
+   & .ccHero .rmTop{width:100%;gap:5px;justify-content:start}
+   & .rmTop :is(select,button){font-size:12px;padding:6px}
+   & .rmTools{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+   & .rmTools input{grid-column:1/-1}
+   & .rmTools :is(select,button){width:100%;font-size:13px;padding:6px}
+   & .rmPlayers.grid{grid-template-columns:1fr;gap:10px}
+   & .grid .rmPlayer{grid-template-columns:27% 1fr 1fr}
+   & .grid .rmNumber{grid-row:1/5}
+   & .grid :is(h3,.flag,.rmActions){grid-column:2/-1}
+   & .list .rmLabels{display:none}
+   & .list .rmPlayer{grid-template-columns:44px 1fr auto;gap:6px;padding:10px}
+   & .list .rmNumber{grid-row:1/3}
+   & .list .flag{grid-area:1/3}
+   & .list .rmActions{grid-column:2/-1}
+   & .inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+   & .wide,& .inputs label:last-child:has([name=active]){grid-column:1/-1}
+   & .rmEdit{padding:14px}
+   & .rmEdit :is(input,select){font-size:16px}
+   & .identity b{min-width:78px;font-size:44px}
+   & .actions button{font-size:12px;padding:7px}
+   & [data-rm=toggle]{width:100%}
+ }
+}
+@media(max-width:700px){
+ #club :is(#rosterAdmin,#scheduleAdmin) .ccHero{padding:12px}
+ #club :is(#rosterAdmin,#scheduleAdmin) .ccHero h1{font-size:clamp(26px,7vw,32px)}
+}
+
+@scope (#club:has([data-season-loading],#rosterAdmin .rmInfo)) {
+:scope .workspace>header span{color:#f1bd70;font-weight:700}:scope #rosterAdmin .ccHero{border-radius:8px;background-color:#102237}
+:scope #rosterAdmin .banner{background:#102139;border:1px solid #314664;border-radius:8px;padding:16px 20px;margin:16px 0;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+:scope #rosterAdmin .banner b{font:700 22px var(--cond);text-transform:uppercase}
+:scope .sub{display:block;color:#b6c8df;font-size:13px;margin-top:3px}:scope .rmPlayer .rmActions{color:#314960;font-size:12px}
+:scope #rosterAdmin .steps{display:flex;gap:6px;margin:16px 0}
+.steps div{flex:1;display:flex;align-items:center;gap:10px;border-bottom:3px solid #35475e;padding:8px 0 12px;color:#95aac2;font:700 21px var(--v8-heading);text-transform:uppercase}
+.steps i{font:700 14px "Lions Inter";border:1px solid;padding:6px 10px;border-radius:50%}
+.steps .on{border-color:#d6a151;color:#fff}.steps .on i{background:#d6a151;color:#051427;border-color:#d6a151}
+:scope .panel{border-radius:8px;background:#0d1e33;border:1px solid #304862;margin-bottom:14px}
+:scope .line{display:grid;align-items:center;grid-template-columns:minmax(160px,1.5fr) 80px 1fr 117px 106px 92px;gap:12px;padding:10px 16px;border-top:1px solid #2b4057}
+:scope .line:first-child{border:0}:scope .line label{display:flex;align-items:center;gap:9px;min-width:0}
+:scope #rosterAdmin .line input:not([type=checkbox]),:scope #rosterAdmin .line select{width:100%;padding-inline:8px}
+:scope #rosterAdmin input[type=checkbox]{width:21px;height:21px;flex:none;min-height:0;accent-color:var(--gold)}
+:scope .line strong{font:700 20px var(--v8-heading)}:scope .line small{display:block;font-size:11px;color:#aabfd8;letter-spacing:.4px}
+:scope .labels{color:#b6c8df;font:700 16px var(--v8-heading);text-transform:uppercase}:scope .omitted{background:#0a1728;color:#a6b7ca}
+:scope .mobile{display:none}:scope .bar{position:sticky;bottom:0;background:#091627;box-shadow:0 -6px 14px #04101c88;padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:2;border-top:1px solid #51617a}
+:scope .bar b{margin-left:auto}:scope #rosterAdmin .warn{color:#ffc677}:scope #rosterAdmin .rmTabs button{padding-inline:14px}
+:scope #rosterAdmin .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.compare article{background:#102139;border-radius:8px;padding:14px;border:1px solid #314664}.compare p{margin:6px 0;color:#c1d1e6}
+:scope .workspace{padding-bottom:30px}#club{scroll-padding-block:24px 105px;scrollbar-color:#d6a151 #102139}
+@media(max-width:1120px){:scope .line{grid-template-columns:minmax(137px,1fr) 60px 100px 98px 90px 84px;gap:7px;padding:10px}:scope .line label{gap:5px}}
+@media(max-width:700px){
+:scope .line{grid-template-columns:62px 1fr 100px;gap:9px;padding:12px}:scope .labels{display:none}:scope .line>:first-child{grid-column:1/-1}:scope .line label:first-child{gap:10px}:scope .line label:nth-last-child(2){grid-column:1/3}
+:scope .line .mobile{display:block;color:#adbed6;font-size:12px;margin-bottom:4px}:scope .steps div{font-size:17px;gap:6px}:scope .steps i{padding:4px 8px}:scope .bar b{display:none}:scope #rosterAdmin .bar button{font-size:13px;padding:8px;flex:auto}:scope #rosterAdmin .banner{padding:12px}:scope #rosterAdmin .compare{grid-template-columns:1fr}:scope #rosterAdmin .ccHero{padding:14px}:scope #rosterAdmin .ccHero h1{font-size:30px}
+:scope #rosterAdmin .rmTop{width:100%}:scope #rosterAdmin .rmTop>*{flex:auto}
+}
+:scope #rosterAdmin .line label{display:flex;align-items:center;gap:8px;margin:0}
+:scope #rosterAdmin .line label:first-child{gap:12px}
+:scope #rosterAdmin .line label:first-child div{min-width:0}
+:scope #rosterAdmin .line input[type=checkbox]{margin:0}
+:scope #rosterAdmin .line small{line-height:1.3}
+:scope #rosterAdmin .line strong{line-height:1.15}
+@media(min-width:701px){:scope #rosterAdmin .line{padding-block:6px}:scope #rosterAdmin .line.labels{padding-block:10px}}
+@media(max-width:700px){:scope #rosterAdmin .bar button{min-height:44px}:scope #rosterAdmin .line label{gap:6px}:scope #rosterAdmin .line input[type=checkbox]{height:22px;width:22px}}
+:scope #rosterAdmin :is(button,input,select){padding:8px 10px;min-height:44px}
+#rosterAdmin button:disabled{opacity:.64;cursor:default}
+#rosterAdmin :focus-visible{outline:3px solid #ffcb76;outline-offset:2px}
+:scope #rosterAdmin .line{grid-template-columns:minmax(155px,1fr) 70px 108px 115px 105px 88px;gap:8px}
+:scope #rosterAdmin .line button{width:100%;padding-inline:4px}
+:scope #rosterAdmin .rowError:not(:empty){grid-column:1/-1;color:#ffd68e}
+:scope #rosterAdmin .invalid{background:#41252b;border-inline-start:4px solid #ffba79}
+:scope #rosterAdmin .dock{position:sticky;bottom:0;background:#091627;z-index:2;padding-bottom:5px}
+:scope #rosterAdmin .bar{position:static;padding:8px 0;box-shadow:none}
+:scope #rosterAdmin .bar b{display:block;text-align:center;margin:0 auto}
+:scope #rosterAdmin #issues:not(:empty),:scope #rosterAdmin .alert{background:#41252b;color:#ffdaab;padding:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#issues button{flex:none}
+:scope #rosterAdmin .controls{margin-block:12px;background:#0e2037;border-radius:6px;padding:12px}
+.controls summary{cursor:pointer;color:#efc381;font-weight:700}.controls .actions{margin-top:10px}
+#memberDialog{background:#0a192c;color:white;padding:20px;width:min(500px,96vw);max-height:94dvh;border-radius:9px;border:1px solid #50647b;overflow:auto}
+#memberDialog::backdrop{background:#031120cc}
+#memberDialog label{margin:10px 0}#memberDialog input:not([type=checkbox]){display:block;width:100%}
+#memberDialog fieldset{border:1px solid #415b77;margin:14px 0}
+#memberDialog output,#memberDialog [role=alert]{color:#efc681;display:block;margin-block:10px}
+#memberDialog input[type=checkbox]{vertical-align:middle;margin-right:7px!important}
+#memberDialog [data-positions]{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px}
+:scope #rosterAdmin .grid .rmActions button{padding:4px 12px}
+@media(max-width:1180px){:scope #rosterAdmin .line{grid-template-columns:minmax(140px,1fr) 58px 94px 93px 92px 80px;gap:6px;padding-inline:8px}:scope #rosterAdmin .line label{font-size:13px}}
+@media(max-width:730px){:scope #rosterAdmin .line{grid-template-columns:56px 1fr 93px;gap:6px;padding:10px}:scope #rosterAdmin .line>:first-child{grid-column:1/-1}:scope #rosterAdmin .line>:nth-child(5){grid-column:1/3}:scope #rosterAdmin .line .mobile{display:block;font-size:12px;color:#aebed0}:scope #rosterAdmin .labels{display:none}:scope #rosterAdmin .bar b{font-size:12px;min-width:45px}:scope #rosterAdmin .bar button{font-size:13px;padding-inline:6px}:scope #rosterAdmin .actions{align-items:stretch}:scope #rosterAdmin .actions button{flex-grow:1}:scope #rosterAdmin .rmTools{gap:6px}:scope #rosterAdmin .rmTools input{flex-basis:100%}:scope #rosterAdmin .rmTools button{flex:1;font-size:13px;padding-inline:3px}:scope #rosterAdmin .line strong{font-size:18px}:scope #rosterAdmin .bar{gap:5px}:scope #rosterAdmin #issues{font-size:12px}}
+.hands{display:grid;gap:8px;grid-template-columns:1fr 1fr}#memberDialog .actions{position:static;flex-wrap:wrap}#memberDialog #matches button{width:100%;text-align:left}:scope #rosterAdmin .line label{min-height:44px}:scope #rosterAdmin #count{display:block}:scope #rosterAdmin .line input[type=checkbox]{height:22px}:scope #rosterAdmin .line small{overflow-wrap:anywhere}:scope #rosterAdmin .line{scroll-margin-block:80px 160px}
+
+}

@@ -1,7 +1,7 @@
 // Signed-out projection only. No access to the editor journal, library or draft cache.
 window.LionsLaunch = (() => {
   const ids = Object.freeze(['oakmont-2027-identity','oakmont-2027-season'])
-  const when = Date.parse('2027-01-15T18:00:00Z')
+  const when = 0 // server and data-identity-launched required
   const file = new URL('lions-public/launch-stories',lionsBase)
   const flag = 'data-identity-launched'
   let rows = Object.freeze([]), sequence = 0, highest=0, last='', checked=0

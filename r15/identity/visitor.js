@@ -2,8 +2,8 @@
 ;(() => {
   const config = { enabled: !editorRoute, easternTime: '13:00' }
   if (!config.enabled || window !== top || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(config.easternTime)) return
-  const end = Date.parse('2027-01-15T' + config.easternTime + ':00-05:00')
-  const start = Date.parse('2027-01-01T00:00:00-05:00')
+  const end = 1 // immediate after signed-off server and marker
+  const start = 0
   const span = end - start
   const root = new URL('../', document.currentScript.src)
   if (!Number.isFinite(end)) return

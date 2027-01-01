@@ -1,0 +1,116 @@
+body .tc-slot[hidden],body .tc [hidden]{display:none!important}
+body .tc,body dialog.tc{--gold:#efb34e;--line:#29405a;--deep:#030d1c;color:#f5f8ff;background:#0a1626;font:14px/1.45 var(--v8-body,Arial);overflow-wrap:anywhere;text-align:left}
+body .tc-slot.tc{margin:16px auto;padding:0 16px;border:1px solid var(--line);max-width:1240px}
+body dialog.tc{position:fixed;inset:0;width:min(780px,96vw);height:auto;max-width:100vw;max-height:92dvh;padding:0;margin:auto;border:1px solid var(--line);border-top:3px solid var(--gold);box-shadow:0 18px 60px #0009}
+body dialog.tc::backdrop{background:#000b;backdrop-filter:blur(4px)}
+body .tc, #rosterView .tc{
+ & *{box-sizing:border-box;min-width:0}
+ & :is(button,input,select){font:inherit;font-weight:600;min-height:44px;color:inherit;border:1px solid var(--line);background:#15273c;border-radius:4px;cursor:pointer;width:auto;padding:8px 13px;max-width:100%;text-transform:none;letter-spacing:0}
+ & button:hover{border-color:var(--gold)}
+ & :disabled{opacity:.55;cursor:default}
+ & :focus-visible{outline:3px solid #ffce79;outline-offset:-3px}
+ & :is(h2,h3,strong){font:400 24px/1.12 var(--v8-heading,Impact);text-transform:uppercase;color:inherit;letter-spacing:0;margin:0}
+ & h3{font-size:20px}
+ & small{display:block;font:bold 11px/1.6 var(--v8-body,Arial);letter-spacing:1.2px;text-transform:uppercase;color:var(--gold)}
+ & b{color:var(--gold)}
+ & img{object-fit:contain;display:block;width:72px;height:72px;max-width:100%}
+ & :is(header,footer,.tcHead,.tcBand,.tcCup,.tcFlex,.tcRow,nav,.tcSearch,.tcEarn){display:flex;align-items:center;gap:12px}
+ & :is(header,footer){padding:14px 22px;justify-content:space-between;background:#101e31;border-bottom:1px solid var(--line);flex:none}
+ & header button{min-width:44px}
+ & .tcHead{background:none;border:none;text-align:left;width:100%;padding:14px 0;font-size:13px}
+ & .tcHead img{width:44px;height:44px}
+ & .tcHead i{margin-left:auto;border:1px solid var(--line);border-radius:50%;font:20px/34px Arial;width:36px;text-align:center;color:var(--gold)}
+ & .tcHead[aria-expanded=true] i{transform:rotate(180deg)}
+ & :is(.tcGroup,.tcCup,.tcFeature,.tcProgress){background:var(--deep);border:1px solid var(--line);margin:0 0 10px;padding:12px}
+ & .tcGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(92px,100%),1fr));gap:4px;margin-top:8px}
+ & .tcMedal{display:grid;justify-items:center;align-items:start;background:none;border:1px solid transparent;padding:4px;font-size:13px;text-align:center;gap:5px}
+ & .tcMedal img{width:80px;height:80px}
+ & .tcCup{border-left:3px solid var(--gold)}
+ & .tcInside{padding:20px;color:#c4d4e7}
+ & .tcPair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+ & .tcFeature{text-align:center;display:grid;justify-items:center;align-content:center;color:white;gap:6px;margin:0}
+ & .tcFeature img{width:190px;height:190px}
+ & .tcEarn{background:var(--deep);margin-top:7px;width:100%;text-align:left}
+ & .tcEarn img{width:48px;height:48px}
+ & .tcEarn span{flex:1}
+ & .tcEarn[aria-pressed=true]{background:#312921;border-color:var(--gold)}
+ & .tcEarn strong{color:white;font-size:19px}
+ & .tcProgress div{display:flex;justify-content:space-between;flex-wrap:wrap}
+ & progress{width:100%;height:10px;accent-color:var(--gold);margin:10px 0}
+ & progress::-webkit-progress-value{background:var(--gold)}
+ & progress::-webkit-progress-bar{background:#30445e}
+ & button.gold{color:#041326;background:var(--gold)}
+ & input[type=checkbox]{width:20px;height:20px;min-height:20px;padding:0;accent-color:var(--gold);flex:none}
+ & .tcBody{overflow:auto;padding:18px 3%;flex:1}
+ & .tcTitle{border-left:4px solid var(--gold);background:linear-gradient(100deg,#0d2138 45%,#132136c9),url(../assets/branding/2027/lions-head.svg) 94% 40%/220px auto no-repeat;padding:20px}
+ & .tcTitle h2{font-size:40px}
+ & nav{margin:8px 0 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+ & nav button{background:none;border:0;border-radius:0}
+ & nav .active{border-bottom:3px solid var(--gold);color:var(--gold)}
+ & nav span{margin-left:auto;color:#aec4dd}
+ & .tcBand{padding:10px 18px;background:#061325;border:1px solid var(--line)}
+ & .tcBand label{margin-left:auto}
+ & .tcCols{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin:16px 0}
+ & .tcCols>section{border:1px solid var(--line);background:#101e30;padding:14px}
+ & .tcCols h3{margin:7px 0 18px}
+ & .tcSearch input{flex:1;background:var(--deep)}
+ & .tcFlex{justify-content:space-between;padding:12px 0}
+ & .tcRow{padding:12px 6px;border-top:1px solid var(--line);cursor:pointer;min-height:56px}
+ & .tcRow label{cursor:pointer;flex:1;color:#b8cfe6;font-size:12px}
+ & .tcRow b{color:white;font-size:15px}
+ & .tcRow em{font-style:normal;font-size:12px;color:#94ead8}
+ & .chosen{background:#1d3249}
+ & .tcYears{display:flex;gap:8px;flex-wrap:wrap}
+ & .tcYears label{padding:12px;border:1px solid var(--line)}
+ & summary{padding:13px;cursor:pointer}
+ & footer{flex-wrap:wrap;border-top:1px solid var(--line)}
+ & footer span{margin-right:auto}
+ & [role=alert]{color:#ffc895}
+}
+body #tcOffice[open],body dialog.tcAsk[open]{display:flex;flex-direction:column;overflow:hidden}
+body #tcOffice[open]{width:min(1200px,100vw);height:96dvh;max-height:100dvh}
+body dialog.tcAsk[open]{width:min(510px,97vw)}
+@media(max-width:740px){
+ body dialog.tcDetail{margin:auto 0 0;width:100vw;border-radius:14px 14px 0 0}
+ body .tc, #rosterView .tc{
+ & .tcCols,& .tcInside .tcPair{grid-template-columns:1fr}
+ & .tcFeature img{height:112px}
+ & .tcGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ & .tcMedal img{height:auto}
+ & button.tcMedal{padding:2px;font-size:12px;text-align:center}
+ & .tcMedal span{line-height:1.15}
+ & .tcHead i{flex:none}
+ & :is(header,footer,.tcInside,.tcCols>section,.tcBand){padding:10px}
+ & .tcBand{flex-wrap:wrap}
+ & .tcBand label, & nav span{margin:0}
+ & .tcSearch,& .tcFlex,& .tcRow{gap:6px;flex-wrap:wrap}
+ & .tcRow button{font-size:12px;max-width:92px}
+ & button{padding:7px;font-size:13px}
+ & footer span{width:100%}
+ & .tcTitle h2{font-size:30px}
+ & .tcRow label{min-width:80px}
+ & .tcSearch input{flex-basis:140px}
+ & .tcGroup{padding:5px}
+ }
+}
+body #tcOffice header button{flex:none}
+body #tcOffice .tcBody{width:100%;margin:0;display:block}
+body #tcOffice .tcRow label{cursor:pointer;font-weight:500}
+body #tcOffice .tcRow label b{font-weight:600}
+body #tcOffice .tcRow input{outline-offset:1px}
+body #tcOffice nav{position:static;display:flex;min-height:0;padding:0;background:none}
+body #tcOffice [role=status]:empty{display:none}
+body #tcOffice .tcRow em{flex:none}
+body #tcOffice .tcBody .tcMedal{font-size:12px}
+body .tc .tcEarn span{font-size:13px}
+@media(max-width:480px){body #tcOffice .tcTitle{padding:12px} body #tcOffice .tcBand img{height:42px;width:42px}body #tcOffice .tcTitle h2{font-size:26px}}
+
+@media(max-width:740px){
+ body dialog.tcDetail .tcInside{display:flex;flex-direction:column}
+ body dialog.tcDetail .tcInside > .tcPair{display:contents!important;margin:0}
+ body dialog.tcDetail .tcFeature{order:-2;grid-template-columns:28% 1fr;text-align:left;align-items:center;justify-items:start;margin-bottom:8px;padding:8px;overflow-wrap:anywhere}
+ body dialog.tcDetail .tcFeature img{width:100%;height:auto}
+ body dialog.tcDetail .tcProgress{order:-1}
+}
+body .tcAsk input[data-confirm-years]{width:22px;height:22px;vertical-align:middle}
+body #tcOffice>header>div{display:flex;gap:6px}body #tcOffice .tcMedal{cursor:pointer}body #tcOffice>header small{line-height:1.25}

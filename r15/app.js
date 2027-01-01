@@ -21951,6 +21951,7 @@ function initializeScoutingReport() {
 }
 
 async function fetchStaticLeagueStandingsCache() {
+  if(!window.ScorebookLeagueStandingsCache)return null;
   const scriptCache = window.ScorebookLeagueStandingsCache;
   if (Array.isArray(scriptCache?.rows) && scriptCache.rows.length) {
     return scriptCache;

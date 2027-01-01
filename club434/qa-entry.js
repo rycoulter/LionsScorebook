@@ -1,0 +1,1 @@
+const qaHomePreview=Object.freeze({phase:()=>"",projection:x=>x,render(){},sync(){}});

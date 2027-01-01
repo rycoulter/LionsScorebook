@@ -1,0 +1,194 @@
+#club .sc22{padding:18px 0 calc(18px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+#club .sc22 [role=status]{font-size:13px;color:#c4d2de}
+#club .sc22 .top22,#club .sc22 .year22,#club .confirm22 footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#club .sc22 .top22{margin:22px 0}
+#club .sc22 h1{margin:0;font-size:clamp(32px,4vw,46px)}
+#club .sc22 .grid22,#club .sc22 .defaults22{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#club .sc22 .defaults22{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#club .sc22 .defaults22 div,#club .sc22 .step22,#club .sc22 .row22{border-top:1px solid #314056;padding:14px 0}
+#club .sc22 .defaults22 b,#club .sc22 small{display:block;color:#d6a151}
+#club .sc22 small{font:700 11px Inter,sans-serif;letter-spacing:1.4px;margin-bottom:8px}
+#club .sc22 .year22{font:800 64px/1 var(--v8-heading);justify-content:start}
+#club .sc22 .year22 b{font:700 13px Inter,sans-serif;color:#fff;background:#21344b;padding:6px 10px}
+#club .sc22 .accent22,#club .sc22 .step22 b{color:#d6a151}
+#club .sc22 .step22{display:flex;gap:15px}
+#club .sc22 .step22 b{font:800 26px var(--v8-heading)}
+#club .sc22 .step22 p{margin:4px 0}
+#club .sc22 article{padding:clamp(14px,2vw,26px)}
+#club .sc22 .grid22>article:nth-child(-n+2){border-top:3px solid #d6a151}
+#club .sc22 .body22>article,#club .sc22 .activity22 article+article{margin-top:18px}
+#club .sc22 :is(button,input,select){min-height:44px;min-width:0}
+#club .sc22 label{display:block;margin-bottom:14px;color:#d4deea}
+#club .sc22 :is(select,input[type=date]){display:block;margin-top:6px;width:100%;color-scheme:dark}
+#club .sc22 input[type=checkbox]{vertical-align:middle;width:20px}
+#club .sc22 .activity22{grid-template-columns:minmax(0,2fr) minmax(248px,1fr)}
+#club .sc22 .row22{display:grid;align-items:center;grid-template-columns:1fr 1fr 1.5fr minmax(80px,auto);gap:12px;font-size:12px;color:#c6d2de}
+#club .sc22 .warning22{background:#30271e;color:#ffdb98;padding:14px;border-left:4px solid #d6a151}
+#club .confirm22{background:#101e30;color:white;padding:24px;border:1px solid #425168;max-width:min(700px,94vw);max-height:85dvh;overflow:auto;margin:auto}
+#club .confirm22::backdrop{background:#030915cb}
+#club .sc22 :focus-visible{outline:2px solid #ffce81;outline-offset:2px}
+@media(max-width:1190px){#club .sc22 .row22{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){#club .sc22 .activity22{grid-template-columns:1fr}}
+@media(max-width:680px){#club .sc22 :is(.grid22,.defaults22){grid-template-columns:minmax(0,1fr)}#club .sc22 .year22{font-size:48px}#club .sc22 .row22{grid-template-columns:minmax(0,1fr)}#club .sc22 .top22{margin:16px 0}}
+#club .sc22 .steps22{display:flex;align-items:center;gap:12px;margin:32px 0}
+#club .sc22 .steps22 strong{flex:1;text-align:center;padding:14px 2px;color:white;border:1px solid #58687c;font:700 clamp(16px,1.6vw,22px) var(--v8-heading)}
+#club .sc22 .steps22 .active22{background:#d6a151;color:#081323}
+#club .sc22 .row22 strong{font:700 14px Inter,sans-serif;color:white;text-transform:none}
+#club .sc22 .ok22{color:#8adebd}
+#club .sc22 .fail22{color:#ffa59d}
+#club .sc22 .row22 div{min-width:0}
+#club .sc22 .row22 button{padding:8px}
+@media(min-width:1191px){
+ #club .sc22 .row22{grid-template-columns:1.1fr 78px .9fr 1.2fr 95px}
+ #club .sc22 .rows22 small{display:none}
+ #club .sc22 .captions22 small{letter-spacing:0;margin:0}
+ #club .sc22 .grid22:not(.activity22) article:nth-child(-n+2){display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}
+ #club .sc22 .grid22:not(.activity22) article:nth-child(-n+2) small{grid-column:1/-1;font:800 24px var(--v8-heading);color:white}
+ #club .sc22 .year22{grid-row:2/4;display:grid;font-size:76px;border-right:1px solid #35465a;padding-right:20px}
+ #club .sc22 .grid22:not(.activity22) article:nth-child(-n+2) button{justify-self:start}
+}
+@media(max-width:1190px){#club .sc22 .captions22{display:none}}
+@media(max-width:460px){#club .sc22 .steps22{flex-direction:column;align-items:stretch;margin:16px 0}}
+
+
+#qaHomePreview[hidden] { display:none; }
+#qaHomePreview { background:var(--v8-strip); color:var(--v8-white); border-bottom:1px solid var(--v8-line); }
+#qaHomePreview .v8-wrap { display:flex; align-items:center; justify-content:center; gap:18px; padding-block:6px; font:var(--v8-semibold) 13px/1.2 var(--v8-body); }
+#qaHomePreview strong { color:var(--v8-gold); letter-spacing:.6px; text-transform:uppercase; }
+#qaHomePreview nav { display:flex; border:1px solid var(--v8-line); border-radius:5px; }
+#qaHomePreview a, #club .qa-preview-link { display:flex; align-items:center; justify-content:center; min-height:42px; padding:0 14px; color:inherit; text-decoration:none; }
+#qaHomePreview [aria-current] { color:var(--v8-navy); background:var(--v8-gold); border-radius:4px; }
+#qaHomePreview a:hover, #qaHomePreview .qa-exit { text-decoration:underline; text-underline-offset:3px; }
+#qaHomePreview a:focus-visible { outline:var(--v8-focus); }
+#club .qa-preview-link { width:fit-content; border:1px solid #d6a151; color:#d6a151; margin-block:12px; }
+@media (max-width:640px) {
+  #qaHomePreview .v8-wrap { display:grid; grid-template-columns:1fr auto; gap:0; font-size:12px; padding-block:0 8px; }
+  #qaHomePreview nav { grid-row:2; grid-column:1/-1; }
+  #qaHomePreview a { flex:1; padding:0 3px; white-space:nowrap; }
+}
+
+#club #qaLion{margin-bottom:18px;padding:clamp(16px,3vw,26px);background:linear-gradient(115deg,#102945,#081627);border:1px solid #334660;border-radius:15px;color:#f4f1ea}
+#club #qaLion h2{font:800 clamp(26px,4vw,38px)/1.1 var(--v8-heading);margin:0}
+#club #qaLion p{font:14px/1.5 Inter,sans-serif;color:#cad5e2;margin:10px 0}
+#club #qaLion .lionDates{display:grid;grid-template-columns:1.15fr 1.25fr .7fr;gap:12px;margin-top:20px}
+#club #qaLion label{display:grid;gap:7px;min-width:0;font:600 13px Inter,sans-serif}
+#club #qaLion input{display:block;box-sizing:border-box;min-width:0;width:100%;min-height:46px;color-scheme:dark;background:#071423;border:1px solid #48607a;border-radius:8px;font-size:16px;color:white;padding:8px}
+#club #qaLion #lcPlan{color:#f0c884}
+#club #qaLion .lionActions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 10px}
+#club #qaLion .lionActions button{min-height:44px}
+dialog.qaLionStage[open]{display:flex;flex-direction:column;position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;border:none;padding:0;margin:0;overflow:hidden;background:#03162d;color:#f4f1ea}
+dialog.qaLionStage::backdrop{background:transparent}
+dialog.qaLionStage iframe{flex:1;min-height:0;width:100%;display:block;border:none}
+dialog.qaLionStage>div{padding:10px max(14px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));background:#102945;display:flex;gap:14px;align-items:center;font:600 13px/1.4 Inter,sans-serif}
+dialog.qaLionStage label{flex:1}
+dialog.qaLionStage output{display:block;color:#ffd48d}
+dialog.qaLionStage input{width:100%;accent-color:#d6a151;height:30px;margin:0}
+dialog.qaLionStage button{min-height:44px;border:0;padding:0 18px;border-radius:8px;background:#d6a151;color:#03162d;font-weight:700}
+@media(max-width:650px){#club #qaLion .lionDates{grid-template-columns:1fr}#club #qaLion .lionActions button{width:100%}}
+
+#club #qaLion summary{cursor:pointer;padding:13px 0;min-height:44px;color:#f4f1ea;font-weight:600}
+#club #qaLion details{border-top:1px solid #354962}
+#club #qaLion .lionActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#club #qaLion [data-lion=full]{grid-column:1/-1}
+#club #qaLion .lionActions button{width:100%;padding:8px;white-space:normal;line-height:1.2;font-size:14px}
+#club #qaLion :focus-visible{outline:3px solid white;outline-offset:2px}
+@media(max-width:520px){
+ #club #qaLion .lionActions{grid-template-columns:1fr 1fr}
+ #club #qaLion .lionActions button:last-child{grid-column:1/-1}
+}
+dialog.qaLionStage [role=status]{position:absolute;inset:0;justify-content:center}
+
+
+dialog.qaLionStage .qaExit{
+ position:absolute;z-index:3;right:max(12px,env(safe-area-inset-right));bottom:max(5px,env(safe-area-inset-bottom));
+ min-height:44px;padding:0 12px;background:#102139;color:#e1e7ef;border:1px solid #3a4b60;
+ font:600 13px/1.25 Inter,sans-serif;cursor:pointer
+}
+dialog.qaLionStage .qaExit[hidden]{display:none}
+dialog.qaLionStage .qaExit:focus-visible{outline:2px solid #f4f1ea;outline-offset:2px}
+dialog.qaLionStage .qaWait{position:static;display:block;min-height:56px;flex:none;background:#03162d;color:#fff;padding:10px 152px max(10px,env(safe-area-inset-bottom)) 12px;font:14px/1.25 Inter,sans-serif}
+
+
+
+/* Clubhouse Season Control R2 */
+#club .season11{color:#edf3fb;line-height:1.45;padding:12px 0 30px}
+#club .season11 .ccHero{margin:0 0 12px}
+#club .season11 .ccHero h1{font:800 clamp(32px,4vw,60px)/1 var(--v8-heading);padding-left:14px;border-left:4px solid #d6a151}
+#club .season11 [hidden]{display:none!important}
+#club .season11>[role=status]:not(:empty){background:#fff4d6;color:#03162d;padding:14px;position:sticky;top:0;z-index:3}
+#club .season11 .body22>h1{border:0;padding:0;font:800 54px/1 "Lions Barlow Condensed",sans-serif;margin:28px 0 20px;color:inherit}
+#club .season11 nav{display:flex;flex-wrap:wrap;border-bottom:1px solid #ccc}
+#club .season11 :is(.seasonCard,.seasonBand,.confirm22){padding:18px;background:#101f32;border:1px solid #354962;border-radius:2px;margin:14px 0;color:#fff;min-width:0}
+#club .season11 :is(.seasonBand,.seasonCols){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+#club .season11 .seasonCols>.seasonCard{margin:0}
+#club .season11 .seasonBand{background:#03162d;color:white}
+#club .season11 .seasonBand>div+div{border-left:1px solid #435267;padding-left:26px}
+#club .season11 :is(.seasonCard,.seasonBand,.confirm22){
+ & :is(h2,h3){font:800 26px/1.1 var(--v8-heading);margin:12px 0;color:inherit;text-transform:uppercase}
+ & h3{font-size:26px}
+ & small{display:inline;font:750 12px "Lions Inter",sans-serif;text-transform:uppercase;letter-spacing:1.4px;color:#efb963}
+ & p{margin:8px 0 16px;color:inherit}
+ & label,& b,& strong{font:inherit;color:inherit;text-transform:none}
+ & b, & summary{font-weight:750}
+ & summary{cursor:pointer}
+ & select,& input{background:#071323;color:white;color-scheme:dark;max-width:100%;padding:12px;font:inherit;border:1px solid #8191a4}
+ & hr{border:0;border-top:1px solid #ddd;margin:16px 0}
+}
+#club .season11 .seasonBand small{color:#efbf72}
+#club .season11 .seasonBand p{color:#d3dce7}
+#club .season11 .sRow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#club .season11 picture{display:block;margin:15px 0;border:1px solid #ddd;border-radius:8px;overflow:hidden}
+#club .season11 picture img{width:100%;display:block;max-height:235px;object-fit:cover;object-position:top}
+#club .season11 :is(.seasonCard,.confirm22) :is(button,a){cursor:pointer;background:#03162d;color:white;border:0;border-radius:6px;padding:13px 16px;font:700 14px "Lions Inter",sans-serif;text-decoration:none;display:inline-block;text-transform:none;margin:0;min-height:44px}
+#club .season11 :is(nav,.seasonCard,.confirm22) .gold{background:#edb85e;color:#03162d}
+#club .season11 .seasonCard button.sPlain,#club .season11 nav button[data-panel22]{background:transparent;color:inherit}
+#club .season11 nav button[data-panel22]{font:700 14px "Lions Inter",sans-serif;padding:13px 16px;border:0;margin:0;min-height:44px;border-radius:0;border-bottom:4px solid transparent}
+#club .season11 nav button[data-panel22][aria-pressed=true]{border-color:#d6a151;background:#ffffff95}
+#club .season11 :is(nav,.seasonCard,.confirm22) :focus-visible{outline:3px solid #2484c2;outline-offset:-3px}
+#club .season11 .confirm22{margin:auto;width:min(620px,95vw)}
+#club .season11 .confirm22:has(img){width:min(1450px,96vw)}
+#club .season11 .confirm22 img{width:100%}
+#club .season11 .confirm22 p,#club .season11 [data-time22]{white-space:pre-line}
+#club .season11 .body22>footer{padding:20px 0;color:#516070}
+#club .season11 :is(#qaLion,.hf-admin,[data-example22]){color:white;background:#03162d;border-radius:14px}
+#club .season11 .top22{margin:0}
+
+#club .season11 .body22>nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border:0}
+#club .season11 nav button[data-panel22],#club .season11 :is(.seasonCard,.confirm22) :is(button,a){
+ background:#162b42;color:white;border:1px solid #53708e;border-radius:2px;min-height:44px;
+ padding:10px 12px;font:750 17px/1.15 var(--v8-heading);text-transform:uppercase;white-space:normal;letter-spacing:.2px;text-align:center
+}
+#club .season11 nav button[data-panel22][aria-pressed=true],#club .season11 .seasonCard :is(a,[data-sc22=activate],[data-sc22=prepare]),#club .season11 .confirm22 .gold{background:#d6a151;color:#03162d;border-color:#d6a151}
+#club .season11 :is(.seasonCard,.confirm22) :is(button,a):hover,#club .season11 nav button[data-panel22]:hover{border-color:#ffce78}
+#club .season11 :is(.seasonCard,.confirm22) [data-sc22=complete]{background:#732939;border-color:#f1a9af}
+#club .season11 :focus-visible{outline:3px solid #fff;outline-offset:2px}
+#club .season11 .seasonBand{background:#101f32}
+#club .season11 .sSummary{grid-template-columns:repeat(3,minmax(0,1fr));padding-block:12px}
+#club .season11 .sSummary h2{margin:4px 0 0;font-size:23px}
+#club .season11 .seasonCard hr{border:0;border-top:1px solid #334761;margin:12px 0}
+#club .season11 .seasonCard p{color:#d7e4f3;margin:12px 0}
+#club .season11 .seasonCard b{color:white}
+#club .season11 .seasonCard summary{color:#efbd72}
+#club .season11 .seasonCard picture{border-color:#334761;border-radius:2px}
+#club .season11 .fan22{display:flex;flex-direction:column}
+#club .season11 .fan22 a{margin-top:auto}
+#club .season11 .fan22 img{width:100%;object-fit:cover;object-position:top;max-height:226px}
+#club .season11 :is(.seasonCard,.seasonBand) :is(input:not([type=checkbox]),select){display:block;width:100%;min-width:0;min-height:44px;border-radius:2px}
+#club .season11 :is(.seasonCard,.seasonBand) input[type=checkbox]{accent-color:#eabb68}
+#club .season11 .body22>footer{color:#c0cfdf}
+#club .season11 .confirm22{background:#0e2035;color:white;border:1px solid #59728e}
+#club .season11 .confirm22 p{color:white}
+@media(max-width:760px){
+ #club .season11 .body22>nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #club .season11 nav button[data-panel22]{font-size:16px;padding:8px 2px}
+ #club .season11 :is(.seasonBand,.seasonCols){grid-template-columns:minmax(0,1fr)}
+ #club .season11 :is(.seasonCard,.seasonBand,.confirm22){padding:14px}
+ #club .season11 .seasonBand>div+div{border:0;border-top:1px solid #435267;padding:12px 0 0}
+ #club .season11 .sSummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #club .season11 .sSummary>div:nth-child(2){padding:0 0 0 10px;border:0;border-left:1px solid #435267}
+ #club .season11 .sSummary>div:last-child{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+ #club .season11 .sSummary h2{font-size:20px}
+ #club .season11 .ccHero div{display:none}
+ #club .season11 .ccHero h1{font-size:30px;padding:0;border:0}
+ #club .season11 .fan22 img{max-height:185px}
+}

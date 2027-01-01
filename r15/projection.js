@@ -78,11 +78,27 @@ window.launchRoster=null
 ;(()=>{
  let epoch=0,high=0,last='',loaded=false
  const requireValue=b=>{if(!b)throw Error('release unavailable')}
- function apply(data){
+  let edition=0,catalogHash='',shown=false
+ async function catalog(token){
+  try{
+   const r=await fetch(lionsBase+'club434-media/catalog',{credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(7000)})
+   requireValue(r.ok&&r.headers.get('cache-control')?.includes('no-store'))
+   const c=await r.json(),encoded=JSON.stringify(c)
+   requireValue(Number.isSafeInteger(c.revision)&&c.revision>=edition&&(c.revision!==edition||encoded===catalogHash))
+   for(const list of [c.news,c.clips,c.galleries])requireValue(Array.isArray(list)&&new Set(list.map(a=>a.id)).size===list.length&&list.every(a=>typeof a.title==='string'&&typeof a.id==='string'&&!a.id.startsWith('oakmont-2027-')))
+   requireValue([...c.news,...c.clips].every(v=>/^club434-[a-z0-9-]{5,70}$/.test(v.id)))
+   requireValue(c.clips.every(v=>/^[a-zA-Z0-9_-]{11}$/.test(v.youtubeVideoId)))
+   requireValue(c.news.every(v=>!v.cover||/^[a-f0-9-]{36}$/.test(v.cover)))
+   if(token!==epoch)return null
+   edition=c.revision;catalogHash=encoded
+   return c
+  }catch{return null}
+ }
+ function apply(data,c){
   const x=data.pages
   requireValue(data.schema===2&&data.published===true&&x.season===2026&&x.schedule==='unpublished'&&x.revision===data.revision&&Number.isSafeInteger(x.revision)&&x.revision>=high)
   const snapshot=JSON.stringify(data)
-  if(high===x.revision){requireValue(snapshot===last);if(loaded){inningView.bind(high);return}}
+  if(high===x.revision){requireValue(snapshot===last);if(loaded&&shown===(c?.revision||0)){inningView.bind(high);return}}
   const roster=x.roster.map(p=>({...p}))
   const players=new Map(roster.map(p=>[p.id,p]))
   requireValue(players.size===roster.length&&roster.length>0&&roster.every(p=>p.active===true&&/^p-[a-z0-9-]{8,56}$/.test(p.id)))
@@ -133,9 +149,17 @@ window.launchRoster=null
    return game
   })
   requireValue(games.length>0&&games.length===x.details.length)
-  const news=normalizeNewsArticles(x.news.map(v=>{
+  const fresh=c?.news||[],liveVideos=(c?.clips||[]).filter(v=>games.some(g=>g.id===v.gameId))
+  requireValue([...x.news,...x.videos].every(v=>!v.id.startsWith('club434-')))
+  const combined=[...fresh,...x.news]
+  const videos=[...liveVideos,...x.videos]
+  const news=normalizeNewsArticles(combined.map(v=>{
    const {id,title,date,summary,bodyHtml}=v
    const row={id,title,date,summary,bodyHtml,createdAt:date+'T12:00:00Z'}
+   if(v.cover){
+    row.imageUrl=lionsBase+'club434-media/public/'+v.cover+'/display'
+    row.thumbnailUrl=lionsBase+'club434-media/public/'+v.cover+'/thumb'
+   }
    if(v.art){
     requireValue(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,89}$/.test(id)&&[v.art.cover,v.art.thumb].every(h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h)))
     const route=lionsBase+'lions-public/recap-art/'+id+'/'+x.revision+'/'
@@ -144,13 +168,14 @@ window.launchRoster=null
    }
    return row
   }),games)
-  const clips=normalizeHighlights(x.videos.map(v=>({...v,youtubeUrl:'https://www.youtube.com/watch?v='+v.youtubeVideoId})),games)
-  requireValue(news.length===x.news.length&&clips.length===x.videos.length)
+  const clips=normalizeHighlights(videos.map(v=>({...v,youtubeUrl:'https://www.youtube.com/watch?v='+v.youtubeVideoId})),games)
+  requireValue(news.length===combined.length&&clips.length===videos.length)
   const bracket=x.bracket?normalizePlayoffBracket({title:x.bracket.title,season:'2026',isPublic:true,status:'published',rounds:x.bracket.rounds.map((r,i)=>({id:'release-r'+i,name:r.title,order:i+1,bracketSide:'winners',matchups:r.gameIds.map((gameId,j)=>({id:'release-'+i+'-'+j,linkedGameId:gameId,order:j+1,bracketSide:'winners'}))}))},games):null
   if(loaded&&currentView==='highlights'){publicMedia.leave();document.querySelector('dialog.pg-view[open]')?.close()}
   Object.assign(state,{roster,games,highlights:clips,newsArticles:news,playoffBracket:bracket||{season:'2026',status:'draft',isPublic:false,rounds:[]}})
   window.launchRoster=roster
-  window.launchAlbums=x.galleries
+  window.launchAlbums=[...x.galleries,...(c?.galleries||[]).map(a=>({...a,images:a.images.map(p=>({...p,stream:true}))}))]
+  shown=c?.revision||0
   window.ScorebookLeagueStandingsCache=x.standings
   publicHistoryStatus='ready'
   high=x.revision;last=snapshot;loaded=true;inningView.bind(high)
@@ -174,8 +199,8 @@ window.launchRoster=null
    if(!await launchCheck||document.hidden||!navigator.onLine)return
    const r=await fetch(lionsBase+'lions-public/season',{credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)})
    requireValue(r.ok&&r.headers.get('cache-control')?.includes('no-store'))
-   const data=await r.json()
-   if(token===epoch&&!document.hidden)apply(data)
+   const data=await r.json(),c=await catalog(token)
+   if(token===epoch&&!document.hidden)apply(data,c)
   }catch{if(token===epoch)clear()}
  }
  addEventListener('load',refresh,{once:true})

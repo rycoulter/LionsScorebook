@@ -1,0 +1,193 @@
+@import "./fonts.css";
+@import "./tokens.css";
+
+[data-lions-v8] {
+  background: var(--v8-bg);
+  color: var(--v8-text);
+  font: var(--v8-regular) var(--v8-base)/1.5 var(--v8-body);
+}
+[data-lions-v8] .v8-wrap {
+  box-sizing: border-box;
+  max-width: var(--v8-max);
+  margin-inline: auto;
+  padding-inline: var(--v8-gutter);
+}
+[data-lions-v8] :is(.v8-title, .v8-section, .v8-story, .v8-note, .v8-value, .v8-stat) {
+  font: var(--v8-heavy) var(--v8-note)/1 var(--v8-heading);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+[data-lions-v8] .v8-title {
+  font-size: var(--v8-title);
+  line-height: var(--v8-leading);
+  letter-spacing: -.8px;
+}
+[data-lions-v8] .v8-section { font-size: var(--v8-section); }
+[data-lions-v8] .v8-story { font-size: var(--v8-story); line-height: .95; }
+[data-lions-v8] .v8-note { line-height: 1.05; }
+[data-lions-v8] .v8-value { font-size: var(--v8-metric); }
+[data-lions-v8] .v8-stat {
+  color: var(--v8-accent);
+  font-size: var(--v8-leader);
+  font-weight: var(--v8-bold);
+}
+[data-lions-v8] .v8-muted { color: var(--v8-secondary); }
+[data-lions-v8] .v8-accent { color: var(--v8-accent); }
+[data-lions-v8] .v8-eyebrow {
+  font: var(--v8-bold) var(--v8-label)/1.3 var(--v8-body);
+  color: var(--v8-accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+[data-lions-v8] .v8-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid var(--v8-divider);
+  padding-bottom: var(--v8-space-3);
+  margin-bottom: var(--v8-space-4);
+}
+[data-lions-v8] .v8-card {
+  background: var(--v8-surface);
+  color: var(--v8-text);
+  padding: var(--v8-panel-padding);
+  border-radius: var(--v8-flat);
+  box-shadow: var(--v8-shadow);
+  min-width: 0;
+}
+[data-lions-v8] .v8-panel { border-top: 2px solid var(--v8-gold); }
+[data-lions-v8] .v8-paper {
+  --v8-accent: var(--v8-bronze);
+  --v8-text: var(--v8-navy);
+  --v8-secondary: var(--v8-slate);
+  --v8-divider: var(--v8-paper-line);
+  --v8-focus: 2px solid var(--v8-navy);
+  background: var(--v8-cream);
+  color: var(--v8-text);
+  padding: var(--v8-space-3);
+}
+[data-lions-v8] .v8-paper .v8-eyebrow { letter-spacing: 1.3px; }
+@media (width > 760px) {
+  [data-lions-v8] .v8-paper { padding: var(--v8-space-4); }
+}
+[data-lions-v8] .v8-badge {
+  display: inline-block;
+  padding: 8px 12px;
+  background: var(--v8-tag);
+  color: var(--v8-white);
+  font: var(--v8-bold) var(--v8-micro)/1.2 var(--v8-body);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+[data-lions-v8] .v8-icon {
+  width: var(--v8-icon-size);
+  height: var(--v8-icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+[data-lions-v8] .v8-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: var(--v8-space-4);
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-radius: var(--v8-flat);
+  box-shadow: var(--v8-shadow);
+  padding: var(--v8-cta-padding);
+  min-height: var(--v8-cta-height);
+  font: var(--v8-bold) var(--v8-cta-size)/1.2 var(--v8-body);
+  background: var(--v8-gold);
+  color: var(--v8-navy);
+  cursor: pointer;
+  text-decoration: none;
+}
+[data-lions-v8] .v8-button.v8-secondary {
+  background: transparent;
+  color: var(--v8-accent);
+  padding: 8px 0;
+  min-height: var(--v8-target);
+  font: var(--v8-regular) var(--v8-base)/1.5 var(--v8-body);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+[data-lions-v8] .v8-button:not(:disabled):hover { text-decoration: underline; text-underline-offset: 4px; }
+[data-lions-v8] .v8-button.v8-secondary:not(:disabled):hover { background: var(--v8-hover); }
+[data-lions-v8] .v8-button:not(:disabled):active { box-shadow: inset 0 -3px currentColor; }
+[data-lions-v8] .v8-field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--v8-target);
+  margin-top: 6px;
+  padding: var(--v8-space-3);
+  background: var(--v8-deep);
+  color: var(--v8-white);
+  font: var(--v8-regular) var(--v8-base)/1.3 var(--v8-body);
+  border: 1px solid var(--v8-slate);
+  border-radius: var(--v8-field-radius);
+}
+[data-lions-v8] :is(.v8-button, .v8-field):focus-visible {
+  outline: var(--v8-focus);
+  outline-offset: var(--v8-focus-offset);
+}
+[data-lions-v8] :is(.v8-button, .v8-field):disabled {
+  opacity: var(--v8-disabled);
+  cursor: not-allowed;
+}
+[data-lions-v8] img.team-mark { display:block; object-fit:contain; object-position:center; }
+[data-lions-v8] img.team-mark-mirrored { transform:scaleX(-1); }
+
+/* Public page titles only. Do not target article, game or staff headings. */
+[data-lions-v8]:is(#publicSchedule,#publicStats,#publicMedia,#publicNews,#publicStandings,#publicBracket,#publicArchive,#publicRoster) {
+  & > .v8-wrap:not(.tn-reader) { padding-top:30px; }
+  & :is(.sc-line,.title-row,.mt-head,.ls-head,.pb-head,.ga-head,.rp-roster,header) h1:not(.tn-paper h1) {
+    font:900 clamp(38px,4.2vw,62px)/1 var(--v8-heading);
+    border-left:5px solid var(--v8-gold);
+    padding-left:16px;
+    text-transform:uppercase;
+    letter-spacing:normal;
+  }
+  @media(max-width:680px) {
+    & > .v8-wrap:not(.tn-reader) { padding-top:18px; }
+    & :is(.sc-line,.title-row,.mt-head,.ls-head,.pb-head,.ga-head,.rp-roster,header) h1:not(.tn-paper h1) {
+      font-size:clamp(30px,9.6vw,42px);
+      border-width:4px;
+      padding-left:10px;
+    }
+  }
+}
+
+/* Public review. Shared panel light and grain, independent of team surfaces. */
+[data-lions-v8] {
+  --feature-light:repeating-linear-gradient(135deg,transparent 0 42px,#d6a1510a 42px 54px),linear-gradient(110deg,#07172b 30%,#162338 65%,#674925);
+}
+[data-lions-v8]:is(#publicRoster,#publicArchive,#publicStandings,#publicStats) :is(.rp-hero,.ga-head,.ls-head,.ba-card,.ba-banner) {
+  background:var(--feature-light);
+}
+[data-lions-v8] :is(.rp-hero,.ls-head,.ga-head,.ba-card,.ba-banner)::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--v8-gold)!important;mask:url("../../assets/backgrounds/stats-grain.png") center/cover;opacity:.23!important;
+}
+[data-lions-v8] :is(.ls-head,.ga-head,.ba-card)::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url("../../assets/branding/2027/lions-head.svg") 92% center/auto 115% no-repeat;opacity:.085;
+}
+[data-lions-v8] select:not([multiple]) {appearance:auto!important;background-image:none!important}
+[data-lions-v8] :is(a,button,select):focus-visible {outline:2px solid var(--v8-gold);outline-offset:2px}
+:is([data-lions-v8],#club) [data-tone] {font-weight:inherit;color:white!important}
+:is([data-lions-v8],#club) [data-tone=win] {color:#d6a151!important}
+:is([data-lions-v8],#club) [data-tone=loss] {color:#f28b82!important}
+@media(max-width:700px){
+ #publicSchedule .sc-tabs{flex-wrap:wrap}
+ #publicSchedule .sc-tabs [data-sc-link=archive]{flex-basis:100%;min-height:42px}
+ #publicRoster .rp-instruction{display:none}
+ #publicRoster .rp-hero .rp-year{font-size:26px;align-items:baseline;flex-wrap:wrap}
+ #publicBoxScore .bs-picker select{min-width:0;font-size:16px}
+}
