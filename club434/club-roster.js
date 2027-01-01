@@ -442,7 +442,7 @@ function seasonalView({root,setDirty},db){
  const e=s=>escapeHtml(String(s??'')), no=p=>p.no||'–', pos=p=>p.pos.join(' / ')||'–'
  const button=(k,label,gold=false,disabled=false)=>`<button type="button" data-act="${k}" class="${gold?'gold':''}" ${disabled?'disabled':''}>${e(label)}</button>`
  const seasonPlayers=y=>y===S?db.source:db.members
- let modalDirty=false;let page='dash',year=S,tx,filter='',issue='',notice='',layout='grid',edit,previewRev,op,uncertain=false
+ let modalDirty=false;let page='dash',year=T,tx,filter='',issue='',notice='',layout='grid',edit,previewRev,op,uncertain=false
  const selected=()=>tx.rows.filter(p=>p.include)
  const clean=p=>({id:p.id,name:p.name,no:p.no,pos:p.pos,bats:p.bats||"",throws:p.throws||"",active:p.active,eligible:p.eligible,visible:p.visible})
  const candidates=()=>selected().map(clean)
@@ -450,7 +450,7 @@ function seasonalView({root,setDirty},db){
  const match=p=>[p.name,p.no,p.id].some(v=>v.toLowerCase().includes(filter.trim().toLowerCase()))
  const search=()=>`<input type="search" id="findMember" aria-label="Search by name, jersey or ID" value="${e(filter)}" placeholder="Name, number or ID…">`
  function head(label,actions=''){
- return `<div class="ccHero"><h1 tabindex="-1">${label}</h1><div class="rmTop">${actions}</div></div><div class="rmInfo"><span>${db.live} public</span>2026 records · private selection</div>`
+ return `<div class="ccHero"><h1 tabindex="-1">${label}</h1><div class="rmTop">${actions}</div></div><div class="rmInfo"><span>${db.live} public</span>Private setup · 2027</div>`
  }
  function cards(rows,staff=false){
  return `<div class="rmPlayers ${layout}">`+rows.filter(match).map(p=>`<section class="rmPlayer" data-id="${p.id}"><div class="rmNumber">${e(no(p))}</div><h3>${e(p.name)}</h3><span>${e(pos(p))}</span><span>${staff?(p.eligible?'Eligible':'Ineligible')+' · '+(p.visible?'Listed':'Hidden'):' '}</span><span class="flag ${p.active?'':'off'}">${p.active?'Active':'Inactive'}</span><div class="rmActions">${staff&&year===T?button('edit:'+p.id,'Edit'):''}</div></section>`).join('')+'</div>'
@@ -458,11 +458,13 @@ function seasonalView({root,setDirty},db){
  const stale=()=>db.published&&!db.current()
  function dashboard(){
  const rows=seasonPlayers(year),has=db.rev>0
- return head('Roster Management',`<select aria-label="Roster season" name="year">${[S,T].map(y=>`<option ${year===y?'selected':''}>${y}</option>`).join('')}</select>`+button('setup',has?'Add to '+T:'Set Up '+T,true))+
+ return head('Roster Management',`<select aria-label="Roster season" name="year">${[S,T].map(y=>`<option ${year===y?'selected':''}>${y}</option>`).join('')}</select>`)+
  `<div role="status">${e(notice)}</div><div class="banner"><div><b>${year} · ${year===S?(db.live===S?'Current':'Historical'):!has?'Prepared':stale()?'Changes need review':db.current()?'Published snapshot':'Private roster'}</b><span class="sub">${summary(rows)}</span></div><div class="actions">${button('current','View Current Public Roster')}${has?button('preview','Preview '+T+' Roster'):''}</div></div>
- ${stale()?`<div class="alert" role="alert">${db.live===T&&!db.unavailable?'Public values remain as published except withdrawals. Review to update.':'Review and republish before using '+T+'.'}<br>${e(db.diff().join(' · '))}</div>`:''}
+ <div class="start27"><div><strong>Build your ${T} roster</strong><p>Choose returning players or add new teammates. Review the group before saving. Your 2026 roster stays intact.</p></div>
+<div class="startActions">${button('setup','Choose returners')}${button('startNew','+ Add new player',true)}</div></div>
+${stale()?`<div class="alert" role="alert">${db.live===T&&!db.unavailable?'Public values remain as published except withdrawals. Review to update.':'Review and republish before using '+T+'.'}<br>${e(db.diff().join(' · '))}</div>`:''}
 
- ${rows.length?`<div class="rmTools">${search()}<div class="rmTabs">${button('grid','Grid',layout==='grid')}${button('list','List',layout==='list')}</div></div><div id="results">${cards(rows,true)}</div>`:'<p>Build a private roster from verified members or start blank.</p>'}`
+ ${rows.length?`<div class="rmTools">${search()}<div class="rmTabs">${button('grid','Grid',layout==='grid')}${button('list','List',layout==='list')}</div></div><div id="results">${cards(rows,true)}</div>`:'<p>No players saved for 2027 yet.</p>'}`
  }
  function publicResults(rows){
  return !rows.length?'<h2>Roster coming soon</h2>':rows.some(match)?cards(rows):'<p role="status">No matching public players</p>'
@@ -513,7 +515,7 @@ function seasonalView({root,setDirty},db){
  const review=page==='review',disabled=review||p.locked||!p.include
  const before=db.lookup(p.id)
  const check=(k,text,off)=>`<label><input type="checkbox" data-k="${k}" aria-label="${text} ${e(p.name)}" ${off?'disabled':''} ${p[k]?'checked':''}>${text}</label>`
- const name=`<div><strong>${e(p.name)}</strong><small>${e(p.origin)} · ID ${p.id.slice(0,6)}${before?' · '+e(no(before))+' '+e(pos(before)):''}</small></div>`
+ const name=`<div><strong>${e(p.name)}</strong><small>${e(p.origin==='Provisional'?'2026 active':p.origin)} · ID ${p.id.slice(0,6)}${before?' · '+e(no(before))+' '+e(pos(before)):''}</small></div>`
  const prev=before?`<small>${before.active?'Active':'Inactive'} · ${before.eligible?'Eligible':'Ineligible'} · ${before.visible?'Listed':'Hidden'}</small>`:''
  const cell=(label,x)=>`<div><span class="mobile">${label}</span>${x}</div>`
  return `<div class="line ${p.include?'':'omitted'}" data-id="${p.id}">
@@ -521,8 +523,8 @@ function seasonalView({root,setDirty},db){
  ${review?cell('No.',e(no(p)))+cell('Positions',e(pos(p)))+cell('Status',p.active?'Active':'Inactive')+cell('Scoring',p.eligible?'Eligible':'Ineligible')+cell('Public',p.visible?'Listed':'Hidden'):
  cell('No.',`<input data-k="no" aria-label="Number ${e(p.name)}" inputmode="numeric" value="${e(p.no)}" ${disabled?'disabled':''}>`)+
  cell('Positions',button('pos:'+p.id,pos(p),false,disabled))+
- cell('Status',`<select data-k="active" aria-label="Status ${e(p.name)}" ${disabled?'disabled':''}><option>Active</option><option ${p.active?'':'selected'}>Inactive</option></select>`)+check('eligible','Eligible',disabled||!p.active)+check('visible','Listed',disabled)}
- <div class="rowError"></div></div>`
+ cell('Status',`<select data-k="active" aria-label="Status ${e(p.name)}" ${disabled?'disabled':''}><option>Active</option><option ${p.active?'':'selected'}>Inactive</option></select>`)+check('eligible','Eligible',disabled||!p.active)+check('visible','Preview',disabled||!p.active)}
+ ${!review&&p.origin==='New'&&!p.locked?button('revise:'+p.id,'Edit draft'):''}<div class="rowError"></div></div>`
  }
  function lines(){
  const list=page==='review'?selected():tx.rows.filter(match)
@@ -532,10 +534,10 @@ function seasonalView({root,setDirty},db){
  const review=page==='review',rows=selected(),omitted=tx.rows.filter(p=>!p.include&&db.source.some(q=>q.id===p.id))
  return head(T+' Roster',button('cancel','Cancel setup',false,uncertain))+
  `<div class="steps">${['Build Roster','Review & Confirm'].map((name,i)=>`<div ${+review===i?'class="on" aria-current="step"':''}><i>${i+1}</i>${name}</div>`).join('')}</div>`+
- (review?`<div class="banner"><div><b>${rows.filter(p=>!p.locked&&p.origin!=='New').length} returning · ${rows.filter(p=>p.origin==='New').length} new · ${rows.filter(p=>p.locked).length} already included · ${omitted.length} omitted</b><span class="sub">${summary(rows)}</span><span class="sub">Omitted from ${S}: ${e(omitted.map(p=>p.name).join(', ')||'None')}</span></div></div>`:
- `<div class="rmTools">${search()}${button('visible','Select Visible')}${button('blank','Start blank')}${button('add','+ Add Player',true)}</div>
- <p class="sub">Choose 2027 returners from the 2026 records. No automatic selections. Select Visible adds active non-coaches only. Review others individually. Already included players stay protected. Eligible controls scoring. Listed affects the staff preview only.</p>`)+
- `<div class="panel">${lines()}</div><div class="dock"><div role="alert" id="issues"></div><div class="bar">${review?button('back','Back',false,uncertain):''}<b id="count" aria-live="polite"></b>${button('forward',review?uncertain?'Verify save':'Confirm '+T+' Roster':'Review & Confirm',true)}</div></div>`
+ (review?`<div class="banner"><div><b>${rows.filter(p=>!p.locked&&p.origin!=='New').length} returning · ${rows.filter(p=>p.origin==='New').length} new · ${rows.filter(p=>p.locked).length} already included · ${omitted.length} omitted</b><span class="sub">${summary(rows)}</span><span class="sub">New Finance entries start with dues off. Existing payments stay intact. Nothing is published.</span><span class="sub">Omitted from ${S}: ${e(omitted.map(p=>p.name).join(', ')||'None')}</span></div></div>`:
+ `<div class="rmTools">${search()}${button('visible','Select active matches')}${button('blank','Start blank')}${button('add','+ Add Player',true)}</div>
+ <p class="sub">Check returners below. Bulk selection skips coaches and inactive players. Existing 2027 members stay selected. Scoring is optional. Listing affects the private preview only.</p>`)+
+ `<div class="panel">${lines()}</div><div class="dock"><div role="alert" id="issues"></div><div class="bar">${review?button('back','Back',false,uncertain):''}<b id="count" aria-live="polite"></b>${button('forward',review?uncertain?'Verify save':'Save private '+T+' roster':'Review & Confirm',true)}</div></div>`
  }
  function validate(){
  const errors=db.check(candidates())
@@ -544,7 +546,7 @@ function seasonalView({root,setDirty},db){
  el.classList.toggle('invalid',!!msg);el.querySelector('.rowError').textContent=msg||''
  el.querySelector('[data-k=no]')?.setAttribute('aria-invalid',String(!!msg))
  }
- q('#count').textContent=selected().length+' selected'
+ q('#count').textContent=selected().length+' selected · '+selected().filter(x=>x.origin==='New').length+' new'
  q('#issues').innerHTML=issue?e(issue):errors.length?`${errors.length} issues · ${e(errors.slice(0,2).map(x=>x[1]).join(" · "))} ${button('jump','Jump to issue')}`:''
  q('[data-act=forward]').disabled=page==='review'&&!!errors.length||!selected().length||!!tx.rev&&selected().every(p=>p.locked)
  }
@@ -570,16 +572,16 @@ function seasonalView({root,setDirty},db){
  function refreshRows(){q('.panel').innerHTML=lines();validate()}
 
  function editor(id,kind){
- const individual=kind==='edit',add=kind==='add',d=q('#memberDialog')
- const original=individual?db.members.find(p=>p.id===id):add?null:tx.rows.find(p=>p.id===id)
+ const individual=kind==='edit',add=kind==='add'||kind==='revise',d=q('#memberDialog')
+ const original=individual?db.members.find(p=>p.id===id):kind==="add"?null:tx.rows.find(p=>p.id===id)
  const p=clone(original||{id:crypto.randomUUID(),name:'',no:'',pos:[],active:true,eligible:false,visible:false,origin:'New',include:true})
  const revision=db.rev,positions=['P','C','1B','2B','3B','SS','LF','CF','RF','OF','IF','INF','DH','UTL','UT','COACH']
  modalDirty=false;d.onclose=null;d.oninput=()=>modalDirty=true;d.oncancel=ev=>{if(modalDirty&&!confirm('Discard unsaved player edits?'))ev.preventDefault()}
- d.innerHTML=`<h2 id="rTitle">${add?'Add player':individual?'Edit '+T+' membership':'Choose positions'}</h2>
- ${add?'<label>Find existing identity or enter a new name<input id="who" autocomplete="off" maxlength="60"></label><div id="matches"></div>':'<p>'+e(p.name)+' · '+e(p.id.slice(0,6))+'</p>'}
- ${kind==='pos'?'':`<label>Jersey number<input id="num" value="${e(p.no)}" inputmode="numeric"></label>${add?'<div class="hands"><label>Bats<select id="bats"><option value="">Unknown</option><option>R</option><option>L</option><option>S</option></select></label><label>Throws<select id="throws"><option value="">Unknown</option><option>R</option><option>L</option></select></label></div>':''}<div class="switches">${['active','eligible','visible'].map((k,i)=>`<label><input type="checkbox" id="${k}" ${p[k]?'checked':''} ${k==='eligible'&&!p.active?'disabled':''}>${['Active','Eligible for scoring','Listed publicly'][i]}</label>`).join('')}</div>`}
+ d.innerHTML=`<h2 id="rTitle">${add?'New player · '+T:individual?'Edit '+T+' membership':'Choose positions'}</h2>
+ ${add?'<label>Player name<input id="who" value="${e(p.name)}" autocomplete="off" maxlength="60"></label><div id="matches"></div>':'<p>'+e(p.name)+' · '+e(p.id.slice(0,6))+'</p>'}
+ ${kind==='pos'?'':`<label>Jersey number<input id="num" value="${e(p.no)}" inputmode="numeric"></label>${add?'<div class="hands"><label>Bats<select id="bats"><option value="">Unknown</option><option>R</option><option>L</option><option>S</option></select></label><label>Throws<select id="throws"><option value="">Unknown</option><option>R</option><option>L</option></select></label></div>':''}<div class="switches">${['active','eligible','visible'].map((k,i)=>`<label><input type="checkbox" id="${k}" ${k==="visible"&&!p.active?"disabled":""} ${p[k]?'checked':''} ${k==='eligible'&&!p.active?'disabled':''}>${['Active','Eligible for scoring','Include in preview'][i]}</label>`).join('')}</div>`}
  <fieldset><legend>Positions · first is primary</legend><div data-positions>${positions.map(v=>`<button data-role="${v}" aria-pressed="${p.pos.includes(v)}">${v}</button>`).join('')}</div><output></output></fieldset>
- <div role="alert"></div><div class="actions"><button id="dismiss">Cancel</button>${add?'<button id="another">Save & Add Another</button>':''}<button id="apply" class="gold">${add?'Add to draft':individual?'Save privately':'Apply positions'}</button></div>`
+ <div role="alert"></div><div class="actions"><button id="dismiss">Cancel</button>${add?'<button id="another">Add & enter another</button>':''}<button id="apply" class="gold">${add?'Add to roster draft':individual?'Save privately':'Apply positions'}</button></div>`
  const el=s=>d.querySelector(s),warn=t=>el('[role=alert]').textContent=t
  const show=()=>el('output').textContent=pos(p)
  show()
@@ -589,32 +591,39 @@ function seasonalView({root,setDirty},db){
  })
  if(add)el('#who').oninput=()=>{
  const v=el('#who').value.trim().toLowerCase()
- const hits=tx.rows.filter(x=>v&&(x.name.toLowerCase().includes(v)||x.id===v))
+ const hits=tx.rows.filter(x=>x.id!==p.id&&v&&(x.name.toLowerCase().includes(v)||x.id===v))
  el('#matches').innerHTML=hits.map(x=>`<button data-pick="${x.id}">${e(x.name)} · ${x.id.slice(0,6)} · ${e(no(x))} · ${e(pos(x))} · ${x.include?'Included':x.origin}</button>`).join('')+
- (hits.some(x=>x.name.toLowerCase()===v)?'<label><input id="distinct" type="checkbox">I verified this is a different person</label>':'')
+ (hits.some(x=>x.name.toLowerCase()===v)?'<p>This name is on file. Choose the player above to use their existing record.</p>':'')
  el('#matches').querySelectorAll('button').forEach(b=>b.onclick=()=>{
  const x=tx.rows.find(t=>t.id===b.dataset.pick)
- if(!x.include&&!confirm('Include '+x.name+' ('+x.id+') after reviewing their identity and season status?'))return
+ if(original)return warn('Cancel this edit and select the existing player in the list.');if(!x.include&&!confirm('Include '+x.name+' ('+x.id+') after reviewing their identity and season status?'))return
  x.include=true;filter='';d.close();draw(false);focusRow(x.id,x.locked?'include':'no')
  })
  }
  if(el('#active'))el('#active').onchange=()=>{
  const on=el('#active').checked
- el('#eligible').disabled=!on
+ if(!on&&individual&&original.visible&&el('#visible').checked){
+   el('#active').checked=true
+   return warn('To keep this listing, leave Active checked and turn off scoring. To deactivate, first clear Include in preview.')
+ }
+ el('#visible').disabled=!on;if(!on)el('#visible').checked=false;el('#eligible').disabled=!on
  el('#eligible').checked=on&&confirm('Restore scoring eligibility? Cancel leaves this active player ineligible.')
  }
  if(add)el('#another').onclick=()=>save(true);el('#apply').onclick=()=>save(false);async function save(another){
  if(kind==='pos'){original.pos=p.pos;d.close();refreshRows();focusRow(id,'no');return}
  if(add){
  p.name=el('#who').value.trim();p.bats=el('#bats').value;p.throws=el('#throws').value
- if(!p.name||el('#distinct')&&!el('#distinct').checked)return warn('Choose an identity or confirm a different person.')
+ if(!p.name)return warn('Enter a player name.')
+ if(tx.rows.some(x=>x.name.trim().toLowerCase()===p.name.toLowerCase()&&x.id!==p.id))return warn('This name already exists. Choose the matching player above or use a unique full name.')
  }
  p.no=el('#num').value.trim()
  for(const k of ['active','eligible','visible'])p[k]=el('#'+k).checked
  if(!/^\d{0,2}$/.test(p.no))return warn('Use one or two digits, or leave blank.')
- if(add){tx.rows.unshift(p);filter='';d.close();draw(false);if(another)editor(null,'add');else focusRow(p.id,'no');return}
+ if(add){if(p.active&&p.no&&selected().some(x=>x.active&&x.no===p.no&&x.id!==p.id))return warn('Jersey '+p.no+' is already taken. Choose another number or leave it blank.')
+ if(original)Object.assign(original,p);else tx.rows.unshift(p);filter='';d.close();draw(false);if(another)editor(null,'add');else focusRow(p.id,'no');return}
  const rows=db.members.map(x=>x.id===id?p:x),errors=db.check(rows)
  if(errors.length)return warn(errors.map(x=>x[1]).join(' · '))
+ if(original.visible&&!p.visible&&!confirm('Remove this player from the 2027 listing now?'))return
  try{await db.submit(crypto.randomUUID(),revision,rows)}catch(error){return warn(error.message)}
  d.close();notice=original.visible&&!p.visible?'Unlisted immediately. Other public profiles are unchanged.':'Private roster updated.';draw()
  }
@@ -637,17 +646,17 @@ function seasonalView({root,setDirty},db){
  const k=t.dataset.k;if(!k||k==='no')return
  const p=tx.rows.find(x=>x.id===t.closest('.line').dataset.id)
  if(p.locked)return
- if(k==='include'&&t.checked&&!['Returning','New'].includes(p.origin)&&!confirm('Review '+p.origin+' · '+p.name+'. Include this identity for '+T+'?')){t.checked=false;return}
+ if(k==='include'&&t.checked&&(!['Returning','New','Provisional'].includes(p.origin)||p.pos.includes('COACH'))&&!confirm('Review '+p.origin+' · '+p.name+'. Include this identity for '+T+'?')){t.checked=false;return}
  if(k==='active'){
  p.active=t.value==='Active'
- p.eligible=p.active&&confirm('Restore scoring eligibility? Cancel keeps this player active but ineligible.')
+ if(!p.active)p.visible=false;p.eligible=p.active&&confirm('Restore scoring eligibility? Cancel keeps this player active but ineligible.')
  }else p[k]=t.checked
  issue='';refreshRows();focusRow(p.id,k)
  })
  root.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b||!host()?.contains(b)||!isAdminMode())return
  const [k,id]=b.dataset.act.split(':')
- if(k==='setup'){tx=db.begin();op=crypto.randomUUID();uncertain=false;navigate('build')}
+ if(k==='setup'||k==='startNew'){tx=db.begin();op=crypto.randomUUID();uncertain=false;navigate('build');if(k==='startNew')editor(null,'add')}
  if(k==='cancel')ask('Cancel setup?','Discard the draft? Existing memberships stay unchanged.','Discard draft',()=>{tx=null;navigate('dash')})
  if(k==='blank')ask('Start blank?','Reset draft additions and edits. Already included players remain.','Start blank',()=>{tx=db.begin(true);navigate('build')})
  if(k==='visible'){for(const p of tx.rows)if(match(p)&&p.origin==='Provisional'&&!p.pos.includes('COACH'))p.include=true;refreshRows()}
@@ -660,11 +669,11 @@ function seasonalView({root,setDirty},db){
  if(tx.rows.some(x=>x.locked&&!x.include)||db.check(candidates()).length)throw Error('Review conflicts first.')
  if(uncertain&&!db.receipts.has(op))throw Error('Unknown save. Stop for review.')
  await db.submit(op,tx.rev,candidates());year=T;tx=null;uncertain=false;filter='';page='dash'
- notice='Confirmed privately. No website or dues changes.';draw()
+ notice='Private 2027 roster saved. New Finance entries have dues turned off.';draw()
  }catch(err){issue=err.message;uncertain=!!db.receipts.has(op);draw(false)}
  }
  if(['grid','list'].includes(k)){layout=k;draw(false)}
- if(['pos','edit','add'].includes(k))editor(id,k)
+ if(['pos','edit','add','revise'].includes(k))editor(id,k)
  if(['current','preview'].includes(k))navigate(k)
  if(k==='return')navigate('dash')
  if(k==='publish')ask('Publish this snapshot?','Only the reviewed, listed players may appear. The public season will not switch.','Publish snapshot',async()=>{

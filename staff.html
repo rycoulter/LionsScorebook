@@ -84,6 +84,19 @@
 #sharedHome .publicMessage{padding:24px;text-align:center;color:#fff;background:#03162d}
 #sharedHome button:focus-visible,#homeMode :focus-visible{outline:3px solid #ffd18c;outline-offset:3px}
 @media(max-width:530px){#homeMode button{flex:1;padding:6px}#homeView #homeMode .staff-fan{margin:auto}}
+</style><style>#club #rosterAdmin input[type="checkbox"]{appearance:auto;box-sizing:border-box;width:17px;height:17px;min-width:17px;min-height:17px;max-width:17px;max-height:17px;flex:0 0 17px;padding:0;margin:0!important;accent-color:var(--gold);cursor:pointer}
+#club #rosterAdmin label:has(>input[type="checkbox"]){display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+#club #rosterAdmin #memberDialog .switches label{margin:0}
+#club #rosterAdmin input[type="checkbox"]:disabled{cursor:default}
+#club #rosterAdmin .start27{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(115deg,#142f4d,#081929);border:1px solid #365272;border-left:4px solid #eab45f;border-radius:10px;margin:18px 0;padding:clamp(14px,2vw,28px)}
+#club #rosterAdmin .start27 strong{font:800 32px/1.1 var(--cond);text-transform:uppercase;color:white}
+#club #rosterAdmin .start27 p{color:#d0deee;max-width:56ch;margin:8px 0 0;line-height:1.5}
+#club #rosterAdmin .startActions{display:flex;gap:10px;flex-wrap:wrap}
+#club #rosterAdmin .startActions button{flex:1 0 auto;min-height:48px;padding:10px 15px}
+#club #rosterAdmin [data-act^="revise:"]{grid-column:1/-1;justify-self:start}
+#club #rosterAdmin #matches{max-height:160px;overflow-y:auto}
+#club #rosterAdmin #memberDialog{max-height:88dvh;overflow:auto}
+#club #rosterAdmin #memberDialog .actions{flex-wrap:wrap}
 </style></head>
   <body data-access-mode="public" data-starting>
     <script src="identity/visitor.js?v=full434-r4"></script>
@@ -2787,7 +2800,7 @@
     <script src="public-media.js?v=full434-r4"></script>
     <script src="venue-directory.js?v=full434-r4"></script>
     <script src="club-schedule.js?v=full434-r4"></script>
-    <script src="club-roster.js?v=private434-edits-1"></script>
+    <script src="club-roster.js?v=f6eaaf6b04248299"></script>
     <script src="finance-journal.js?v=full434-r4"></script>
     <script src="club-finance.js?v=full434-r4"></script>
     <script src="content-publishing.js?v=full434-r4"></script>
