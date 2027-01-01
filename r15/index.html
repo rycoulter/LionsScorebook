@@ -43,8 +43,29 @@
     <link rel="stylesheet" href="styles/v8/club-schedule.css?v=full434-1">
   <link rel="stylesheet" href="styles/v8/club-league.css?v=full434-1"><link rel="stylesheet" href="styles/v8/club-score.css?v=full434-1"><link rel="stylesheet" href="library.css?v=full434-1"><style>dialog.identity-stage::backdrop{background:transparent}html:has(dialog.identity-stage[open]){overflow:hidden}</style>
   <link rel="stylesheet" href="features/view.css?v=full434-1">
-  <link rel="stylesheet" href="hold.css"></head>
-  <body data-access-mode="public" data-starting>
+  <link rel="stylesheet" href="hold.css"><style>@font-face{font-family:OakWait;src:url(/r15/assets/fonts/v8/barlow-condensed/barlow-condensed-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+#oakWait{display:none}
+html[data-release-hold],html:has(body[data-starting]){background:#031327}
+html[data-release-hold] #oakWait,body[data-starting] #oakWait,#notice #oakWait{
+ position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;isolation:isolate;visibility:visible!important;overflow:auto;
+ background:radial-gradient(ellipse at 50% 44%,#143554 0%,#081f39 34%,#031327 65%,#020d1d 100%);
+ color:#faf6ea;text-align:center;font:500 15px/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+#oakWait *{box-sizing:border-box}
+#oakWait .oakCenter{position:relative;display:grid;justify-items:center;width:100%;max-width:34rem;padding:20px 12px}
+#oakWait .oakMark{width:clamp(100px,min(44vw,29vh),222px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 8px 18px #0005)}
+#oakWait strong{font:800 clamp(30px,min(11.2vw,7.6vh),60px)/1 OakWait,Impact,sans-serif;letter-spacing:.015em;margin:clamp(12px,2.3vh,24px) 0 9px}
+#oakWait .oakSport{display:flex;align-items:center;gap:14px;font:700 clamp(10px,2.7vw,12px)/1.4 system-ui,sans-serif;letter-spacing:.34em;color:#edb655}
+#oakWait .oakSport:before,#oakWait .oakSport:after{content:"";width:clamp(28px,10vw,59px);height:1px;background:#dcac5eaa}
+#oakWait .oakTrack{width:clamp(154px,48vw,224px);height:3px;background:#c8dff42b;border-radius:8px;overflow:hidden;margin:clamp(16px,5vh,42px) 0 14px}
+#oakWait .oakTrack:after{content:"";display:block;width:46%;height:100%;border-radius:8px;background:linear-gradient(90deg,#dea148,#ffe2a2,#dea148);animation:oakMove 1.3s ease-in-out infinite alternate}
+@keyframes oakMove{to{transform:translateX(118%)}}
+#oakWait .oakText{color:#c2d2e2;font:500 13px/1.4 system-ui,sans-serif;letter-spacing:.06em}
+#oakWait .oakHelp{position:absolute;top:100%;padding:0 16px;color:#daebff;visibility:hidden;animation:oakDelayed 0s 10s forwards}
+@keyframes oakDelayed{to{visibility:visible}}
+@media(prefers-reduced-motion:reduce){#oakWait .oakTrack:after{animation:none;width:100%}}
+@media(max-height:425px){#oakWait .oakMark{width:80px}#oakWait .oakCenter{padding:10px}#oakWait .oakTrack{margin:14px 0 8px}}
+</style></head>
+  <body data-access-mode="public" data-starting><div id="oakWait" role="status" aria-live="polite"><div class="oakCenter"><img class="oakMark" src="/assets/icons/lions-head.svg" alt="" width="210" height="210"><strong>OAKMONT LIONS</strong><span class="oakSport">BASEBALL CLUB</span><span class="oakTrack" aria-hidden="true"></span><span class="oakText">Loading…</span><span class="oakHelp">Taking longer than usual? Check your connection and refresh the page.</span><noscript>Enable JavaScript and refresh this page.</noscript></div></div>
     
     <div data-lions-v8 class="v8-shell">
       <header class="v8-header">
@@ -81,10 +102,7 @@
         </div>
       </dialog>
     </div>
-    <div class="v8-start" data-lions-v8 role="status">
-      <img src="assets/branding/2027/lions-head.svg" alt="" width="84" height="84">
-      Loading Oakmont Lions…
-    </div>
+    
     <div class="app-shell">
       <header class="topbar">
         <div class="brand-block">
