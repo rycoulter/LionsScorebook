@@ -215,8 +215,12 @@ function rewindHighlights(season, clips) {
 
 // Bind only approved identifiers in the published feed. Null retires this pair.
 function launchMast(normal) {
-  const [a,b]=window.LionsLaunch?.news || [];
-  if(!a || !b || isAdminMode())return normal;
+  const edition=window.LionsLaunch;
+  if(isAdminMode())return normal();
+  if(edition?.phase==='pending')return '<div data-home-pending role="status" aria-label="Loading featured stories"></div>';
+  if(edition?.phase!=='ready')return '<section class="v8-wrap home-retry"><p role="status">Featured stories are unavailable.</p><button type="button" class="v8-button" data-home-retry>Try again</button></section>';
+  const [a,b]=edition.news;
+  if(!a || !b)return normal();
   const read = x=>`<button type="button" class="hf-gold" data-home-news-id="${escapeHtml(x.id)}" aria-label="Read the story: ${escapeHtml(x.title)}">Read the story →</button>`;
   const parts=a.title.match(/^(.+?[.!?])\s+(.+)$/);
   const headline=parts?escapeHtml(parts[1])+" <br><em>"+escapeHtml(parts[2])+"</em>":escapeHtml(a.title);
@@ -243,7 +247,7 @@ function renderPublicOffseason(recentFinals) {
     publicHistoryStatus === "ready" ? `No finished games recorded for ${season}.` : `${season} results are currently unavailable.`;
   return `<div data-lions-v8 class="v8-offseason">
     ${typeof seasonControl!=="undefined"&&seasonControl.enabled&&seasonControl.stale?`<p role="status" class="v8-wrap">${config?"Last known season · Offline or unavailable":"Season settings unavailable · Using site defaults"}</p>`:""}
-    ${seasonControl.rehearsalHome(launchMast(offseasonMast(next, article)))}
+    ${seasonControl.rehearsalHome(launchMast(()=>offseasonMast(next, article)))}
     ${rewindStrip(season, finals, message)}
     ${rewindLeaders(season, finals, message)}
     ${offseasonEditorial(season, finals, clips, article)}

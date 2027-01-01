@@ -45,8 +45,10 @@
   <link rel="stylesheet" href="features/view.css?v=full434-1">
   <link rel="stylesheet" href="hold.css"><style>@font-face{font-family:OakWait;src:url(/r15/assets/fonts/v8/barlow-condensed/barlow-condensed-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
 #oakWait{display:none}
+#homeView.is-visible:has([data-home-pending]){visibility:hidden;pointer-events:none}
+.home-retry{padding:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#102238;color:#fff}
 html[data-release-hold],html:has(body[data-starting]){background:#031327}
-html[data-home-loading]:has(#homeView.is-visible .oh-mast) #oakWait,html[data-release-hold] #oakWait,body[data-starting] #oakWait,#notice #oakWait{
+html:has(#homeView.is-visible [data-home-pending]) #oakWait,html[data-release-hold] #oakWait,body[data-starting] #oakWait,#notice #oakWait{
  position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;isolation:isolate;visibility:visible!important;overflow:auto;
  background:radial-gradient(ellipse at 50% 44%,#143554 0%,#081f39 34%,#031327 65%,#020d1d 100%);
  color:#faf6ea;text-align:center;font:500 15px/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
@@ -2734,8 +2736,8 @@ html[data-home-loading]:has(#homeView.is-visible .oh-mast) #oakWait,html[data-re
     
     
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" crossorigin="anonymous" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY"></script>
-    <script src="launch-stories.js?v=272b8e1306dca977"></script>
-    <script src="offseason.js?v=full434-1"></script>
+    <script src="launch-stories.js?v=e5c3995bb628d91d"></script>
+    <script src="offseason.js?v=73462f7bcb99bc7a"></script>
     <link rel="stylesheet" href="styles/v8/pregame.css?v=full434-1">
     <script src="opponent-cache.js?v=full434-1"></script>
     <link rel="stylesheet" href="milestone-fonts.css?v=full434-1">

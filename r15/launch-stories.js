@@ -14,14 +14,23 @@ window.LionsLaunch = (() => {
     if(currentView==='home')renderHome()
     if(currentView==='news')renderTeamNews()
   }
-  const loading = () => document.documentElement.setAttribute('data-home-loading','')
-  const ready = () => document.documentElement.removeAttribute('data-home-loading')
+  // Never render the offseason fallback while a homepage decision is pending.
+  let phase='pending'
   function clear(wait=false){
-    if(wait===true)loading()
-    else ready()
     ++sequence
-    if(rows.length){rows=Object.freeze([]);render()}
+    const next=wait===true||!document.documentElement.hasAttribute(flag)||document.hidden?'pending':'unavailable'
+    const changed=phase!==next||rows.length>0
+    phase=next
+    rows=Object.freeze([])
+    if(changed)render()
   }
+  document.addEventListener('click',event=>{
+    if(event.target.closest?.('[data-home-retry]')&&phase==='unavailable'){
+      phase='pending'
+      render()
+      refresh()
+    }
+  })
   function exact(o,keys){
     return o && typeof o==='object' && !Array.isArray(o) &&
       Object.keys(o).sort().join('|')===keys.split(' ').sort().join('|')
@@ -57,10 +66,18 @@ window.LionsLaunch = (() => {
   }
   async function refresh(){
     if(!allowed())return clear()
-    if(!rows.length && !highest)loading()
     const ticket=++sequence
     try {
-      const res=await fetch(file,{credentials:'omit',mode:'cors',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(8000)})
+      const signal=AbortSignal.timeout(8000)
+      const read=()=>fetch(file,{credentials:'omit',mode:'cors',cache:'no-store',redirect:'error',signal})
+      let res
+      try{res=await read()}catch(e){if(e.name!=='TypeError')throw e}
+      if((!res||res.status>=500)&&phase==='pending'&&ticket===sequence&&allowed()){
+        await new Promise(resolve=>setTimeout(resolve,250))
+        if(ticket!==sequence)return
+        if(!allowed())return clear()
+        res=await read()
+      }
       if(res.status!==200||!/^application\/json\b/i.test(res.headers.get('content-type')||'')||
         !/(^|,)\s*no-store\s*(,|$)/i.test(res.headers.get('cache-control')||''))throw Error()
       const text=await res.text()
@@ -72,13 +89,13 @@ window.LionsLaunch = (() => {
       const snapshot=JSON.stringify(parsed)
       if(highest===data.revision&&snapshot!==last)throw Error()
       checked=Date.now()
-      if(highest===data.revision&&rows.length===parsed.length)return
+      if(phase==='ready'&&highest===data.revision&&rows.length===parsed.length)return
+      phase='ready'
       highest=data.revision
       last=snapshot
       rows=Object.freeze(parsed)
       render()
     }catch{if(ticket===sequence)clear()}
-    finally{if(ticket===sequence)ready()}
   }
   new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:[flag]})
   addEventListener('offline',clear)
@@ -88,6 +105,6 @@ window.LionsLaunch = (() => {
   addEventListener('focus',()=>{if(Date.now()-checked>1000)refresh()})
   document.addEventListener('visibilitychange',()=>document.hidden?clear(true):refresh())
   setInterval(()=>{if(allowed()&&['home','news'].includes(currentView))refresh()},30000)
-  return Object.freeze({ids,refresh,get news(){return allowed()?rows:[]}})
+  return Object.freeze({ids,refresh,get phase(){return phase},get news(){return allowed()?rows:[]}})
 })()
 
