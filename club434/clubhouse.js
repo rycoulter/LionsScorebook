@@ -10,7 +10,7 @@ const clubhouse = (() => {
   root.setAttribute("aria-label","Lions Clubhouse");
   const entries = document.querySelectorAll("[data-club-entry]");
   document.body.append(root);
-  const labels = {dash:"Command Center",center:"Game Center",review:"Game Review",games:"Schedule",roster:"Roster",standings:"League Management",finance:"Finance",newsEditor:"Lions Press Box",highlights:"Media",...(seasonControl.enabled?{season:"Season Control"}:{account:"Account"}),sync:"Data & Sync",public:"View public website",logout:"Sign out"};
+  const labels = {dash:"Command Center",center:"Game Center",review:"Game Review",games:"Schedule",roster:"Roster",standings:"League Management",finance:"Finance",newsEditor:"Lions Press Box",highlights:"Media",...(seasonControl.enabled?{season:"Season Control"}:{account:"Account"}),sync:"Data & Sync",staffDashboard:"Staff dashboard",public:"Home",logout:"Sign out"};
   const groups = {games:"Club operations",newsEditor:"Content",season:"Administration",account:"Administration"};
   let page="dash", id="", tab="Box Score", dirty=false, filter="", draft;
   const observer=createMatchupObserver();
@@ -205,7 +205,7 @@ const clubhouse = (() => {
       ev.preventDefault();ev.stopPropagation();q(".ccClose").click();
     }
   });
-  root.oncancel=ev=>{ev.preventDefault();if(root.classList.contains("more"))q('[data-do="more"]').click();else if(q("#sg"))backToCenter();else if(page==="center"&&gc.detail&&matchMedia("(max-width:729px)").matches)q('[data-do="gcBack"]').click();else if(isContent(page)&&editorial.escape())return;else if(finance&&page==="finance"&&finance.escape())return;else if(discard()){leave();if(PUBLIC_READ_VIEWS.has(currentView)){api.publicView=true;render();switchView(currentView)}}};
+  root.oncancel=ev=>{ev.preventDefault();if(root.classList.contains("more"))q('[data-do="more"]').click();else if(q("#sg"))backToCenter();else if(page==="center"&&gc.detail&&matchMedia("(max-width:729px)").matches)q('[data-do="gcBack"]').click();else if(isContent(page)&&editorial.escape())return;else if(finance&&page==="finance"&&finance.escape())return;else if(discard()){leave();if(currentView==="home"){location.replace("/");return}if(PUBLIC_READ_VIEWS.has(currentView)){api.publicView=true;render();switchView(currentView)}}};
   window.addEventListener("beforeunload",ev=>{if(dirty){ev.preventDefault();ev.returnValue=""}});
   root.onclick=async ev=>{
     const b=ev.target.closest("[data-do]");
@@ -304,7 +304,8 @@ const clubhouse = (() => {
     if(["dash","center","sync","season","account","games","roster"].includes(k)){filter="";show(k,key);return}
     leave();
     if(k==="logout"){signOutAdmin();return}
-    if(k==="public"){api.publicView=true;if(seasonControl.enabled)applyPublicSeason();switchView("home");render();return}
+    if(k==="public"){location.replace("/");return}
+    if(k==="staffDashboard"){switchView("home");return}
     switchView(k);
   };
   const api={

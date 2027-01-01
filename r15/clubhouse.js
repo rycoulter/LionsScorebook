@@ -9,6 +9,18 @@ const clubhouse = (() => {
   root.dataset.lionsV8 = "";
   root.setAttribute("aria-label","Lions Clubhouse");
   const entries = document.querySelectorAll("[data-club-entry]");
+  // This browser remembers a navigation shortcut only. Staff access always requires fresh verification.
+  const staffShortcut=()=>{try{return !editorRoute&&localStorage.getItem('oakmont.club.link')==='1'}catch{return false}}
+  function syncShortcut(){
+    if(editorRoute)return
+    const show=staffShortcut()
+    entries.forEach(button=>button.hidden=!show)
+    document.querySelectorAll('[data-v8-staff]').forEach(button=>button.hidden=show)
+  }
+  addEventListener('storage',ev=>{if(!ev.key||ev.key==='oakmont.club.link')syncShortcut()})
+  addEventListener('pageshow',syncShortcut)
+  addEventListener('focus',syncShortcut)
+  syncShortcut()
   document.body.append(root);
   const labels = {dash:"Command Center",center:"Game Center",review:"Game Review",games:"Schedule",roster:"Roster",standings:"League Management",finance:"Finance",newsEditor:"Lions Press Box",highlights:"Media",...(seasonControl.enabled?{season:"Season Control"}:{account:"Account"}),sync:"Data & Sync",public:"View public website",logout:"Sign out"};
   const groups = {games:"Club operations",newsEditor:"Content",season:"Administration",account:"Administration"};
@@ -323,6 +335,7 @@ const clubhouse = (() => {
     if(!verified)document.getElementById("d04")?.close();
       entries.forEach(button=>button.hidden=!verified || ["score","lineupSetup"].includes(currentView));
       document.querySelectorAll("[data-v8-staff]").forEach(button=>button.hidden=verified);
+      syncShortcut();
     },
     enter(){
       if(api.publicView){api.publicView=false;render();switchView(currentView)}
@@ -332,6 +345,7 @@ const clubhouse = (() => {
     }
   };
   entries.forEach(button=>button.onclick=()=>{
+    if(!editorRoute){location.assign('/staff.html#clubhouse');return}
     if(accessMode!=="admin" || !supabaseAdminEmail)return;
     document.querySelector("#v8-drawer[open]")?.close();
     api.enter();
