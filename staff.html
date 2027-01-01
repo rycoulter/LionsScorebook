@@ -37,7 +37,54 @@
     <link rel="stylesheet" href="styles/v8/club-content.css?v=full434-r4">
     <link rel="stylesheet" href="styles/v8/club-schedule.css?v=full434-r4">
   <link rel="stylesheet" href="styles/v8/club-league.css?v=full434-r4"><link rel="stylesheet" href="styles/v8/club-score.css?v=full434-r4"><link rel="stylesheet" href="library.css?v=full434-r4"><style>dialog.identity-stage::backdrop{background:transparent}html:has(dialog.identity-stage[open]){overflow:hidden}</style><link rel="stylesheet" href="case/champion.css?v=full434-r4">
-</head>
+<style>body:has(#lionsGate){display:block!important;margin:0!important;padding:0!important;min-width:0;background:#03162d!important;overflow:auto!important}
+#lionsGate,#lionsGate *{box-sizing:border-box}
+#lionsGate{background:linear-gradient(90deg,#020b19ab,#01102257 53%,#030d1dd9),linear-gradient(#03162d88,transparent 45%,#0109169c),url('assets/backgrounds/stadium-night.png') center/cover;min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;color:#fff;padding:48px 6%;font:15px/1.5 'Lions Inter',sans-serif;max-width:none;width:100%;margin:0}
+#lionsGate .entry-grid{width:min(100%,1080px);display:grid;grid-template-columns:1fr minmax(370px,448px);align-items:center;gap:7%}
+#lionsGate .brand{text-align:center;text-shadow:0 4px 24px #000}
+#lionsGate .brand img{width:min(65%,278px);height:auto;display:block;margin:0 auto 16px;filter:drop-shadow(0 10px 22px #0009)}
+#lionsGate .team{display:block;font:800 clamp(48px,6vw,82px)/.96 'Lions Barlow Condensed',sans-serif;letter-spacing:-.015em;text-transform:uppercase;color:#fffaf1}
+#lionsGate .sport{display:flex;align-items:center;justify-content:center;gap:14px;font:750 14px 'Lions Inter',sans-serif;text-transform:uppercase;color:#f0be72;letter-spacing:.42em;margin:15px auto 0;padding-left:.42em}
+#lionsGate .sport:before,#lionsGate .sport:after{content:'';width:60px;height:1px;background:currentColor}
+#lionsGate .access{container-type:inline-size;background:#07182bf7;border:1px solid #364657;border-radius:20px;padding:clamp(28px,3.35vw,48px);box-shadow:0 28px 70px #0006}
+#lionsGate .tag{color:#e8b361;display:flex;gap:8px;align-items:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:750}
+#lionsGate svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#lionsGate h1{font:800 clamp(24px,12cqw,42px)/1 'Lions Barlow Condensed',sans-serif;letter-spacing:0;text-transform:uppercase;text-align:left;color:#fffaf1;margin:12px 0 30px}
+#lionsGate form{display:block;margin:0;padding:0}
+#lionsGate label{display:block;color:#f5f2ec;text-align:left;font:600 14px/1.4 'Lions Inter',sans-serif;margin:18px 0 7px}
+#lionsGate input{width:100%;height:50px;margin:0;padding:0 14px;background:#0e233a;border:1px solid #48617b;border-radius:9px;color:white;color-scheme:dark;font:400 16px 'Lions Inter',sans-serif}
+#lionsGate input::placeholder{color:#9cafc5;opacity:1}
+#lionsGate .pwd{position:relative}
+#lionsGate #gatePassword{padding-right:52px}
+#lionsGate button{display:flex;justify-content:center;align-items:center;gap:12px;cursor:pointer;margin:0;border:none;font:750 16px 'Lions Inter',sans-serif;letter-spacing:0;text-transform:none;box-shadow:none;min-width:0}
+#lionsGate button[type=submit]{background:#e5ac52;color:#03162d;height:52px;width:100%;border-radius:9px;margin:25px 0 0}
+#lionsGate button[type=submit]:hover{background:#f4c578}
+#lionsGate button:disabled{opacity:.7;cursor:wait}
+#lionsGate button.eye{position:absolute;right:2px;top:2px;width:46px;height:46px;padding:0;color:#d1deeb;background:transparent}
+#lionsGate button svg{width:20px;height:20px}
+#lionsGate .eye[aria-pressed=false] path:last-child{display:none}
+#lionsGate :is(a,input,button):focus-visible,.staff-fan:focus-visible{outline:3px solid #ffc66a;outline-offset:3px}
+#lionsGate [role=status]{color:#ffb8ac;font:500 14px/1.5 'Lions Inter',sans-serif;margin:14px 0 0}
+#lionsGate [role=status]:empty{margin:0}
+#lionsGate .return{border-top:1px solid #2a4057;margin-top:26px;padding-top:20px;text-align:center}
+#lionsGate a,.staff-fan{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:#cfdaea;font:600 14px/1.5 'Lions Inter',sans-serif;text-decoration:none;min-height:34px}
+#lionsGate a:hover,.staff-fan:hover{color:#ffd18c;text-decoration:underline}
+#homeView .staff-fan{display:flex;width:fit-content;margin:8px 0 14px auto;border:1px solid #786447;background:#06182c;color:#edbb69;border-radius:8px;min-height:44px;padding:8px 16px}
+@media(max-width:800px){#lionsGate{padding:30px 16px max(28px,env(safe-area-inset-bottom));background-position:center}#lionsGate .entry-grid{max-width:430px;grid-template-columns:100%;gap:24px}#lionsGate .brand img{width:108px;margin-bottom:10px}#lionsGate .team{font-size:40px}#lionsGate .sport{margin-top:8px;font-size:10px}#lionsGate .access{padding:26px 22px 18px}#lionsGate h1{margin:8px 0 22px}#lionsGate .return{margin-top:20px;padding-top:12px}}
+</style><style>
+#homeView[data-shared] > :not(#homeMode):not(#sharedHome){display:none!important}
+#homeMode[hidden],#sharedHome[hidden]{display:none!important}
+#homeMode{max-width:1320px;margin:12px auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:0 12px}
+#homeMode button,#homeMode .staff-fan{min-height:44px;padding:8px 14px;border-radius:8px;font:650 14px/1.25 "Lions Inter",sans-serif;color:#fff;background:#102840;border:1px solid #48617a;cursor:pointer}
+#homeMode button[aria-pressed=true]{background:#e6ae58;color:#03162d;border-color:#e6ae58}
+#homeView #homeMode .staff-fan{background:#03162d;margin:0 0 0 auto;color:#f3c47c}
+#sharedHome .oh-rewind [data-public-stats]{display:inline-flex!important;min-height:44px;align-items:center}
+#sharedHome .hf-pair .hf-gold{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:8px;color:#03162d;background:#edb85f;cursor:pointer;font:700 15px/1.4 "Lions Inter",sans-serif}
+#sharedHome .hf-pair .hf-gold:hover{background:#ffd18c}
+#sharedHome .publicMessage{padding:24px;text-align:center;color:#fff;background:#03162d}
+#sharedHome button:focus-visible,#homeMode :focus-visible{outline:3px solid #ffd18c;outline-offset:3px}
+@media(max-width:530px){#homeMode button{flex:1;padding:6px}#homeView #homeMode .staff-fan{margin:auto}}
+</style></head>
   <body data-access-mode="public" data-starting>
     <script src="identity/visitor.js?v=full434-r4"></script>
     <div data-lions-v8 class="v8-shell">
@@ -126,7 +173,7 @@
       </header>
 
       <main>
-        <section class="view is-visible" id="homeView" data-panel="home">
+        <section class="view is-visible" id="homeView" data-panel="home"><div id="homeMode" hidden role="group" aria-label="Home view"><button type="button" aria-pressed="true">Home</button><button type="button" aria-pressed="false">Staff dashboard</button><a class="staff-fan" href="/" target="_blank" rel="noopener noreferrer">Full public site ↗</a></div><div id="sharedHome" data-lions-v8 class="v8-offseason" hidden></div>
           
           <div id="gameDayHome" data-lions-v8 hidden></div>
           <section class="home-offseason-experience" id="homeOffseasonExperience" hidden></section>
@@ -2748,6 +2795,6 @@
     <script src="library.js?v=private434-edits-1"></script><script src="club-content.js?v=private434-edits-1"></script>
     <script src="season-control.js?v=private434-edits-1"></script>
     <script src="league-branding.js?v=full434-r4"></script><script src="league-directory.js?v=private434-edits-1"></script><script src="club-league.js?v=full434-r4"></script><script src="club-score.js?v=full434-r4"></script><script src="case/champion.js?v=full434-r4"></script><script src="clubhouse.js?v=full434-r4"></script>
-    <script src="staff-access.js?v=private434-edits-1"></script>
+    <script src="staff-access.js?v=88cb3229bc86dd8b"></script>
   </body>
 </html>
