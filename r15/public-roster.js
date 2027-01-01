@@ -93,7 +93,7 @@ const publicRoster = (() => {
       <div><small>Oakmont Lions Baseball</small><h1 tabindex="-1">Roster</h1></div>
       <div class="rp-year">${season}<small>${activeYear?"Season roster":"Recorded participants"}</small></div>
     </header>
-    <p class="rp-coverage" role="status">2026 player stats are awaiting verification. A dash indicates an unavailable value.</p>
+    <p class="rp-coverage" role="status">${state.games.some(g=>g.scorebook26)?'2026 Scorebook · Recorded appearances only.':'2026 player stats are awaiting verification.'} A dash indicates an unavailable value.</p>
     <div class="rp-tools">
       ${yearSelect(season)}
       <label class="rp-search">Search<input type="search" aria-label="Search by name or jersey number" placeholder="Name or jersey number" value="${esc(ui.search)}"></label>

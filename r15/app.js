@@ -16110,6 +16110,7 @@ function losingPitcherIdForLions(game) {
 }
 
 function lionsPitchingDecision(game) {
+  if(game?.scorebook26)return {winPitcherId:"",lossPitcherId:"",noDecisionPitcherIds:[]};
   const appearances = buildLionsPitcherAppearances(game);
   const pitcherIds = [...new Set(appearances.map((appearance) => appearance.pitcherId).filter(Boolean))];
   const starterId = appearances[0]?.pitcherId || "";
@@ -21554,7 +21555,7 @@ function boxScoreBattingRows(game, team, options = {}) {
   if (team.key === "lions") {
     Object.entries(hittingStatEditMap(game)).forEach(([playerId, edit]) => {
       const normalized = normalizeHittingStatEdit(edit, playerId, game);
-      const {stats,facts}=game.manualRecord?readBattingLine(game,playerId,edit):normalized;
+      const {stats,facts}=game.manualRecord||game.scorebook26?readBattingLine(game,playerId,edit):normalized;
       const player = boxScoreLionsPlayer(playerId);
       const lineupEntry = gameLineupEntries(game).find((entry) => entry.playerId === playerId);
       const name = boxScoreLionsPlayerLabel(playerId);
@@ -23344,7 +23345,7 @@ function gamesPlayedForPlayerInGames(playerId, games = []) {
 }
 
 function statsForPlayerInGames(playerId, games = []) {
-  if(games.some(g=>g.manualRecord))return factualBattingTotals(games,playerId);
+  if(games.some(g=>g.manualRecord||g.scorebook26))return factualBattingTotals(games,playerId);
   const stats = emptyStats();
   const playerIds = playerIdAliasSet(playerId);
   games
@@ -25742,11 +25743,18 @@ function readPitchingLine(game,id,edit) {
   const stats={decision:normalizePitchingDecision(facts.decision)};
   for(const key of ["outs","batters","pitches","balls","strikes","h","hr","bb","k","hbp","runs","earnedRuns","sv"])
     stats[key]=Number.isFinite(Number(facts[key]))?Number(facts[key]):0;
+  if(game.scorebook26&&facts.sv==null)stats.sv=null;
   return {facts,stats};
 }
 
 function addManualPitchingLine(total,line) {
-  for(const key of Object.keys(line.stats)) if(key!=="decision") total[key]+=line.stats[key];
+  if(total.sv===undefined)total.sv=0;
+  if(line.stats.sv===null){
+    total.sv=null;
+    total.unknown ||= [];
+    if(!total.unknown.includes('sv'))total.unknown.push('sv');
+  }
+  for(const key of Object.keys(line.stats)) if(key!=="decision" && !(key==="sv"&&total.sv===null)) total[key]+=line.stats[key];
   total.manualAppearance=true;
   total.unknown ||= [];
   for(const key of ["outs","pitches","batters","runs","earnedRuns","h","bb","k"])
@@ -25852,11 +25860,11 @@ function factualBattingTotals(games,playerId=null) {
   const total=emptyStats(), ids=playerId?playerIdAliasSet(playerId):null;
   const missing=new Set();
   for(const game of games){
-    const edits=game.manualRecord?Object.entries(game.hittingStatEdits||{}):[];
+    const edits=game.manualRecord||game.scorebook26?Object.entries(game.hittingStatEdits||{}):[];
     const replaced=new Set(edits.flatMap(([id])=>[...playerIdAliasSet(id)]));
     const source=edits.length?(game.events||[]).filter(e=>e.scope!=="defense"):offensiveEventsForStatsGame(game);
     for(const event of source){
-      if(!replaced.has(event.playerId)&&(!ids||ids.has(event.playerId)))applyEventToStats(total,event);
+      if(event.result!=="creditOnly"&&!replaced.has(event.playerId)&&(!ids||ids.has(event.playerId)))applyEventToStats(total,event);
       total.runs+=(event.runnerAdvancements||[]).filter(a=>a.to==="home"&&!a.out&&!a.remove&&!replaced.has(a.runnerId)&&(!ids||ids.has(a.runnerId))).length;
     }
     for(const [id,entry] of edits){
@@ -25867,6 +25875,7 @@ function factualBattingTotals(games,playerId=null) {
         if(facts[key]==null)missing.add(key);
         total[key]=(total[key]||0)+s[key];
       }
+      if(game.scorebook26)for(const k of ['rispAB','rispH'])if(facts[k]==null)missing.add(k)
       total.pa+=s.ab+s.bb+s.hbp+s.sac;
       total.tb+=s.h+s.doubles+2*s.triples+3*s.hr;
       total.reach+=s.h+s.bb+s.hbp;
@@ -25880,7 +25889,7 @@ function factualBattingTotals(games,playerId=null) {
 function statsForPlayer(playerId, season = null, gameId = null, gameTypeFilter = "all") {
   const stats = emptyStats();
   const games=statsGamesForSeason(season,gameId?"all":gameTypeFilter).filter(g=>!gameId||g.id===gameId);
-  if(games.some(g=>g.manualRecord))return factualBattingTotals(games,playerId);
+  if(games.some(g=>g.manualRecord||g.scorebook26))return factualBattingTotals(games,playerId);
   const events = allOffensiveEvents(season, gameId, gameTypeFilter);
   const playerIds = playerIdAliasSet(playerId);
   events.filter((event) => playerIdMatches(playerIds, event.playerId))
@@ -25892,7 +25901,7 @@ function statsForPlayer(playerId, season = null, gameId = null, gameTypeFilter =
 
 function teamStats(season = null, gameTypeFilter = "all") {
   const games=statsGamesForSeason(season,gameTypeFilter);
-  if(games.some(g=>g.manualRecord))return factualBattingTotals(games);
+  if(games.some(g=>g.manualRecord||g.scorebook26))return factualBattingTotals(games);
   const stats = emptyStats();
   const events = allOffensiveEvents(season, null, gameTypeFilter);
   events.forEach((event) => applyEventToStats(stats, event));

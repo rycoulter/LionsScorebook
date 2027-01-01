@@ -181,6 +181,11 @@ const publicStats = (() => {
     if (!active) return false;
     if (!root.firstElementChild) shell();
     if (history.state?.player) remember("replaceState");
+    if(!seasonSelections.has('stats')){
+      const explicit=new URLSearchParams(location.search).get('season')
+      if(explicit&&availableStatsSeasons().includes(explicit)){statsSeasonFilter=explicit;seasonSelections.add('stats')}
+      else statsSeasonFilter=book26.season(state.games,seasonControl.current)
+    }
     populateStatsSeasonSelect();
     populateStatsGameTypeSelect();
     root.querySelectorAll("[data-filter]").forEach(select => {
@@ -208,6 +213,11 @@ const publicStats = (() => {
     else if (tab === "pitching") publicPitching.mount(content, playerLink, empty);
     else if (tab === "leaders") archive.mount(content);
     else if (tab === "spray") publicSpray.mount(content);
+    if(String(statsSeasonFilter)==='2026'&&state.games.some(g=>g.scorebook26)){
+      const games=statsGamesForSeason('2026',statsGameTypeFilter)
+      const count=(key,scope)=>games.filter(g=>Object.keys(g[key]||{}).length||g.events?.some(e=>e.scope===scope)).length
+      content.insertAdjacentHTML('afterbegin','<p class="note" role="status" id="bookCoverage">2026 Scorebook · Listed players only · Batting in '+count('hittingStatEdits','offense')+' of '+games.length+' games · Pitching in '+count('pitchingStatEdits','defense')+' of '+games.length+' games. Team scores include all finals.</p>')
+    }
     publicRoster.restorePosition("stats",root);
     els.statsView.classList.remove("is-player-focused");
     els.statsSprayModal.hidden = true;

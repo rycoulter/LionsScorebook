@@ -38,7 +38,7 @@ const publicBatting = (() => {
     if (key === "gp") return gp || null;
     if (key === "runs" && "teamScore" in row) return row.teamScore ? hit.runs : null;
     if(hit.manualAppearance){
-      const inputs={avg:["ab","h"],pa:["ab","bb","hbp","sac"],slg:["ab","h","doubles","triples","hr"],
+      const inputs={risp:["rispAB","rispH"],avg:["ab","h"],pa:["ab","bb","hbp","sac"],slg:["ab","h","doubles","triples","hr"],
         obp:["ab","h","bb","hbp","sac"],ops:["ab","h","bb","hbp","sac","doubles","triples","hr"]};
       if((inputs[key]||[key]).some(k=>hit.unknown?.includes(k)))return null;
     }

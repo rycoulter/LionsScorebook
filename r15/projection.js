@@ -91,14 +91,15 @@ window.launchRoster=null
    requireValue(c.news.every(v=>!v.cover||/^[a-f0-9-]{36}$/.test(v.cover)))
    if(token!==epoch)return null
    edition=c.revision;catalogHash=encoded
-   return c
+   return {...c,started27:r.headers.get("X-Stats-Season")==="2027"}
   }catch{return null}
  }
  function apply(data,c){
   const x=data.pages
   requireValue(data.schema===2&&data.published===true&&x.season===2026&&x.schedule==='unpublished'&&x.revision===data.revision&&Number.isSafeInteger(x.revision)&&x.revision>=high)
+  const clockChanged=book26.clock(c?.started27)
   const snapshot=JSON.stringify(data)
-  if(high===x.revision){requireValue(snapshot===last);if(loaded&&shown===(c?.revision||0)){inningView.bind(high);return}}
+  if(high===x.revision){requireValue(snapshot===last);if(!clockChanged&&loaded&&shown===(c?.revision||0)){inningView.bind(high);return}}
   const roster=x.roster.map(p=>({...p}))
   const players=new Map(roster.map(p=>[p.id,p]))
   requireValue(players.size===roster.length&&roster.length>0&&roster.every(p=>p.active===true&&/^p-[a-z0-9-]{8,56}$/.test(p.id)))
@@ -119,6 +120,7 @@ window.launchRoster=null
       return [k,{runs:game.score[k],runsByInning:Object.fromEntries(a.map((n,i)=>[i+1,n]))}]
      }))
     }
+    if(data.scorebook26&&data.revision===1)book26.load(game,data.scorebook26[g.id],players)
     return game
    }
    game.hittingStatEdits=Object.fromEntries(d.batting.map(b=>{
