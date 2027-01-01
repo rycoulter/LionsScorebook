@@ -38,16 +38,19 @@
  client.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){hint(false);location.replace('/')}})
  if(!requested&&shortcut){location.replace('/');return}
  // Reuse the original verified Clubhouse entry. Let the app finish restoring any active game.
+ const finishEntry=()=>document.documentElement.removeAttribute('data-club-loading')
+ document.documentElement.setAttribute('data-club-loading','')
  const app=document.createElement('script')
+ app.onerror=finishEntry
  app.src='/club434/app.js?v=private434-edits-1'
  app.onload=()=>{
   const until=Date.now()+30000
   const timer=setInterval(()=>{
-   if(Date.now()>until||document.querySelector('#club[open]')||['score','lineupSetup'].includes(currentView)){clearInterval(timer);return}
+   if(Date.now()>until||document.querySelector('#club[open]')||['score','lineupSetup'].includes(currentView)){clearInterval(timer);finishEntry();return}
    const entry=document.querySelector('[data-club-entry]:not([hidden])')
    if(!entry||document.body.hasAttribute('data-starting')||!supabaseAdminEmail||accessMode!=='admin')return
    clearInterval(timer)
-   if(currentView==='home')entry.click()
+   try{if(currentView==='home')entry.click()}finally{finishEntry()}
   },100)
  }
  document.addEventListener('click',event=>{

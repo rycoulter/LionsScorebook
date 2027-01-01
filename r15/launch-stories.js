@@ -14,7 +14,11 @@ window.LionsLaunch = (() => {
     if(currentView==='home')renderHome()
     if(currentView==='news')renderTeamNews()
   }
-  function clear(){
+  const loading = () => document.documentElement.setAttribute('data-home-loading','')
+  const ready = () => document.documentElement.removeAttribute('data-home-loading')
+  function clear(wait=false){
+    if(wait===true)loading()
+    else ready()
     ++sequence
     if(rows.length){rows=Object.freeze([]);render()}
   }
@@ -53,6 +57,7 @@ window.LionsLaunch = (() => {
   }
   async function refresh(){
     if(!allowed())return clear()
+    if(!rows.length && !highest)loading()
     const ticket=++sequence
     try {
       const res=await fetch(file,{credentials:'omit',mode:'cors',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(8000)})
@@ -73,14 +78,15 @@ window.LionsLaunch = (() => {
       rows=Object.freeze(parsed)
       render()
     }catch{if(ticket===sequence)clear()}
+    finally{if(ticket===sequence)ready()}
   }
   new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:[flag]})
   addEventListener('offline',clear)
   addEventListener('online',refresh)
-  addEventListener('pagehide',clear)
+  addEventListener('pagehide',()=>clear(true))
   addEventListener('pageshow',refresh)
   addEventListener('focus',()=>{if(Date.now()-checked>1000)refresh()})
-  document.addEventListener('visibilitychange',()=>document.hidden?clear():refresh())
+  document.addEventListener('visibilitychange',()=>document.hidden?clear(true):refresh())
   setInterval(()=>{if(allowed()&&['home','news'].includes(currentView))refresh()},30000)
   return Object.freeze({ids,refresh,get news(){return allowed()?rows:[]}})
 })()
