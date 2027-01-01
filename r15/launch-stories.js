@@ -22,7 +22,7 @@ window.LionsLaunch = (() => {
     return o && typeof o==='object' && !Array.isArray(o) &&
       Object.keys(o).sort().join('|')===keys.split(' ').sort().join('|')
   }
-  const pins=Object.freeze([]) // release bindings
+  const pins=Object.freeze(["bf2b57708832bd18423091656bfacad4720d222fb78dbe83b1d40dc9d63f6124","aebd33741d477eb7d8fe1da8e7a7f68a75dc56c7d508dc64f6602023de458f42"]) // release bindings
   async function parse(p){
     if(!exact(p,'revision stories')||!Number.isSafeInteger(p.revision)||p.revision<1||p.revision<highest||
        !Array.isArray(p.stories)||p.stories.length>2)throw Error()
@@ -47,7 +47,7 @@ window.LionsLaunch = (() => {
       const pin=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')
       const feature=pins.length===2&&pins[ids.indexOf(a.id)]===pin
       return Object.freeze({revision:a.revision,feature,id:a.id,title:a.title.trim(),summary:a.summary.trim(),bodyHtml,status:'published',
-        date:'2027-01-15',createdAt:new Date(when).toISOString(),imageUrl})
+        date:'2027-01-01',createdAt:new Date(when).toISOString(),imageUrl})
     }))
     return parsed.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id))
   }

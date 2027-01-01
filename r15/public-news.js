@@ -96,7 +96,7 @@ const publicNews = (() => {
     const files=[...pane.children];
     // Both rendition routes require server-side clearance at this exact published revision.
     const base=new URL('lions-public/welcome-preview/'+row.id+'/'+row.revision+'/',lionsBase);
-    files.forEach((img,i)=>{img.referrerPolicy='no-referrer';img.src=new URL(i?'phone.jpg':'desktop.jpg',base).href});
+    files.forEach((img,i)=>{img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';img.src=new URL(i?'phone.jpg':'desktop.jpg',base).href});
     Promise.all(files.map(img=>img.decode())).then(()=>{
       if(pane.isConnected && window.LionsLaunch.news.includes(row))pane.hidden=false
     }).catch(()=>pane.remove());
@@ -132,6 +132,7 @@ const publicNews = (() => {
     if (currentView !== "news") return;
     const id = selected();
     root.innerHTML = `<div class="v8-wrap${id ? " tn-reader" : ""}">${id ? reader(id,articles) : landing(articles)}</div>`;
+    const target=root.querySelector('#oakWelcome');if(target)oakNumbers(target);
     previews();
     const row=window.LionsLaunch?.news.find(a=>a.id===SeasonFeature.id);
     if(row)SeasonFeature.upgrade(root,row,()=>window.LionsLaunch.news.includes(row)).catch(()=>{});
