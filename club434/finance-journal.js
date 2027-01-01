@@ -11,8 +11,8 @@ const enabled=location.origin==="https://www.oakmontlions.com"&&location.pathnam
   function encode(p){
     return {charges:convert(p.charges,cents),notes:p.notes||"",
       customFees:p.customFees.map(({id,label,amount})=>({id,label,amount:cents(amount)})),
-      players:p.players.map(({playerId,name,number,included,adjustment,notes})=>({
-        playerId,name,number,included,adjustment:cents(adjustment),notes:notes||""}))};
+      players:p.players.map(({playerId,name,number,included,adjustment,duesOverride,notes})=>({
+        playerId,name,number,included,adjustment:cents(adjustment),duesOverride:duesOverride==null?null:cents(duesOverride),notes:notes||""}))};
   }
   function allocate(p){
     const data=encode(p),c=data.charges;
@@ -21,7 +21,11 @@ const enabled=location.origin==="https://www.oakmontlions.com"&&location.pathnam
       data.customFees.reduce((n,f)=>n+f.amount,0);
     const ids=p.players.filter(x=>x.included).map(x=>x.playerId).sort();
     const split=new Map(ids.map((key,i)=>[key,Math.floor(budget/ids.length)+Number(i<budget%ids.length)]));
-    return p.players.map(player=>({...player,base:(split.get(player.playerId)||0)/100}));
+    return p.players.map(player=>{
+      const base=split.get(player.playerId)||0;
+      if(player.duesOverride!=null)check(player.included&&typeof player.duesOverride==="number"&&cents(player.duesOverride)>=0);
+      return {...player,base:base/100,adjustment:player.duesOverride==null?player.adjustment:(cents(player.duesOverride)-base)/100};
+    });
   }
   // Only the existing single 2027 Finance row. Never recreate a missing plan.
   const same=(a,b)=>JSON.stringify(a,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v)===JSON.stringify(b,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v)
@@ -44,10 +48,19 @@ const enabled=location.origin==="https://www.oakmontlions.com"&&location.pathnam
       const updated=players.map(r=>{
         const x=d.players.find(i=>i.playerId===r.playerId)
         check(x&&typeof x.included==="boolean"&&Number.isSafeInteger(x.adjustment))
-        return {...r,...(cents(r.adjustment??0)!==x.adjustment?{adjustment:x.adjustment/100}:{}),included:x.included,...((r.notes||"")!==x.notes?{notes:x.notes}:{})}
+        const next={...r,...(cents(r.adjustment??0)!==x.adjustment?{adjustment:x.adjustment/100}:{}),included:x.included,...((r.notes||"")!==x.notes?{notes:x.notes}:{})}
+        if(x.duesOverride==null)delete next.duesOverride
+        else {
+          check(x.included&&Number.isSafeInteger(x.duesOverride)&&x.duesOverride>=cents(r.paid))
+          next.duesOverride=x.duesOverride/100
+        }
+        return next
       })
       const out={players:updated,charges,notes:d.notes,custom_fees:d.customFees.map(x=>({...row.custom_fees.find(c=>c.id===x.id),...x,amount:x.amount/100}))}
-      check(allocate(projection({...row,...out})).every(x=>cents(x.base)+cents(x.adjustment)>=0))
+      const calc=allocate(projection({...row,...out}))
+      // Keep the old read-only breakdown accurate after a new split.
+      calc.forEach((x,i)=>{if(x.duesOverride!=null)updated[i].adjustment=x.adjustment})
+      check(calc.every(x=>cents(x.base)+cents(x.adjustment)>=Math.max(0,cents(x.paid))))
       return out
     }
     const id=crypto.randomUUID()
@@ -122,7 +135,7 @@ const enabled=location.origin==="https://www.oakmontlions.com"&&location.pathnam
       const request=crypto.randomUUID()
       localStorage.setItem(key,request)
       saved=null
-      const res=await call({op:"save",request,patch,id:before.id,version:before.updated_at,roster:revision})
+      const res=await call({op:"save",overrideVersion:1,request,patch,id:before.id,version:before.updated_at,roster:revision})
       check(res.status==="confirmed"&&res.row.updated_at!==before.updated_at)
       const fresh=await call({op:"read"})
       check(same(fresh.row,{...before,...patch,updated_at:res.row.updated_at}))

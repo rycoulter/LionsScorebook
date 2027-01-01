@@ -5,9 +5,9 @@ function financeViewModel(plan){
   if(plan.exact){
     const allocated=window.FinanceJournal.allocate(plan);
     summary.playerRows=summary.playerRows.map((p,i)=>{
-      const base=allocated[i].base,owed=Number((base+p.adjustment).toFixed(2));
+      const {base,adjustment,duesOverride}=allocated[i],owed=Number((base+adjustment).toFixed(2));
       const balance=Math.max(0,Number((owed-p.paid).toFixed(2)));
-      return {...p,base,owed,balance,status:owed<=0?"No charge":!balance?"Paid":p.paid?"Partial":"Due"};
+      return {...p,base,adjustment,duesOverride,owed,balance,status:owed<=0?"No charge":!balance?"Paid":p.paid?"Partial":"Due"};
     });
     for(const [key,field] of [["expectedTotal","owed"],["outstandingTotal","balance"],["paidTotal","paid"],["sharedTotal","base"]])
       summary[key]=summary.playerRows.reduce((n,p)=>n+Math.round(p[field]*100),0)/100;
@@ -188,7 +188,7 @@ window.createClubFinance=function({root,setDirty,discard,leave,legacy}){
   }
   function calculator(){
     const a=project();
-    return `<h3>Dues calculator</h3>${demo?button("auto","Calculate dues","",draft.manual?"":"gold")+button("manual","Set dues","",draft.manual?"gold":""):"<p>Equal shares · adjusted individually</p>"}
+    return `<h3>Dues calculator</h3>${demo?button("auto","Calculate dues","",draft.manual?"":"gold")+button("manual","Set dues","",draft.manual?"gold":""):"<p>Equal shares with optional fixed dues</p>"}
       <div class="fBig">${a.standard===null?"—":cash(a.standard)}</div>Standard dues ${demo?"":"· first included share"}
       ${line("Projected expenses",cash(a.budget/100))+line("Expected funding",demo?cash(a.funding/100):"Untracked")+line("Reserve target",demo?cash(a.target/100):"Untracked")+line("Paying equivalents",a.units)}
       ${demo?line("Fixed dues",cash(a.fixed/100)):""}${line("Player dues",cash(a.dues/100))+line("Projected funding",cash(a.total/100))+line("Projected reserve",cash(a.net/100))}
@@ -205,12 +205,13 @@ window.createClubFinance=function({root,setDirty,discard,leave,legacy}){
   function participants(){
     const amounts=project().people;
     return `<div class="fLine"><h3>Player participation</h3>${button("sync","Review roster")}</div>
+      ${demo?"":"<p>Enter total season dues before payments. Blank uses the standard share. Enter 0 for no charge.</p>"}
       ${field("lookup","Search players",query,"search")}
       <div class="fLine">${button("pick","Select shown")}${select("bulk","Selected players",opt("","Choose arrangement","")+options(demo?arrangements:["Included","Not participating"],""))}</div>
       ${draft.players.map((p,i)=>`<div class="fPerson" data-row="${i}" ${visible(p)?"":"hidden"}>
       <label><input type="checkbox" data-pick="${i}" ${picked.has(i)?"checked":""}> ${e(p.name)}</label>
       <select aria-label="Arrangement for ${e(p.name)}" data-kind="${i}">${options(demo?arrangements:["Included","Not participating"],p.included?(demo?p.kind||"Standard":"Included"):"Not participating")}</select>
-      <span>${!p.included?"":!demo?`Adjustment ${num("adjustment:"+i,p.adjustment,"Signed adjustment")}`:p.kind==="Reduced"?`Percent ${num("percent:"+i,p.percent??50,"Percentage")}`:p.kind==="Custom"?`Fixed ${num("fixed:"+i,p.fixed,"Fixed dues")}`:""}</span>
+      <span>${!p.included?"":!demo?`Dues override ($) ${num("duesOverride:"+i,p.duesOverride??(p.adjustment?amounts[i]/100:""),"Dues override for "+p.name)}${p.duesOverride==null&&p.adjustment?"<small>Existing adjustment "+cash(p.adjustment)+" until edited</small>":""}`:p.kind==="Reduced"?`Percent ${num("percent:"+i,p.percent??50,"Percentage")}`:p.kind==="Custom"?`Fixed ${num("fixed:"+i,p.fixed,"Fixed dues")}`:""}</span>
       <b data-dues="${i}">${cash(amounts[i]/100)}</b></div>`).join("")||"<p>Use Review roster to add participants.</p>"}`;
   }
   const visible=p=>String(p.name+" "+p.number).toLowerCase().includes(query.trim().toLowerCase());
@@ -309,11 +310,16 @@ window.createClubFinance=function({root,setDirty,discard,leave,legacy}){
     const activity=s.history.filter(t=>t.playerId===p.playerId);
     sheet("Payment history",`<h3>${jersey(p)} ${e(p.name)}</h3>${year} · ${status(p)}
     <p>Outstanding balance</p><b class="fBig">${cash(p.balance)}</b>
-    ${line("Base fee",cash(p.base??(p.included?s.sharedPerPlayer:0)))}${line("Adjustment",cash(p.adjustment))}${line("Dues paid",cash(p.paid))}${line("Extra contributions",cash(p.contribution))}
+    ${line("Base fee",cash(p.base??(p.included?s.sharedPerPlayer:0)))}${line("Assigned dues",cash(p.owed))}${line("Dues paid",cash(p.paid))}${line("Extra contributions",cash(p.contribution))}
     ${line("Participation",p.included?"Included":"Excluded")}${p.review?line("Credit for review",cash(Math.max(0,p.paid-p.owed))):""}
     ${p.balance>.005?button("payment","Record payment",p.playerId,"gold")+button("full","Mark paid in full",p.playerId):""}${button("contribution","Record contribution",p.playerId)}
     <h4>Activity</h4>${activity.map(t=>button("transaction",e((t.date||"Undated")+" · "+kind(t))+" "+amount(t),s.history.indexOf(t))).join("")||"No recorded activity."}
-    <h4>Dues settings</h4>${money("adjustment","Signed adjustment",p.adjustment)}${field("playerNotes","Notes",p.notes)}
+    <h4>Dues settings</h4>${p.included?`
+    ${money("duesOverride","Dues override ($)",p.duesOverride??(p.adjustment?p.owed:""))}
+    <p><small>Fixed season total before payments. Leave blank for standard dues or enter 0 for no charge.</small></p>
+    ${p.duesOverride==null&&p.adjustment?`<p data-legacy>Existing adjustment ${cash(p.adjustment)} stays until edited.</p>`:""}
+    ${button("standardDues","Use standard dues",p.playerId)}
+    <p role="status" data-outstanding></p>`:""}${field("playerNotes","Notes",p.notes)}
     <p>${writable()?"Participation is managed in Season Planner.":blocked}</p>`,writable()?button("adjust","Save changes",p.playerId,"gold"):"");
   }
   const valid=(v,signed=false)=>Number.isFinite(Number(v))&&Math.abs(Number(v))<1e9&&/^-?\d+(\.\d{1,2})?$/.test(v)&&Number.isSafeInteger(Math.round(Number(v)*100))&&(signed||Number(v)>=0);
@@ -448,9 +454,9 @@ window.createClubFinance=function({root,setDirty,discard,leave,legacy}){
     let unsafe=false;
     const impacts=a.players.map((p,i)=>{
       const old=find(p.playerId)||{balance:0,owed:0};
-      if(old.owed===p.owed&&old.included===p.included&&!p.review&&p.owed>=0)return "";
+      if((old.duesOverride??null)===(p.duesOverride??null)&&old.owed===p.owed&&old.included===p.included&&!p.review&&p.owed>=0)return "";
       if(p.owed<0||p.paid-p.owed>.005||!p.included&&(p.paid||p.adjustment))unsafe=true;
-      return line(p.name+(p.review?" · Review":""),cash(old.balance)+" → "+cash(p.balance));
+      return line(p.name+(p.duesOverride!=null?" · Fixed":old.duesOverride!=null?" · Standard":"")+(p.review?" · Review":""),cash(old.balance)+" → "+cash(p.balance));
     }).join("");
     sheet("Review season plan",line("Budget",cash(s.sharedTotal)+" → "+cash(a.sharedTotal))+line("Share",cash(s.sharedPerPlayer)+" → "+cash(a.sharedPerPlayer))+
       "<h4>Balance changes</h4>"+(impacts||"No balance changes.")+"<p>"+(unsafe?"Resolve credits and excluded payments before saving.":writable()?"No activity will change.":blocked)+"</p>",
@@ -483,6 +489,13 @@ window.createClubFinance=function({root,setDirty,discard,leave,legacy}){
   root.addEventListener("input",ev=>{
     const t=ev.target;
     if(!host()?.contains(t)||!allowed())return;
+    if(overlay&&t.name==="duesOverride"){
+      const person=find(q('[data-fin="standardDues"]').dataset.value);
+      t.dataset.changed="1";
+      const old=q("[data-legacy]");if(old)old.hidden=true;
+      const value=t.value===""?person.base:Number(t.value);
+      q("[data-outstanding]").textContent=t.value!==""&&!valid(t.value)?"Enter a nonnegative amount with up to two decimals.":value<person.paid?"Dues cannot be less than payments received.":"After saving · Dues "+cash(value)+" · Remaining "+cash(value-person.paid);
+    }
     if(overlay){edit=true;setDirty(true);if(q(".fSheet").dataset.entry)estimate();return}
     if(tab===1){
       if(t.name==="lookup"){
@@ -494,10 +507,15 @@ window.createClubFinance=function({root,setDirty,discard,leave,legacy}){
       if(t.dataset.source!==undefined&&demo)draft.sources[t.dataset.source].name=t.value;
       else if(t.dataset.model){
         const [key,i]=t.dataset.model.split(":");
-        const ok=valid(t.value,key==="adjustment")&&(key!=="percent"||(+t.value>0&&+t.value<100&&Number.isInteger(+t.value)));
+        const ok=((key==="duesOverride"&&t.value==="")||valid(t.value))&&(key!=="percent"||(+t.value>0&&+t.value<100&&Number.isInteger(+t.value)));
         t.setAttribute("aria-invalid",String(!ok));
         if(!ok){set(true);return}
         if(key==="source")draft.sources[i].amount=+t.value;
+        else if(key==="duesOverride"){
+          draft.players[i].duesOverride=t.value===""?null:+t.value;
+          draft.players[i].adjustment=0;
+          t.parentElement.querySelector("small")?.remove();
+        }
         else if(i!==undefined)draft.players[i][key]=+t.value;
         else draft[key]=+t.value;
       }
@@ -526,6 +544,9 @@ window.createClubFinance=function({root,setDirty,discard,leave,legacy}){
       if(!ids.length||q('[aria-invalid=true]')){alert("Select players and correct invalid amounts first.");t.value=t.name==="bulk"?"":draft.players[ids[0]].included?(demo?draft.players[ids[0]].kind||"Standard":"Included"):"Not participating";return}
       if(ids.some(i=>draft.players[i].paid>0&&["Not participating","Exempt"].includes(t.value))){
         alert("Preserve existing payments. Review player balances first.");paint();return;
+      }
+      if(t.value==="Not participating"&&ids.some(i=>draft.players[i].duesOverride!=null)){
+        alert("Clear the dues override before excluding this player.");paint();return;
       }
       ids.forEach(i=>{
         const p=draft.players[i];p.included=t.value!=="Not participating";
@@ -625,10 +646,19 @@ window.createClubFinance=function({root,setDirty,discard,leave,legacy}){
     if(k==="sync"){
       sheet("Roster sync",line("Stored participants",plan.players.length)+"<p>Season membership must be reviewed in an editable Clubhouse plan. No records changed.</p>");return;
     }
+    if(k==="standardDues"){
+      const input=q(".fSheet [name=duesOverride]");
+      input.value="";input.dispatchEvent(new Event("input",{bubbles:true}));input.focus();return;
+    }
     if(k==="adjust"){
       const p=find(v),next=copy(plan),row=next.players.find(x=>x.playerId===v);
-      if(!valid(get("adjustment"),true)||Math.abs(Number(get("adjustment")))>=1e9)return error("Use a signed amount with up to two decimals.");
-      row.adjustment=Number(get("adjustment"));row.notes=get("playerNotes");
+      if(row.included&&q(".fSheet [name=duesOverride]")?.dataset.changed){
+        const raw=get("duesOverride");
+        if(raw!==""&&!valid(raw))return error("Enter a nonnegative amount with up to two decimals.");
+        row.duesOverride=raw===""?null:Number(raw);
+        row.adjustment=0;
+      }
+      row.notes=get("playerNotes");
       const a=financeViewModel(next).players.find(x=>x.playerId===v);
       if(a.owed<0||a.owed+.005<p.paid||(!row.included&&row.adjustment!==p.adjustment))return error("Review participation and payments first.");
       if(confirm("Change balance from "+cash(p.balance)+" to "+cash(a.balance)+"?"))commit(next);return;
