@@ -212,12 +212,17 @@ const publicRoster = (() => {
     root.innerHTML='<div class="v8-wrap"></div>';
     const host=root.firstElementChild;
     if(!Array.isArray(window.launchRoster)||!window.launchRoster.length){
-      host.textContent='Roster unavailable.';return
+      if(publicHistoryStatus!=='loading')host.innerHTML='<p role="status">Roster unavailable. Try again later.</p>'
+      return
     }
     const managed=season==='2027'&&seasonalReaders.managed(season)
     if(managed){
-      host.textContent='Checking the published roster…'
-      if(!await seasonalReaders.load(season)||!host.isConnected||currentView!=='roster'||isAdminMode())return
+      host.setAttribute('data-roster-pending','')
+      let ok=false
+      try{ok=await seasonalReaders.load(season)}
+      finally{host.removeAttribute('data-roster-pending')}
+      if(!host.isConnected||currentView!=='roster'||isAdminMode())return
+      if(!ok){host.innerHTML='<p role="status">Roster unavailable. Try again later.</p>';return}
       if(!seasonalReaders.players(season).length){
         host.innerHTML='<p role="status">2027 roster unavailable.</p><button>View 2026 roster</button>'
         host.querySelector('button').onclick=()=>navigate(urlFor('2026'))

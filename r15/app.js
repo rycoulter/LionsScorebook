@@ -1615,7 +1615,7 @@ async function initializeScorebookApp() {
   document.body.removeAttribute("data-starting");
   initializeSiteVisitTracking();
   bootstrapSupabaseState().finally(() => {
-    if (publicHistoryStatus !== "loading") return;
+    if (publicHistoryStatus !== "loading" || document.documentElement.hasAttribute("data-season-pending")) return;
     publicHistoryStatus = "unavailable";
     if (currentView === "news" && !isAdminMode()) renderTeamNews();
     if (currentView === "highlights" && !isAdminMode()) renderHighlightsPage();

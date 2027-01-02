@@ -77,6 +77,8 @@ window.launchAlbums=null
 window.launchRoster=null
 ;(()=>{
  let epoch=0,high=0,last='',loaded=false
+ const waiting=on=>document.documentElement.toggleAttribute('data-season-pending',on)
+ waiting(true)
  const requireValue=b=>{if(!b)throw Error('release unavailable')}
   let edition=0,catalogHash='',shown=false
  async function catalog(token){
@@ -181,8 +183,9 @@ window.launchRoster=null
   window.ScorebookLeagueStandingsCache=x.standings
   publicHistoryStatus='ready'
   high=x.revision;last=snapshot;loaded=true;inningView.bind(high)
+  // renderRoster already mounts the directory. Keep its request alive.
   render()
-  if(currentView==='roster')publicRoster.mount()
+  waiting(false)
  }
  function clear(){
   inningView.bind(0)
@@ -193,12 +196,14 @@ window.launchRoster=null
   window.launchAlbums=window.launchRoster=window.ScorebookLeagueStandingsCache=null
   Object.assign(state,{roster:[],games:[],highlights:[],newsArticles:[],playoffBracket:{season:'2026',isPublic:false,status:'draft',rounds:[]}})
   publicHistoryStatus='unavailable'
+  waiting(false)
   render()
  }
  async function refresh(){
   const token=++epoch
+  if(!loaded&&!document.hidden)waiting(true)
   try{
-   if(!await launchCheck||document.hidden||!navigator.onLine)return
+   if(!await launchCheck||document.hidden||!navigator.onLine){if(token===epoch)clear();return}
    const r=await fetch(lionsBase+'lions-public/season',{credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)})
    requireValue(r.ok&&r.headers.get('cache-control')?.includes('no-store'))
    const data=await r.json(),c=await catalog(token)

@@ -48,6 +48,7 @@
 #homeView.is-visible:has([data-home-pending]){visibility:hidden;pointer-events:none}
 .home-retry{padding:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#102238;color:#fff}
 html[data-release-hold],html:has(body[data-starting]){background:#031327}
+html[data-season-pending] #oakWait,html:has(#rosterView.is-visible [data-roster-pending]) #oakWait,
 html:has(#homeView.is-visible [data-home-pending]) #oakWait,html[data-release-hold] #oakWait,body[data-starting] #oakWait,#notice #oakWait{
  position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;isolation:isolate;visibility:visible!important;overflow:auto;
  background:radial-gradient(ellipse at 50% 44%,#143554 0%,#081f39 34%,#031327 65%,#020d1d 100%);
@@ -2752,7 +2753,7 @@ html:has(#homeView.is-visible [data-home-pending]) #oakWait,html[data-release-ho
     <script src="matchup-images.js?v=full434-1"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1" crossorigin="anonymous" integrity="sha384-V+KTTH5qFQ2FKXkwDJbJkd5KhuoOBeWMCGwL6IS/ahG129RyLqS6OGJVfo2DPCyJ"></script>
     
-    <script src="supabase-storage.js?v=full434-1"></script><script src="book26.js?v=3622db1d320e3002"></script><script src="projection.js?v=eb74e78b55d6b54b"></script>
+    <script src="supabase-storage.js?v=full434-1"></script><script src="book26.js?v=3622db1d320e3002"></script><script src="projection.js?v=8be957147a761cc8"></script>
     <script src="bracket-engine.js?v=full434-1"></script>
     
     
@@ -2779,7 +2780,7 @@ html:has(#homeView.is-visible [data-home-pending]) #oakWait,html[data-release-ho
     <script src="public-stats.js?v=4ded9d67954d642f"></script>
     <script src="roster-data.js?v=deca97662817860f"></script>
     <link rel="stylesheet" href="trophy.css?v=8eeade22e1493761"><script src="trophy.js?v=568069746967a77f"></script><script src="player-profile.js?v=f26cac7c2c06274f"></script>
-    <script src="public-roster.js?v=b9968ee98a823afe"></script>
+    <script src="public-roster.js?v=d360664fa2746cb6"></script>
     <script src="public-standings.js?v=full434-1"></script>
     <script src="public-bracket.js?v=full434-1"></script>
     <script src="public-archive.js?v=full434-1"></script>
@@ -2796,6 +2797,6 @@ html:has(#homeView.is-visible [data-home-pending]) #oakWait,html[data-release-ho
     <script src="library.js?v=full434-r4"></script><script src="club-content.js?v=ol40062031"></script>
     <script src="season-control.js?v=full434-1"></script>
     <script src="league-branding.js?v=full434-1"></script><script src="league-directory.js?v=full434-1"></script><script src="club-league.js?v=full434-1"></script><script src="club-score.js?v=full434-1"></script><script src="clubhouse.js?v=be14649736a96147"></script>
-    <script src="app.js?v=73bf14907cdf1010"></script>
+    <script src="app.js?v=c8480f8ac9efac35"></script>
   </body>
 </html>
