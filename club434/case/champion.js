@@ -25,7 +25,20 @@ window.openTitleReview=async function(trigger,session){
  const q=k=>dlg.querySelector('#'+k),esc=escapeTitle
  let snapshot,selected,editing,op,busy=false,timer
  function close(){if(dlg.open)dlg.close();dlg.remove();clearInterval(timer);window.removeEventListener('pagehide',close);window.removeEventListener('offline',close);trigger?.focus()}
- removePrivate=close
+ function accessNotice(){
+  const canExplain=dlg.open&&active()
+  close()
+  if(!canExplain||document.querySelector('#cupNotice[open]'))return
+  document.querySelector('#cupNotice')?.remove()
+  const note=document.createElement('dialog')
+  note.id='cupNotice';note.className='cupDesk';note.setAttribute('aria-labelledby','cupNoticeTitle')
+  note.innerHTML='<header><h2 id="cupNoticeTitle">Sign in again for Championships</h2><button type="button">Close</button></header><div style="padding:18px"><p>Championships requires a fresh owner sign-in. Sign out of Clubhouse, sign back in, then open Championships within five minutes.</p><p role="status"></p></div>'
+  if(busy)note.querySelector('[role=status]').textContent='Check existing awards after signing in before trying to save again.'
+  note.querySelector('button').onclick=()=>note.close()
+  note.onclose=()=>{note.remove();trigger?.focus()}
+  document.body.append(note);note.showModal()
+ }
+ removePrivate=accessNotice
  dlg.innerHTML='<header><h2 id="cupHeading">Championships</h2><button id="leaveTitle">Close</button></header><div id="cupBody"></div>'
  dlg.onclose=()=>{if(dlg.isConnected)close()}
  q('leaveTitle').onclick=close
@@ -107,7 +120,7 @@ window.openTitleReview=async function(trigger,session){
  }
  window.addEventListener('pagehide',close);window.addEventListener('offline',close)
  dlg.showModal()
- timer=setInterval(()=>{if(!active()||Date.now()>=snapshot?.expires)close()},500)
+ timer=setInterval(()=>{if(!active())close();else if(Date.now()>=snapshot?.expires)accessNotice()},500)
  show('<p>Loading championships…</p>')
  await load()
 }
