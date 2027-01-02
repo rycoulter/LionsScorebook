@@ -48,9 +48,9 @@ window.openTitleReview=async function(trigger,session){
  function edit(g){
   editing=g
   selected=new Set(g?.recipients.map(p=>p.id))
-  show('<h3 tabindex="-1">'+(g?'Manage championship':'New championship')+'</h3><div class="cupPair"><label>Season<input type="number" min="1900" max="2027" placeholder="Year" id="yr"></label><label>Division<select id="division"><option value="">Select division</option><option value="A">NABA A</option><option value="AA">NABA AA</option></select></label></div><div id="pick"><label>Recipients<input id="find" type="search" placeholder="Find a current or former player"></label><p id="count"></p><div id="names"></div><label class="tick"><input type="checkbox" id="share">Show on eligible public profiles</label><p>Players without an approved profile stay private. Review visibility before saving.</p></div><p role="status" id="error"></p>'+buttons('review','Review changes')+(g?'<button class="danger" id="revoke">Revoke entire championship</button>':''))
+  show('<h3 tabindex="-1">'+(g?'Manage championship':'New championship')+'</h3><div class="cupPair"><label>Season<select id="yr" required><option value="">Year</option>'+Array.from({length:128},(_,i)=>'<option>'+(2027-i)+'</option>').join('')+'</select></label><label>Division<select id="division"><option value="">Select division</option><option value="A">NABA A</option><option value="AA">NABA AA</option></select></label></div><div id="pick"><label>Recipients<input id="find" type="search" placeholder="Find a current or former player"></label><p id="count"></p><div id="names"></div><label class="tick"><input type="checkbox" id="share">Show on eligible public profiles</label><p>Players without an approved profile stay private. Review visibility before saving.</p></div><p role="status" id="error"></p>'+buttons('review','Review changes')+(g?'<button class="danger" id="revoke">Revoke entire championship</button>':''))
   q('yr').value=g?.yr||'';q('division').value=g?.division||''
-  const valid=()=>q('yr').valueAsNumber>=1900&&q('yr').valueAsNumber<=2027&&q('yr').validity.valid&&!!q('division').value
+  const valid=()=>Number(q('yr').value)>=1900&&Number(q('yr').value)<=2027&&q('yr').validity.valid&&!!q('division').value
   function list(){
    q('pick').hidden=!valid()
    const people=snapshot.people.filter(p=>(p.name+' '+p.number).toLowerCase().includes(q('find').value.trim().toLowerCase()))
@@ -59,10 +59,10 @@ window.openTitleReview=async function(trigger,session){
    count()
    q('names').onchange=e=>{const id=people[e.target.dataset.index].id;if(e.target.checked)selected.add(id);else selected.delete(id);count()}
   }
-  list();q('find').oninput=q('yr').oninput=q('division').onchange=list
+  list();q('find').oninput=q('yr').onchange=q('division').onchange=list
   q('back').onclick=()=>home()
   q('review').onclick=()=>{
-   const yr=q('yr').valueAsNumber,division=q('division').value
+   const yr=Number(q('yr').value),division=q('division').value
    if(!valid()||!selected.size){q('error').textContent='Choose a year, division and at least one player.';return}
    if(snapshot.groups.some(x=>x.id!==g?.id&&x.yr===yr&&x.division===division)){q('error').textContent='This title exists. Use Manage to change its recipients.';return}
    const recipients=snapshot.people.filter(p=>selected.has(p.id))
