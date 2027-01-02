@@ -16,7 +16,7 @@
   if(!html.includes('name="oakmont-release" content="full434-1"'))throw Error()
   await marker()
   const url=new URL('/r15/index.html',location.origin)
-  url.searchParams.set('rev','a50b3b100395a90a')
+  url.searchParams.set('rev','492a3164869cc9ee')
   url.searchParams.set('from',location.pathname+location.search+location.hash)
   location.replace(url.href)
  }catch{return legacy()}

@@ -130,14 +130,15 @@ const playerProfile = (() => {
 
   function connectProfile(host,player,season,scope){
     stopProfile();
+    const fromBook=season==="2026";
     const api=typeof lionsBase==="string"?lionsBase:"";
     if(window.LionsCareerAccess?.profiles!==true||location.origin!=="https://www.oakmontlions.com"||
       api!=="https://oxtikmowvunvicgvvdqa.supabase.co/functions/v1/"||
-      season!=="2027"||!seasonalReaders.managed(season)||player.active!==true)return;
+      (!fromBook&&season!=="2027")||!seasonalReaders.managed("2027")||player.active!==true)return;
     const anchor=host.querySelector(".rp-content"), hero=host.querySelector(".rp-player");
     let stale=false, serial=0, last="", timer, request, expiry;
     const current=()=>window.LionsCareerAccess?.profiles===true&&!stale&&anchor.isConnected&&host.contains(anchor)&&hero.dataset.id===String(player.id)&&
-      !document.hidden&&currentView==="roster"&&!isAdminMode()&&seasonalReaders.players(season).some(p=>p.id===player.id&&p.active===true);
+      !document.hidden&&currentView==="roster"&&!isAdminMode()&&(fromBook?window.launchRoster:seasonalReaders.players(season))?.some(p=>p.id===player.id&&p.name===player.name&&p.active===true);
     const panel=host.querySelector(".rp-career");
     const joined=document.createElement("section");
     joined.className="rp-paper rp-combined";
@@ -177,17 +178,34 @@ const playerProfile = (() => {
       const controller=request=new AbortController(),n=++serial;
       const timeout=setTimeout(()=>controller.abort(),5000);
       try{
-        const response=await fetch(lionsCareerRpc.url,{
+        const read=async body=>{
+          const response=await fetch(lionsCareerRpc.url,{
           method:"POST",credentials:"omit",cache:"no-store",redirect:"error",signal:controller.signal,
           headers:{apikey:lionsCareerRpc.key,"Content-Type":"application/json"},
-          body:JSON.stringify({y:2027,player_key:player.id})
-        });
-        if(!response.ok)throw Error();
-        const view=await response.json();
+          body:JSON.stringify(body)
+          });
+          if(!response.ok)throw Error();
+          return response.json();
+        };
+        let member=player;
+        if(fromBook){
+          // Resolve only through the current public directory. Name narrows the search.
+          const directory=await read({y:2027});
+          if(serial!==n||!current())return;
+          if(!Array.isArray(directory))throw Error();
+          const candidates=directory.filter(row=>row.name===player.name);
+          if(candidates.length!==1||typeof candidates[0].id!=="string"||!candidates[0].id)throw Error();
+          member=candidates[0];
+        }
+        const view=await read({y:2027,player_key:member.id});
+        if(fromBook){
+          const link=view?.history26;
+          if(!link||link.id!==player.id||link.number==null||String(link.number)!==String(player.number))throw Error();
+        }
         if(serial!==n||!current())return;
         const cleared=view?.held===false&&["ready","pending","unavailable","unknown"].includes(view.availability);
-        renderJoined(joinedHistory(view,player,scope));
-        const markup=cleared&&Object.keys(view.medals||{}).length?careerSection(player,season,view):"";
+        renderJoined(joinedHistory(view,member,scope));
+        const markup=!fromBook&&cleared&&Object.keys(view.medals||{}).length?careerSection(player,season,view):"";
         if(markup!==last){
           const section=host.querySelector(".ms"),opened=section?.querySelector("#cm-toggle")?.getAttribute("aria-expanded");
           const caseOpen=section?.querySelector(".career-case")?.open;
@@ -253,8 +271,8 @@ const playerProfile = (() => {
       restore();
     }
 
-    const events=[[window,"offline"],[window,"online"],[window,"pagehide"],[window,"oakmont-roster-commit"],[document,"visibilitychange"]];
-    const sync=e=>e.type==="offline"||e.type==="pagehide"||e.type==="oakmont-roster-commit"?hide():check();
+    const events=[[window,"pageshow"],[window,"offline"],[window,"online"],[window,"pagehide"],[window,"oakmont-roster-commit"],[document,"visibilitychange"]];
+    const sync=e=>e.type==="oakmont-roster-commit"&&fromBook?check():e.type==="offline"||e.type==="pagehide"||e.type==="oakmont-roster-commit"?hide():check();
     events.forEach(([t,k])=>t.addEventListener(k,sync));
     const observer=new MutationObserver(()=>{if(!anchor.isConnected||!host.contains(anchor))dispose()});
     observer.observe(document.body,{childList:true,subtree:true});
