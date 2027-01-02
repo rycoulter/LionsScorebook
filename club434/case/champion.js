@@ -2,7 +2,7 @@
 window.openTitleReview=async function(trigger,session){
  if(!session()||document.querySelector('#tcVerify'))return
  const api=window.ScorebookSupabase,project='https://oxtikmowvunvicgvvdqa.supabase.co'
- const active=()=>session()&&navigator.onLine&&api.url===project&&location.origin==='https://www.oakmontlions.com'&&location.pathname.startsWith('/')
+ const active=()=>window.LionsCareerAccess?.titles===true&&session()&&navigator.onLine&&api.url===project&&location.origin==='https://www.oakmontlions.com'&&location.pathname.startsWith('/')
  const escapeTitle=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
  let removePrivate,identity,baseline,last=Date.now()
  async function requestTitle(body){
@@ -123,7 +123,7 @@ window.openTitleReview=async function(trigger,session){
    last=Date.now()
    if(!players.length)return status('No verified eligible participants.')
    const section=q('#recipients')
-   const earned=players.filter(p=>p.earned)
+   const earned=players.filter(p=>p.earned||p.held)
    section.innerHTML='<h3>'+year+' · NABA AA</h3><p>Use private reference codes only. Keep records with management. Verify participation separately for each player.</p><label>Official result reference<input id="resultRef" maxlength="80" value="'+esc(ref||'')+'" '+(earned.length?'readonly':'')+'></label><label>Participation reference<input id="sheetRef" maxlength="80" value="'+esc(sheet||'')+'" '+(earned.length?'readonly':'')+'></label><p>Window closes at '+esc(new Date(baseline.expires).toLocaleTimeString())+'</p>'+
     '<label>Action<select id="mode"><option value="confirm">Assign championships</option>'+
     (earned.length?'<option value="revoke">Correct participation</option><option value="withdraw">Withdraw team title</option>':'')+'</select></label>'+
@@ -134,7 +134,7 @@ window.openTitleReview=async function(trigger,session){
     const action=mode.value
     if(data.recheck&&action==='confirm'){choices.textContent='A correction requires fresh evidence before another assignment.';return}
     const add=action==='confirm',all=action==='withdraw'
-    const available=add?players.filter(p=>!p.earned):earned
+    const available=add?players.filter(p=>p.eligible===true&&!p.earned):earned
     if(!available.length){choices.textContent='All verified participants have this title.';return}
     choices.innerHTML=(all?'<p>This affects every recipient listed below.</p>':'')+
      (add?'<button type="button" id="pickAll">Select all eligible</button> <button type="button" id="pickNone">Clear</button>':'')+'<fieldset><legend>'+(all?'Title recipients':add?'Verify identities and participation':'Remove from this championship')+'</legend>'+

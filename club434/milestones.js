@@ -1,10 +1,13 @@
+window.LionsCareerAccess ??= Object.freeze({watch:true,badges:true,titles:true,listing:false,profiles:false})
 // Staff only. No local persistence or fallback to demonstration data.
 const milestones=(()=>{
  const project='https://oxtikmowvunvicgvvdqa.supabase.co'
- const available=()=>location.origin==='https://www.oakmontlions.com'&&location.pathname.startsWith('/')&&window.ScorebookSupabase?.url===project
+ const capability=key=>window.LionsCareerAccess?.[key]===true&&connected()
+ const available=()=>capability("watch")
+ const connected=()=>location.origin==='https://www.oakmontlions.com'&&location.pathname.startsWith('/')&&window.ScorebookSupabase?.url===project
  async function remoteRequest(body){
   const api=window.ScorebookSupabase
-  if(!available()||!navigator.onLine)throw Error('Connect to Clubhouse and reopen Milestone Watch.')
+  if(!capability(body.op==='badges'?'badges':'watch')||!navigator.onLine)throw Error('Connect to Clubhouse and reopen Milestone Watch.')
   const {data,error}=await api.getClient().auth.getSession()
   if(error||!data?.session?.access_token)throw Error('Sign in again.')
   const request={method:'POST',body:JSON.stringify(body),redirect:'error',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json',apikey:api.publishableKey,Authorization:'Bearer '+data.session.access_token}}
@@ -940,5 +943,5 @@ module.exports=function valid(g,player,key,n){
     }
     try{await send({op:'read'});reset();lab?practice():studio?review():watch()}catch(e){error(e);get('watch').disabled=get('review').disabled=true}
   }
-  return {launch,available,canPractice,readBadges:async()=>{if(!canPractice())throw Error();return remoteRequest({op:'badges'})}};
+  return {launch,available,capability,canPractice,readBadges:async()=>{if(!capability("badges"))throw Error();return remoteRequest({op:'badges'})}};
 })();

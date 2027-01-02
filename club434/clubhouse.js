@@ -176,7 +176,7 @@ const clubhouse = (() => {
     page=dest; id=game; tab=section; dirty=false; draft=null;
     root.innerHTML=`<aside id="clubMenu" aria-label="Clubhouse navigation"><header><img width="46" height="46" style="object-fit:contain" src="assets/branding/2027/lions-head.svg" alt="">Oakmont Lions<br>Clubhouse</header>
       <button type="button" class="ccClose" data-do="more">Close menu ×</button>
-      ${Object.keys(labels).map(k=>(groups[k]?`<small>${groups[k]}</small>`:"")+btn(k,labels[k],"",page===k)+(k==="games"&&location.origin==='https://www.oakmontlions.com'&&isAdminMode()&&accessMode==="admin"&&supabaseAdminEmail?btn("aaLocal","Playoff bracket"):"")+(k==="highlights"&&isAdminMode()&&accessMode==="admin"&&supabaseAdminEmail?(milestones.available()?'<button type="button" id="milestoneEntry" data-do="milestones">Milestone Watch</button>':'')+(milestones.available()?btn("readBadges","Career badges · Read only")+btn("championship","Trophy Case · Championships"):"")+'<button type="button" id="creativeEntry" data-do="creative">Creative Studio</button>':"")).join("")}</aside>
+      ${Object.keys(labels).map(k=>(groups[k]?`<small>${groups[k]}</small>`:"")+btn(k,labels[k],"",page===k)+(k==="games"&&location.origin==='https://www.oakmontlions.com'&&isAdminMode()&&accessMode==="admin"&&supabaseAdminEmail?btn("aaLocal","Playoff bracket"):"")+(k==="highlights"&&isAdminMode()&&accessMode==="admin"&&supabaseAdminEmail?(milestones.available()?'<button type="button" id="milestoneEntry" data-do="milestones">Milestone Watch</button>':'')+((milestones.capability("badges")?btn("readBadges","Career badges · Read only"):"")+(milestones.capability("titles")?btn("championship","Trophy Case · Championships"):""))+'<button type="button" id="creativeEntry" data-do="creative">Creative Studio</button>':"")).join("")}</aside>
       <section class="workspace"><header><button type="button" class="ccMenu" data-do="more" aria-controls="clubMenu" aria-label="Clubhouse menu" aria-expanded="false">☰</button><img class="ccMenu" width="34" height="34" alt="" style="object-fit:contain" src="assets/branding/2027/lions-head.svg"><b>Clubhouse<em class="ccCrumb"> / ${labels[page]}</em></b> <span>${e(page==="dash"?publicSeasonYear():currentLeagueSeason())} Season · Admin</span></header><h1 ${page==="center"||page==="dash"||controlPage()||isContent(page)||page==="roster"||finance&&page==="finance"||league&&page==="standings"?"hidden":""}>${page==="games"?"Schedule Management":labels[page]}</h1>${content()}</section>
 `;
     if(page==="center")paintCenter();
@@ -215,22 +215,22 @@ const clubhouse = (() => {
       const actor=supabaseAdminEmail
       return aaOpen(root,()=>root.open&&isAdminMode()&&accessMode==='admin'&&!!actor&&supabaseAdminEmail===actor,()=>state.games,discard)
     }
-    if(k==="championship"&&milestones.canPractice()){
+    if(k==="championship"&&milestones.capability("titles")){
       const actor=supabaseAdminEmail
-      const valid=()=>root.open&&isAdminMode()&&accessMode==='admin'&&!!actor&&actor===supabaseAdminEmail&&milestones.canPractice()
+      const valid=()=>root.open&&isAdminMode()&&accessMode==='admin'&&!!actor&&actor===supabaseAdminEmail&&milestones.capability("titles")
       if(valid())return window.openTitleReview(b,valid)
       return
     }
-    if(k==="readBadges"&&milestones.canPractice()){
+    if(k==="readBadges"&&milestones.capability("badges")){
       const actor=supabaseAdminEmail
-      const active=()=>root.open&&accessMode==="admin"&&isAdminMode()&&supabaseAdminEmail===actor&&milestones.canPractice()
+      const active=()=>root.open&&accessMode==="admin"&&isAdminMode()&&supabaseAdminEmail===actor&&milestones.capability("badges")
       try{
         if(!document.getElementById("tcPreviewStyle"))await new Promise((resolve,reject)=>{
           const css=document.createElement("link")
           css.id="tcPreviewStyle";css.rel="stylesheet";css.href="case/preview.css"
           css.onload=resolve;css.onerror=()=>{css.remove();reject(Error())};document.head.append(css)
         })
-        const preview=await import("./case/read.js")
+        const preview=await import("./case/read.js?v=4a65dfb1fbd41760")
         if(active())preview.open(b,active,milestones.readBadges)
       }catch{if(active())b.textContent="Badges unavailable · Retry"}
       return
