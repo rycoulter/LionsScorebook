@@ -363,6 +363,10 @@ window.createScoreWorkspace=({root,dirty,back})=>{
 
       </article></div></div>
       <article id="sgStats"></article>
+      <article><h3>Milestone coverage</h3>
+      <p>Saved player lines count automatically. Confirm a complete list to mark unlisted players as absent. Otherwise their totals stay under review.</p>
+      <label><input type="checkbox" style="width:18px;height:18px" id="sgAllBat"> All Lions batters entered</label>
+      <label><input type="checkbox" style="width:18px;height:18px" id="sgAllPitch"> All Lions pitchers entered</label></article>
       <div class="sgBar"><div class="vStatus"><span id="sgNotice" role="status"></span><small id="sgLocal"></small></div>
       <button hidden id="sgCompare">Compare versions</button><button hidden id="sgArchive">View retained edits</button><button id="sgRetry">Retry game save</button><button id="sgReload">Reload draft</button>
       <button id="sgDiscard">Discard draft</button><button id="sgSave">Save Draft</button>
@@ -1219,7 +1223,7 @@ window.createScoreWorkspace=({root,dirty,back})=>{
         const key=keyFor(user,id),can=()=>trusted(user)&&valid();
         const line=remove?null:model.encode(data,id,home);
         const final=commit?{version:1,commitId:crypto.randomUUID(),updatedAt:new Date().toISOString(),
-          line,stats:structuredClone(stats),lineStatus:a.full?"confirmed":"partial"}:saved?.final;
+          line,coverage:{bat:q("#sgAllBat").checked,pitch:q("#sgAllPitch").checked},stats:structuredClone(stats),lineStatus:a.full?"confirmed":"partial"}:saved?.final;
         const result=await store(key,can,expected,remove?null:{base,line,stats,final,archives,pending:!commit,follow:commit?undefined:data.follow});
         const read=await store(key,can);
         if(!can())return;
@@ -1256,6 +1260,7 @@ window.createScoreWorkspace=({root,dirty,back})=>{
     line();renderStats();update();
     if(!stale)notice.textContent=queuedCompletedGameIds().includes(id)?manualSaveStatus(selected(id)):saved?"Restored record · "+new Date(saved.updated).toLocaleString():"No draft saved";
     host.oninput=({target:t})=>{
+      if(t.id==="sgAllBat"||t.id==="sgAllPitch")return;
       if(!trusted(user)||stale)return;
       if(t.id==="verifiedOuts"){
         (stats[sideKey].pitchCredit??={}).outs=t.value;update(true);return;

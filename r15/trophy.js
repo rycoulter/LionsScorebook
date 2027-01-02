@@ -7,7 +7,7 @@ window.LionsTrophy=(()=>{
    const rows=Object.keys(rules).slice(p?9:0,p?17:9).map(k=>{
     const m=v.medals?.[k]
     if(!Array.isArray(m?.items)||(m.total!==null&&!Number.isSafeInteger(m.total)))return ''
-    const levels=rules[k].filter(n=>m.total===null?m.items.some(i=>i.basis==='owner'&&i.tier===n):n*(k==='Innings'?3:1)<=m.total&&m.items.some(i=>i.tier===n))
+    const levels=rules[k].filter(n=>m.total===null?m.items.some(i=>['owner','automatic'].includes(i.basis)&&i.tier===n):n*(k==='Innings'?3:1)<=m.total&&m.items.some(i=>i.tier===n))
     if(!levels.length)return ''
     const n=levels.at(-1)
     return '<button type="button" data-art="'+k+'-'+n+'" data-steps="'+levels.join(' · ')+'"><img width="80" height="80" src="/club434/case/Badges/'+k+'-'+n+'.png" alt=""><span>'+n+' '+label(k)+'</span></button>'

@@ -820,6 +820,39 @@
   }
 
   let deskStamp=null
+  let awardTimer,awardRun=0
+  function awardNotice(client,pending){
+    let box=document.getElementById('careerUpdateStatus')
+    if(!box){
+      if(!pending)return
+      box=document.createElement('aside')
+      box.id='careerUpdateStatus'
+      box.setAttribute('role','status')
+      box.style.cssText='position:fixed;bottom:1rem;right:1rem;max-width:min(22rem,85vw);padding:12px;background:#03162d;color:white;border:1px solid #d6a151;z-index:9999'
+    }
+    const root=document.querySelector('dialog[open]:last-of-type')||document.body
+    root.append(box)
+    box.textContent=pending?'Game saved. Milestone update pending. ':'Milestones updated.'
+    if(!pending){setTimeout(()=>{if(!box.children.length)box.remove()},3000);return}
+    const retry=document.createElement('button')
+    retry.type='button'
+    retry.textContent='Retry milestones'
+    retry.onclick=()=>{retry.disabled=true;syncAwards(client)}
+    box.append(retry)
+    const close=document.createElement('button')
+    close.type='button';close.textContent='Dismiss';close.onclick=()=>box.remove();box.append(close)
+  }
+  function syncAwards(client){
+    const run=++awardRun
+    clearTimeout(awardTimer)
+    awardTimer=setTimeout(async()=>{
+      try{
+        const {data,error}=await client.functions.invoke('d10/staff',{body:{op:'sync'}})
+        if(error||data?.result?.synced!==true)throw Error()
+        if(run===awardRun)awardNotice(client,false)
+      }catch{if(run===awardRun)awardNotice(client,true)}
+    },250)
+  }
   const seen=new Map()
   async function saveOperations(games,deleted=[],snapshot=null,writeBracket=false){
     const client=getClient()
@@ -833,6 +866,7 @@
     if(rows.length!==batch.length)return {error:Error("Check the saved version before retrying.")}
     for(const x of rows)if(x.updated_at)seen.set(x.id,x.updated_at);else seen.delete(x.id)
     if(snapshot)deskStamp=data.state.updated_at
+    if(batch.length)syncAwards(client)
     return {data:rows,app:snapshot?data.state:null,bracket:writeBracket?snapshot.playoffBracket:null,error:null}
   }
 
@@ -1111,7 +1145,7 @@
     const same = row => row.is_final && row.status === "completed" &&
       seasonControl.canonical(row.game_data) === seasonControl.canonical(target);
     // A prior attempt may have committed even if its response was lost.
-    if (same(before) && before.updated_at && before.updated_at !== expected) return before;
+    if (same(before) && before.updated_at && before.updated_at !== expected) {syncAwards(client);return before;}
     if (!expected || before.updated_at !== expected || postponedGameBlocksIncoming(before.game_data, game))
       throw Error("Game version changed or unavailable. Review before retrying.");
     if (!authorized()) throw Error("Session or local game changed.");
@@ -1124,6 +1158,7 @@
     const after = await read();
     if (!same(after) || !after.updated_at || after.updated_at === expected || data[0].updated_at !== after.updated_at)
       throw Error("Game readback or revision mismatch. Review before retrying.");
+    syncAwards(client)
     return after;
   }
 

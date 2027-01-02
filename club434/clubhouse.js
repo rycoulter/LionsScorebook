@@ -230,7 +230,7 @@ const clubhouse = (() => {
           css.id="tcPreviewStyle";css.rel="stylesheet";css.href="case/preview.css"
           css.onload=resolve;css.onerror=()=>{css.remove();reject(Error())};document.head.append(css)
         })
-        const preview=await import("./case/read.js?v=4a65dfb1fbd41760")
+        const preview=await import("./case/read.js?v=47357e196ecc746c")
         if(active())preview.open(b,active,milestones.readBadges)
       }catch{if(active())b.textContent="Badges unavailable · Retry"}
       return
