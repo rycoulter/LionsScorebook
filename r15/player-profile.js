@@ -208,18 +208,15 @@ const playerProfile = (() => {
         // Both roster years use the same currently cleared public achievement record.
         const markup=cleared&&Object.keys(view.medals||{}).length?careerSection(member,"2027",view):"";
         if(markup!==last){
-          const section=host.querySelector(".ms"),opened=section?.querySelector("#cm-toggle")?.getAttribute("aria-expanded");
-          const caseOpen=section?.querySelector(".career-case")?.open;
+          const section=host.querySelector(".ms");
           const focused=section?.contains(document.activeElement)?document.activeElement.id:"";
           if(section?.querySelector("dialog[open]"))hero.querySelector("h1")?.focus({preventScroll:true});section?.remove();
           if(markup){
             (host.querySelector(".rp-coverage") || anchor).insertAdjacentHTML("afterend",markup);
             bindCareer(s=>host.querySelector(s));
-            const toggle=host.querySelector("#cm-toggle");
-            if(caseOpen&&host.querySelector(".career-case"))host.querySelector(".career-case").open=true;
-            if(opened && toggle.getAttribute("aria-expanded")!==opened)toggle.click();
+
           }
-          if(focused)(host.querySelector(".ms #"+focused)||host.querySelector("#cm-toggle")||hero.querySelector("h1"))?.focus({preventScroll:true});
+          if(focused)(host.querySelector(".ms #"+focused)||host.querySelector("#cm-caption")||hero.querySelector("h1"))?.focus({preventScroll:true});
           last=markup;
         }
         clearTimeout(expiry);
@@ -342,9 +339,6 @@ const playerProfile = (() => {
     if(!targets.length&&!history.length&&status==="ready"&&
        (view.targets.length||view.history.length))return "";
     const earned=Object.keys(view.medals||{}).length;
-    const summary=unknown?"No verified totals yet":pending?"Career totals are being updated":unavailable?"Career records unavailable":
-      targets.length?targets.map(x=>esc(x.summary)).join(" · "):
-      history.length?"History available · "+history.length+" verified":earned?earned+" career "+(earned===1?"achievement":"achievements"):"No current targets";
     const notice=unknown?"No verified career totals yet. Progress appears after regular-season results are confirmed.":
       pending?"Career totals are being updated. Check back after the latest result is confirmed.":
       unavailable?"Verified career records are unavailable for this profile.":
@@ -360,10 +354,8 @@ const playerProfile = (() => {
         <div class="split under"><span>${esc(x.remaining)}</span><span class="muted">${pct}%</span></div></div>`;
     }).join("");
     return `<section class="ms" aria-labelledby="cm-caption">
-      <h2><button type="button" id="cm-toggle" aria-expanded="${!!cards||!!earned}" aria-controls="cm-panel" aria-labelledby="cm-caption" aria-describedby="cm-sub">
-      <span><span id="cm-caption">Career Milestones</span><span id="cm-sub" data-summary="${summary}">${cards?"Regular season · Partial records since 2019":summary}</span></span>
-      <span class="chev" aria-hidden="true"></span></button></h2>
-      <div id="cm-panel" ${cards||earned?"":"hidden"}>
+      <h2 id="cm-caption" tabindex="-1">Career Milestones</h2>
+      <div id="cm-panel">
       ${notice?'<div class="msg">'+esc(notice)+'</div>':""}
       ${cards?'<div class="tracks">'+cards+'</div>':""}
       ${window.LionsTrophy?.markup(view)||""}
@@ -373,8 +365,7 @@ const playerProfile = (() => {
       ${history.map(x=>`<div class="record"><div><b>${esc(x.goal)}</b><small>${esc(x.opponent)}</small></div><time>${esc(x.date)}</time></div>`).join("")}</div></div></section>`;
   }
   function bindCareer(find){
-    const toggle=find("#cm-toggle"), sub=find("#cm-sub"), more=find("#cm-expand");
-    if(!toggle)return;
+    const more=find("#cm-expand");
     window.LionsTrophy?.bind(find("#cm-panel"));
     function bind(button,panel,update){
       button.addEventListener("click",()=>{
@@ -383,7 +374,6 @@ const playerProfile = (() => {
         update(!panel.hidden);
       });
     }
-    bind(toggle,find("#cm-panel"),open=>{sub.textContent=open?"Regular season · Partial records since 2019":sub.dataset.summary});
     if(more){
       const label=more.textContent;
       bind(more,find("#cm-more"),open=>{more.textContent=open?"Hide history −":label});

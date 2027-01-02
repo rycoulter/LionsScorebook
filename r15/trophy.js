@@ -20,7 +20,7 @@ window.LionsTrophy=(()=>{
    return rows?'<h3>'+(p?'Pitching':'Batting')+'</h3><div class="case-grid">'+rows+'</div>':''
   }).join('')
   if(!groups&&!cards)return ''
-  return '<details class="career-case"><summary>Trophy Case</summary>'+(cards?'<h3>Championships</h3><div class="cupGrid">'+cards+'</div>':'')+groups+'<dialog aria-labelledby="case-heading"><button type="button" class="dismiss">Close</button><img alt=""><h3 id="case-heading"></h3><p></p></dialog></details>'
+  return '<div class="career-case">'+(cards?'<h3>Championships</h3><div class="cupGrid">'+cards+'</div>':'')+groups+'<dialog aria-labelledby="case-heading"><button type="button" class="dismiss">Close</button><img alt=""><h3 id="case-heading"></h3><p></p></dialog></div>'
  }
  function bind(panel){
   const dlg=panel?.querySelector('.career-case dialog')

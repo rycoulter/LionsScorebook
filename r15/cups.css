@@ -1,1 +1,5 @@
 .career-case .cupGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;margin:12px 0 24px}.career-case .cupCard{display:flex;gap:12px;align-items:center;background:#03162d;border:1px solid #826334;border-radius:12px;padding:14px;color:#fff;font:700 16px/1.35 system-ui;text-align:left}.career-case .cupCard img{flex:none;width:64px;height:64px;object-fit:contain}.career-case .cupCard strong{display:block;font:800 23px/1.25 system-ui;color:#f5bc5f;margin-bottom:3px}
+.ms h2#cm-caption{margin:18px 20px 12px;color:white}
+.ms .career-case{margin:12px 0;border:0;padding:0;background:transparent}
+.ms .career-case>h3{color:#f5bc5f}
+@media(max-width:600px){.ms h2#cm-caption{margin:14px 12px 10px}}
