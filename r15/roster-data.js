@@ -1,5 +1,17 @@
+const lionsCareerRpc=Object.freeze({url:'https://oxtikmowvunvicgvvdqa.supabase.co/rest/v1/rpc/lions_career27',key:'sb_publishable_LGv3_bhJ1K2xpGQmP8Wktw_-etjR4O1'})
+window.LionsCareerAccess ??= Object.freeze({watch:false,badges:false,titles:false,listing:true,profiles:true})
 const seasonalReaders=(()=>{
- const config=()=>window.OakmontRosterConfig
+ const config=()=>window.LionsCareerAccess?.listing===true?{
+  targetYear:2027,client:{async rpc(name,{y}){
+   const api=typeof lionsBase==="string"?lionsBase:""
+   if(name!=='roster27_public'||y!==2027||location.origin!=='https://www.oakmontlions.com'||api!=='https://oxtikmowvunvicgvvdqa.supabase.co/functions/v1/'||!navigator.onLine||document.hidden)throw Error()
+   const r=await fetch(lionsCareerRpc.url,{method:'POST',body:JSON.stringify({y}),signal:AbortSignal.timeout(5000),redirect:'error',cache:'no-store',credentials:'omit',headers:{apikey:lionsCareerRpc.key,'Content-Type':'application/json'}})
+   if(!r.ok)throw Error()
+   const data=await r.json()
+   if(!Array.isArray(data)||data.some(p=>p.active!==true||typeof p.id!=='string'||!p.id||typeof p.name!=='string'||!p.name.trim()||!Array.isArray(p.pos))||new Set(data.map(p=>p.id)).size!==data.length)throw Error()
+   return {data}
+  }}
+ }:window.OakmontRosterConfig
  const managed=y=>!!config() && config().targetYear===Number(y)
  const map=p=>({id:p.id,name:p.name,number:p.no,positions:[...p.pos],active:p.active})
  let snapshot=null,serial=0
@@ -27,7 +39,7 @@ const seasonalReaders=(()=>{
 
 const rosterData = (() => {
   function members(season) {
-    if(window.launchRoster)return {current:season==='2026',players:season==='2026'?window.launchRoster:[]};
+    if(window.launchRoster&&!seasonalReaders.managed(season))return {current:season==='2026',players:season==='2026'?window.launchRoster:[]};
     const current = season === String(publicSeasonYear());
     if(seasonalReaders.managed(season))return {current:true,players:seasonalReaders.players(season)};
     const games = current ? [] : statsGamesForSeason(season);
@@ -63,6 +75,7 @@ const rosterData = (() => {
     return /^\d+$/.test(n)?n:"";
   }
   function attributes(player) {
+    if(player.positions?.includes('COACH'))return 'Coach';
     // Normalization may synthesize R, matching throws, or a lone UTL.
     const positions = normalizePositions(player.positions);
     const parts = [];

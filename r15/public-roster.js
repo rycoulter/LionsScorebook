@@ -9,7 +9,7 @@ const publicRoster = (() => {
   const number = rosterData.number;
   const option = (value,label,selected)=>`<option value="${esc(value)}" ${value===selected?"selected":""}>${esc(label)}</option>`;
   const select = (key,label,options)=>`<label>${label}<select data-rp="${key}" aria-label="${label}">${options}</select></label>`;
-  const yearSelect = season=>select("season","Season",[...new Set([...availableStatsSeasons(),...(seasonalReaders.managed(season)?[season]:[])])].map(y=>option(y,y,season)).join(""));
+  const yearSelect = season=>select("season","Season",[...new Set([...availableStatsSeasons(),...(seasonalReaders.managed("2027")?["2027"]:[])])].map(y=>option(y,y,season)).join(""));
   const group = (key,labels,value)=>`<div class="rp-segment" role="group" aria-label="${key}">${Object.entries(labels).map(([id,text])=>
     `<button data-set="${key}" value="${id}" aria-pressed="${value===id}">${text}</button>`).join("")}</div>`;
   const digits = player=>number(player) ? `<span class="rp-number" aria-hidden="true">${esc(number(player))}</span>` : "";
@@ -93,16 +93,16 @@ const publicRoster = (() => {
       <div><small>Oakmont Lions Baseball</small><h1 tabindex="-1">Roster</h1></div>
       <div class="rp-year">${season}<small>${activeYear?"Season roster":"Recorded participants"}</small></div>
     </header>
-    <p class="rp-coverage" role="status">${state.games.some(g=>g.scorebook26)?'2026 Scorebook · Recorded appearances only.':'2026 player stats are awaiting verification.'} A dash indicates an unavailable value.</p>
+    <p class="rp-coverage" role="status">${season==='2027'?'2027 · Players and coaches.':state.games.some(g=>g.scorebook26)?'2026 Scorebook · Recorded appearances only.':'2026 player stats are awaiting verification.'} A dash indicates an unavailable value.</p>
     <div class="rp-tools">
       ${yearSelect(season)}
       <label class="rp-search">Search<input type="search" aria-label="Search by name or jersey number" placeholder="Name or jersey number" value="${esc(ui.search)}"></label>
-      ${activeYear?select("membership","Roster",Object.entries({active:"Active Players",inactive:"Inactive Players",all:"All Players"}).map(([v,l])=>option(v,l,ui.membership)).join("")):""}
+      ${activeYear?select("membership","Roster",Object.entries(season==="2027"?{active:"Active roster",inactive:"Inactive",all:"All members"}:{active:"Active Players",inactive:"Inactive Players",all:"All Players"}).map(([v,l])=>option(v,l,ui.membership)).join("")):""}
       ${select("sort","Sort by",option("number","Jersey number",ui.sort)+option("name","Last name",ui.sort))}
       ${group("mode",{hitting:"Batting",pitching:"Pitching"},ui.mode)}
       ${group("layout",{grid:"Grid",list:"List"},layout())}
     </div>
-    <div class="rp-count"><strong role="status"></strong><span class="${activeYear?"rp-instruction":""}">${activeYear?"Select a player to view their profile":"Recorded participants only · Current numbers and positions"}</span></div>
+    <div class="rp-count"><strong role="status"></strong><span class="${activeYear?"rp-instruction":""}">${activeYear?"Select a name to view the profile":"Recorded participants only · Current numbers and positions"}</span></div>
     <div class="rp-cards"></div>`;
     const cards=host.querySelector(".rp-cards");
     function refresh(){
@@ -111,7 +111,8 @@ const publicRoster = (() => {
         (!activeYear || ui.membership==="all" || active===(ui.membership==="active")) &&
         (!query || player.name.toLowerCase().includes(query) || number(player).toLowerCase().includes(query)))
         .sort((a,b)=>rosterData.compare(a.player,b.player,ui.sort));
-      host.querySelector("[role=status]").textContent=filtered.length+" player"+(filtered.length===1?"":"s");
+      const coaches=filtered.filter(r=>r.player.positions?.includes("COACH")).length;
+      host.querySelector("[role=status]").textContent=season==="2027"?[(filtered.length-coaches)+" player"+(filtered.length-coaches===1?"":"s"),coaches+" coach"+(coaches===1?"":"es")].join(" · "):filtered.length+" player"+(filtered.length===1?"":"s");
       cards.dataset.layout=layout();
       host.querySelectorAll("[data-set]").forEach(button=>{
         const key=button.dataset.set;
@@ -159,7 +160,7 @@ const publicRoster = (() => {
     if(!active)root.replaceChildren();
     if(!active || currentView!=="roster")return;
     const params=new URLSearchParams(location.search);
-    const season=params.get("season") || (window.launchRoster?"2026":String(publicSeasonYear()));
+    const season=params.get("season") || (seasonalReaders.managed(2027)&&!params.get("player")?"2027":window.launchRoster?"2026":String(publicSeasonYear()));
     const id=params.get("player");
     const scope=normalizeStatsGameTypeFilter(params.get("scope"));
     const mode=params.get("mode")==="pitching"?"pitching":"hitting";
@@ -169,13 +170,23 @@ const publicRoster = (() => {
     if(!Array.isArray(window.launchRoster)||!window.launchRoster.length){
       host.textContent='Roster unavailable.';return
     }
-    if(season!=='2026'){
+    const managed=season==='2027'&&seasonalReaders.managed(season)
+    if(managed){
+      host.textContent='Checking the published roster…'
+      if(!await seasonalReaders.load(season)||!host.isConnected||currentView!=='roster'||isAdminMode())return
+      if(!seasonalReaders.players(season).length){
+        host.innerHTML='<p role="status">2027 roster unavailable.</p><button>View 2026 roster</button>'
+        host.querySelector('button').onclick=()=>navigate(urlFor('2026'))
+        return
+      }
+    }
+    if(!managed&&season!=='2026'){
       host.innerHTML='<p role="status">No published roster for this season.</p><button data-prior>View 2026 roster</button>'
       host.querySelector('[data-prior]').onclick=()=>navigate(urlFor('2026'))
       return
     }
-    const player=id && window.launchRoster.find(p=>p.id===id&&p.active===true);
-    if((id && !player) || (!availableStatsSeasons().includes(season))){
+    const player=id && (managed?seasonalReaders.players(season):window.launchRoster).find(p=>p.id===id&&p.active===true);
+    if((id && !player) || (!managed&&!availableStatsSeasons().includes(season))){
       host.innerHTML='<button>← Back to Roster</button><p role="status">'+(publicHistoryStatus==="loading"?"Loading player records…":"No matching player or season is available.")+'</p>';
       host.querySelector("button").onclick=()=>navigate(urlFor(String(publicSeasonYear())));
     } else if(player){
@@ -195,5 +206,16 @@ const publicRoster = (() => {
   window.addEventListener('oakmont-roster-commit',recheck);
   window.addEventListener('focus',recheck);
   window.addEventListener('pageshow',recheck);
+  window.addEventListener('offline',recheck);
+  window.addEventListener('online',recheck);
+  document.addEventListener('visibilitychange',recheck);
+  window.addEventListener('pagehide',()=>{if(current?.season==='2027'){seasonalReaders.clear();root.replaceChildren()}})
+  let checking=false
+  setInterval(async()=>{
+    if(checking||document.hidden||currentView!=='roster'||current?.season!=='2027'||!seasonalReaders.managed('2027'))return
+    const active=current,prior=JSON.stringify(seasonalReaders.players('2027'))
+    checking=true
+    try{if(await seasonalReaders.load('2027')&&active===current&&JSON.stringify(seasonalReaders.players('2027'))!==prior)recheck()}finally{checking=false}
+  },30000)
   return {mount,open,restore,back,queueReturn,restorePosition,rememberStats:(id,button,filters)=>remember("stats",id,button,filters),leave(){seasonalReaders.clear();current=null;root.replaceChildren();}};
 })();

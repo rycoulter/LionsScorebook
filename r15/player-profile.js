@@ -64,20 +64,20 @@ const playerProfile = (() => {
   let stopProfile=()=>{};
   function connectProfile(host,player,season){
     stopProfile();
-    const api=window.ScorebookSupabase;
-    if(location.origin!=="https://disabled.invalid"||!location.pathname.startsWith("/jan15-isolated/")||
-      api?.environment!=="qa"||api.url!=="https://unconfigured.invalid"||
-      !api.publishableKey||season!=="2027"||!seasonalReaders.managed(season)||player.active!==true)return;
+    const api=typeof lionsBase==="string"?lionsBase:"";
+    if(window.LionsCareerAccess?.profiles!==true||location.origin!=="https://www.oakmontlions.com"||
+      api!=="https://oxtikmowvunvicgvvdqa.supabase.co/functions/v1/"||
+      season!=="2027"||!seasonalReaders.managed(season)||player.active!==true)return;
     const anchor=host.querySelector(".rp-content"), hero=host.querySelector(".rp-player");
     let stale=false, serial=0, last="", timer, request, expiry;
-    const current=()=>!stale&&anchor.isConnected&&host.contains(anchor)&&hero.dataset.id===String(player.id)&&
+    const current=()=>window.LionsCareerAccess?.profiles===true&&!stale&&anchor.isConnected&&host.contains(anchor)&&hero.dataset.id===String(player.id)&&
       !document.hidden&&currentView==="roster"&&!isAdminMode()&&seasonalReaders.players(season).some(p=>p.id===player.id&&p.active===true);
     function hide(){
       clearTimeout(timer);clearTimeout(expiry);request?.abort();serial++;
       if(host.contains(anchor)){
         const section=host.querySelector(".ms");
         const restore=section?.contains(document.activeElement);
-        section?.remove();
+        if(section?.querySelector("dialog[open]"))hero.querySelector("h1")?.focus({preventScroll:true});section?.remove();
         if(restore&&hero.isConnected)hero.querySelector("h1")?.focus({preventScroll:true});
       }
       last="";
@@ -89,9 +89,9 @@ const playerProfile = (() => {
       const controller=request=new AbortController(),n=++serial;
       const timeout=setTimeout(()=>controller.abort(),5000);
       try{
-        const response=await fetch(api.url+"/rest/v1/rpc/career27_profile",{
+        const response=await fetch(lionsCareerRpc.url,{
           method:"POST",credentials:"omit",cache:"no-store",redirect:"error",signal:controller.signal,
-          headers:{apikey:api.publishableKey,"Content-Type":"application/json"},
+          headers:{apikey:lionsCareerRpc.key,"Content-Type":"application/json"},
           body:JSON.stringify({y:2027,player_key:player.id})
         });
         if(!response.ok)throw Error();
@@ -101,12 +101,14 @@ const playerProfile = (() => {
         const markup=cleared?careerSection(player,season,view):"";
         if(markup!==last){
           const section=host.querySelector(".ms"),opened=section?.querySelector("#cm-toggle")?.getAttribute("aria-expanded");
+          const caseOpen=section?.querySelector(".career-case")?.open;
           const focused=section?.contains(document.activeElement)?document.activeElement.id:"";
-          section?.remove();
+          if(section?.querySelector("dialog[open]"))hero.querySelector("h1")?.focus({preventScroll:true});section?.remove();
           if(markup){
-            anchor.insertAdjacentHTML("beforebegin",markup);
+            (host.querySelector(".rp-coverage") || anchor).insertAdjacentHTML("afterend",markup);
             bindCareer(s=>host.querySelector(s));
             const toggle=host.querySelector("#cm-toggle");
+            if(caseOpen&&host.querySelector(".career-case"))host.querySelector(".career-case").open=true;
             if(opened && toggle.getAttribute("aria-expanded")!==opened)toggle.click();
           }
           if(focused)(host.querySelector(".ms #"+focused)||host.querySelector("#cm-toggle")||hero.querySelector("h1"))?.focus({preventScroll:true});
@@ -231,12 +233,14 @@ const playerProfile = (() => {
     const pending=status==="pending", unavailable=status==="unavailable", unknown=status==="unknown";
     if(!targets.length&&!history.length&&status==="ready"&&
        (view.targets.length||view.history.length))return "";
+    const earned=Object.keys(view.medals||{}).length;
     const summary=unknown?"No verified totals yet":pending?"Career totals are being updated":unavailable?"Career records unavailable":
       targets.length?targets.map(x=>esc(x.summary)).join(" · "):
-      history.length?"History available · "+history.length+" verified":"No current targets";
+      history.length?"History available · "+history.length+" verified":earned?earned+" career "+(earned===1?"achievement":"achievements"):"No current targets";
     const notice=unknown?"No verified career totals yet. Progress appears after regular-season results are confirmed.":
       pending?"Career totals are being updated. Check back after the latest result is confirmed.":
       unavailable?"Verified career records are unavailable for this profile.":
+      !targets.length&&!history.length&&earned?"Verified regular-season milestones through 2026.":
       !targets.length&&!history.length?"No current targets within reach. Progress appears at 75% of the next career mark.":
       view.notice==="Updated after a scoring correction."?view.notice:
       view.notice==="Some career totals are incomplete. Only verified categories are shown."?view.notice:"";
@@ -248,12 +252,13 @@ const playerProfile = (() => {
         <div class="split under"><span>${esc(x.remaining)}</span><span class="muted">${pct}%</span></div></div>`;
     }).join("");
     return `<section class="ms" aria-labelledby="cm-caption">
-      <h2><button type="button" id="cm-toggle" aria-expanded="${!!cards}" aria-controls="cm-panel" aria-labelledby="cm-caption" aria-describedby="cm-sub">
-      <span><span id="cm-caption">Career Milestones</span><span id="cm-sub" data-summary="${summary}">${cards?"Regular season · All years":summary}</span></span>
+      <h2><button type="button" id="cm-toggle" aria-expanded="${!!cards||!!earned}" aria-controls="cm-panel" aria-labelledby="cm-caption" aria-describedby="cm-sub">
+      <span><span id="cm-caption">Career Milestones</span><span id="cm-sub" data-summary="${summary}">${cards?"Regular season · Partial records since 2019":summary}</span></span>
       <span class="chev" aria-hidden="true"></span></button></h2>
-      <div id="cm-panel" ${cards?"":"hidden"}>
+      <div id="cm-panel" ${cards||earned?"":"hidden"}>
       ${notice?'<div class="msg">'+esc(notice)+'</div>':""}
       ${cards?'<div class="tracks">'+cards+'</div>':""}
+      ${window.LionsTrophy?.markup(view)||""}
       <div class="msfoot"><div class="note">Records begin in 2019 (partial). Pitching starts in 2020. Season filters don’t affect career totals.</div>
       ${history.length?'<button type="button" id="cm-expand" aria-expanded="false" aria-controls="cm-more">History ('+history.length+') +</button>':""}</div>
       <div id="cm-more" class="history" hidden><h3>Verified milestones</h3>
@@ -262,6 +267,7 @@ const playerProfile = (() => {
   function bindCareer(find){
     const toggle=find("#cm-toggle"), sub=find("#cm-sub"), more=find("#cm-expand");
     if(!toggle)return;
+    window.LionsTrophy?.bind(find("#cm-panel"));
     function bind(button,panel,update){
       button.addEventListener("click",()=>{
         panel.hidden=!panel.hidden;
@@ -269,7 +275,7 @@ const playerProfile = (() => {
         update(!panel.hidden);
       });
     }
-    bind(toggle,find("#cm-panel"),open=>{sub.textContent=open?"Regular season · All years":sub.dataset.summary});
+    bind(toggle,find("#cm-panel"),open=>{sub.textContent=open?"Regular season · Partial records since 2019":sub.dataset.summary});
     if(more){
       const label=more.textContent;
       bind(more,find("#cm-more"),open=>{more.textContent=open?"Hide history −":label});
@@ -302,7 +308,6 @@ const playerProfile = (() => {
         ${digits(player)}<div><h1 tabindex="-1">${num?`<span class="rp-sr">#${esc(num)} </span>`:""}${last?`<span>${esc(first)} </span>`:""}${esc(last||first)}</h1>
         ${attrs?`<small>${esc(attrs)}</small>`:""}${historical?'<small>Current roster details</small>':""}</div></header>
       ${headline || banner("Season",'<p role="status">No recorded performance in this selection.</p>')}
-      ${careerSection(player,season,publicProgress)}
       <div class="rp-content">
         <section class="rp-paper rp-season"><div class="rp-heading"><h2>Season Performance</h2>
         ${hasBat||arms?'<button data-all aria-expanded="false">View all stats</button>':""}</div>
@@ -312,6 +317,7 @@ const playerProfile = (() => {
         <section class="rp-paper"><h2>Recent Performances</h2><div class="rp-recent">${recent(games)}</div></section>
         ${logPanel("log","Game Log")}${logPanel("career","Career History")}
       </div><p class="rp-coverage">History covers loaded games in the selected scope. A dash indicates an unavailable value.</p>
+      ${careerSection(player,season,publicProgress)}
       <dialog class="rp-modal" aria-labelledby="rp-modal-title"><div class="rp-heading"><h2 id="rp-modal-title"></h2><button data-close>Close</button></div><div class="rp-dialog-data"></div></dialog>`;
     if(Array.isArray(window.launchRoster)&&season==='2026'&&state.games.some(g=>g.publicDetailsHeld)){
       const hero=host.querySelector('.rp-hero')

@@ -1,0 +1,9 @@
+.career-case{border-top:1px solid #8794a6;margin-top:1rem;padding:14px;background:#03162d;color:#fff;border-radius:8px}
+.career-case summary,.career-case button{cursor:pointer;min-height:44px;font:700 16px/1.4 system-ui}
+.career-case summary{line-height:44px;color:#f3bd61}.career-case h3{color:#fff;margin:16px 0 8px;font:700 16px system-ui}
+.career-case .case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(122px,100%),1fr));gap:8px}
+.career-case button{display:grid;justify-items:center;align-items:center;padding:10px;color:white;background:#102942;border:1px solid #37526a;border-radius:6px;width:100%;overflow-wrap:anywhere}
+.career-case :focus-visible{outline:3px solid #ffd285}.career-case img{max-width:100%;object-fit:contain}
+.career-case .champ{display:flex;align-items:center;gap:1rem;margin:18px 0 4px}
+.career-case dialog{width:min(90vw,420px);padding:18px;background:#03162d;color:white;text-align:center;border:1px solid #d6a151}
+.career-case dialog::backdrop{background:#021020bd}.career-case dialog img{width:100%;max-height:46vh}
