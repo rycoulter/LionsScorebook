@@ -19,185 +19,95 @@ window.openTitleReview=async function(trigger,session){
   if(!result)throw Error()
   return result
  }
- async function fresh(){
-  const data=await requestTitle({action:'status'})
-  last=Date.now()
-  const same=!baseline||baseline.revision===data.revision&&baseline.sourceVersion===data.sourceVersion
-  if(!baseline)baseline=data
-  return data.writing&&same
+ const dlg=document.createElement('dialog')
+ dlg.id='tcVerify';dlg.className='cupDesk';dlg.setAttribute('aria-labelledby','cupHeading')
+ document.body.append(dlg)
+ const q=k=>dlg.querySelector('#'+k),esc=escapeTitle
+ let snapshot,selected,editing,op,busy=false,timer
+ function close(){if(dlg.open)dlg.close();dlg.remove();clearInterval(timer);window.removeEventListener('pagehide',close);window.removeEventListener('offline',close);trigger?.focus()}
+ removePrivate=close
+ dlg.innerHTML='<header><h2 id="cupHeading">Championships</h2><button id="leaveTitle">Close</button></header><div id="cupBody"></div>'
+ dlg.onclose=()=>{if(dlg.isConnected)close()}
+ q('leaveTitle').onclick=close
+ const body=q('cupBody')
+ const show=html=>{body.innerHTML=html;body.scrollTop=0;body.querySelector('h3')?.focus()}
+ const award=g=>esc(g.yr)+' NABA '+esc(g.division)+' Champion'
+ const cup='<img width="54" height="54" alt="" src="case/NABA-AA-Champion.png">'
+ const label=p=>esc(p.name)+' · '+(p.number?'#'+esc(p.number)+' · ':'')+(p.current?'Current':'Former')
+ const item=p=>label(p)+(snapshot.people.filter(x=>x.name===p.name).length>1?' · ID '+esc(p.id.slice(-8)):'')
+ const buttons=(name,button)=>'<div class="cupActions"><button id="back">Back</button><button class="gold" id="'+name+'">'+button+'</button></div>'
+ const visible=(p,shared)=>shared&&p.listed&&snapshot.showing?'Public profile':'Private'
+ const nameList=(arr,shared)=>arr.map(p=>'<li>'+item(p)+'<small>'+visible(p,shared)+'</small></li>').join('')
+ function home(note=''){
+  editing=null;op=null
+  show('<h3 tabindex="-1">Team honors</h3><p role="status">'+esc(note)+'</p><button class="gold" id="add">Award championship</button>'+
+  (snapshot.groups.length?snapshot.groups.map((g,i)=>'<article>'+cup+'<div><b>'+award(g)+'</b><p>'+g.recipients.length+' awarded · '+(g.shared?'Profile sharing selected':'Private')+'</p></div><button data-edit="'+i+'">Manage</button></article>').join(''):'<p>No manual championships assigned yet.</p>'))
+  q('add').onclick=()=>edit(null)
+  for(const b of body.querySelectorAll('[data-edit]'))b.onclick=()=>edit(snapshot.groups[b.dataset.edit])
  }
- try{if(!await fresh())throw Error()}catch{
-  if(session()&&trigger?.isConnected){
-   const n=document.createElement('p');n.setAttribute('role','status');n.textContent='Championship verification requires fresh staff access. Sign in again if your five-minute window has expired.'
-   trigger.after(n);setTimeout(()=>n.remove(),6000)
+ function edit(g){
+  editing=g
+  selected=new Set(g?.recipients.map(p=>p.id))
+  show('<h3 tabindex="-1">'+(g?'Manage championship':'New championship')+'</h3><div class="cupPair"><label>Season<input type="number" min="1900" max="2027" placeholder="Year" id="yr"></label><label>Division<select id="division"><option value="">Select division</option><option value="A">NABA A</option><option value="AA">NABA AA</option></select></label></div><div id="pick"><label>Recipients<input id="find" type="search" placeholder="Find a current or former player"></label><p id="count"></p><div id="names"></div><label class="tick"><input type="checkbox" id="share">Show on eligible public profiles</label><p>Players without an approved profile stay private. Review visibility before saving.</p></div><p role="status" id="error"></p>'+buttons('review','Review changes')+(g?'<button class="danger" id="revoke">Revoke entire championship</button>':''))
+  q('yr').value=g?.yr||'';q('division').value=g?.division||''
+  const valid=()=>q('yr').valueAsNumber>=1900&&q('yr').valueAsNumber<=2027&&q('yr').validity.valid&&!!q('division').value
+  function list(){
+   q('pick').hidden=!valid()
+   const people=snapshot.people.filter(p=>(p.name+' '+p.number).toLowerCase().includes(q('find').value.trim().toLowerCase()))
+   q('names').innerHTML=people.map((p,i)=>'<label class="tick"><input type="checkbox" data-index="'+i+'" '+(selected.has(p.id)?'checked':'')+'>'+item(p)+'</label>').join('')||'No players found'
+   function count(){q('count').textContent=selected.size+' selected'}
+   count()
+   q('names').onchange=e=>{const id=people[e.target.dataset.index].id;if(e.target.checked)selected.add(id);else selected.delete(id);count()}
   }
-  return
- }
- if(!active()||document.querySelector('#tcVerify'))return
-
- const el=document.createElement('dialog'),valid=()=>active()&&(!baseline||Date.now()<Date.parse(baseline.expires))
- el.className='tc';el.setAttribute("aria-labelledby","titleHeading");el.id='tcVerify'
- const q=s=>el.querySelector(s),esc=escapeTitle
- let key=null
- let pending=false,seq=0,review
- el.innerHTML=`<header><h2 id="titleHeading">Verify championship</h2><button id="leaveTitle">Close</button></header>
- <div class="tcBody"><p>Private Clubhouse · Verified records only</p>
- <details open id="awardHistory"><summary>Championship history</summary>
- <ul id="cups"  aria-label="Verified championships"></ul></details><label>Season <select id="champYear"><option value="">Select season</option>`+Array.from({length:9},(_,i)=>'<option>'+(2027-i)+'</option>').join('')+`</select></label>
- <label>Division <select id="champDivision"><option value="">Select division</option><option value="NABA-AA">NABA AA</option></select></label>
- <button id="proofLookup" class="gold">Review season</button><section id="recipients"></section><p role="status"></p></div>`
- document.body.append(el);el.showModal()
- const status=t=>q('[role=status]').textContent=t
- function close(){if(!el.open)return;clearInterval(timer);seq++;for(const k of ['offline','pagehide','focus'])window.removeEventListener(k,k==='focus'?check:close);el.close();el.remove();trigger?.focus({preventScroll:true})}
- let checking=false;const check=async()=>{if(checking||pending||!el.open)return;checking=true;try{if(!valid()||(!await fresh()&&!pending))close()}catch{close()}finally{checking=false}};const timer=setInterval(()=>{if(!valid())close();else if(Date.now()-last>30000)void check()},1000)
- window.addEventListener('offline',close);window.addEventListener('pagehide',close);window.addEventListener('focus',check)
- removePrivate=close; q('#leaveTitle').onclick=close
- el.oncancel=e=>{e.preventDefault();close()}
- function reset(){seq++;review=null;q('#recipients').replaceChildren();status('')}
- for(const n of el.querySelectorAll('select'))n.onchange=reset
- const request=async c=>{if(!valid())throw Error();const v=await requestTitle(c);if(!valid()||!el.open)throw Error();return v}
- const saved=()=>localStorage.getItem(key)
- let busy=false
- const reconcile=async()=>{
-  if(busy)return false
-  busy=true
-  const form=el.querySelectorAll('select,#proofLookup')
-  const block=v=>form.forEach(x=>x.disabled=v)
-  block(true);const region=q('#recipients')
-  const again=()=>{
-   block(true);status('Unable to check all saves. Please check again before editing.')
-   region.innerHTML='<button id="retryCheck">Check again</button>'
-   q('#retryCheck').onclick=()=>reconcile()
+  list();q('find').oninput=q('yr').oninput=q('division').onchange=list
+  q('back').onclick=()=>home()
+  q('review').onclick=()=>{
+   const yr=q('yr').valueAsNumber,division=q('division').value
+   if(!valid()||!selected.size){q('error').textContent='Choose a year, division and at least one player.';return}
+   if(snapshot.groups.some(x=>x.id!==g?.id&&x.yr===yr&&x.division===division)){q('error').textContent='This title exists. Use Manage to change its recipients.';return}
+   const recipients=snapshot.people.filter(p=>selected.has(p.id))
+   review({yr,division,id:g?.id||crypto.randomUUID(),recipients,shared:q('share').checked})
   }
-  try{
-   const {operations,scope}=await request({action:'discover'})
-   if(typeof scope!=='string'||!/^[0-9a-f]{64}$/.test(scope))throw Error()
-   const scoped='tc.unresolved.v2.'+scope
-   if(key&&key!==scoped){close();return false}
-   key=scoped
-   // Never look up an unscoped identifier. Only reconcile it through authenticated discovery.
-   const legacy='tc.unresolved.v1'
-   const ids=[...new Set([...operations.map(x=>x.id),saved()].filter(Boolean))]
-   if(!ids.length){block(false);return true}
-   const id=ids[0]
-   const r=await request({action:'lookup',id})
-   if(r.id!==id||!['waiting','unknown','saved','cancelled'].includes(r.state))throw Error()
-   reset();block(true)
-   const open=['waiting','unknown'].includes(r.state)
-   const outcome={saved:'Saved',cancelled:'Cancelled. No award was saved.',waiting:'Waiting for confirmation',unknown:'Delivery unconfirmed'}
-   const labels={confirm:'Championship awards',revoke:'Participation correction',withdraw:'Title withdrawal'}
-   status((labels[r.action]||'Previous save')+(r.year?' · '+r.year:'')+' · '+outcome[r.state])
-   region.innerHTML='<button id="resolveTitle" class="gold">'+(open?'Cancel pending save':'Reviewed · Continue')+'</button>'
-   if(open)region.insertAdjacentHTML('beforeend','<p>Cancellation stops a delayed request. If already saved, the award will remain.</p><button id="retryCheck">Check again</button>')
-   if(open)q('#retryCheck').onclick=()=>reconcile()
-   q('#resolveTitle').onclick=async e=>{
-    if(busy)return
-    e.target.disabled=true
-    try{
-     const reply=await request({action:open?'cancel':'acknowledge',id})
-     if(reply.id!==id||!['saved','cancelled'].includes(reply.state))throw Error()
-     if(!open){
-      if(!reply.acknowledged)throw Error()
-      if(saved()===id)localStorage.removeItem(key)
-      if(operations.some(x=>x.id===id)&&localStorage.getItem(legacy)===id)localStorage.removeItem(legacy)
-      reset()
-     }
-     if(await reconcile())status('All prior saves checked. Select a season to review current evidence.')
-    }catch{if(el.open)again()}
-   }
-   return false
-  }catch{if(el.open)again();return false}finally{busy=false}
+  if(g)q('revoke').onclick=()=>review(g,true)
  }
-
-
- q('#proofLookup').onclick=async()=>{
-  if(pending)return
-  reset();const n=seq
-  const year=Number(q('#champYear').value),division=q('#champDivision').value
-  if(!year||!division)return status('Choose a season and division.')
-  if(!await reconcile()||n!==seq)return
-  try{
-   const data=await request({action:'review',year,division})
-   if(seq!==n)return
-   const {ref,sheet,token,revision,sourceVersion,players}=data;if(baseline.revision!==revision||baseline.sourceVersion!==sourceVersion){q('#cups').replaceChildren();baseline={revision,sourceVersion,expires:baseline.expires}}
-   last=Date.now()
-   if(!players.length)return status('No verified eligible participants.')
-   const section=q('#recipients')
-   const earned=players.filter(p=>p.earned||p.held)
-   section.innerHTML='<h3>'+year+' · NABA AA</h3><p>Use private reference codes only. Keep records with management. Verify participation separately for each player.</p><label>Official result reference<input id="resultRef" maxlength="80" value="'+esc(ref||'')+'" '+(earned.length?'readonly':'')+'></label><label>Participation reference<input id="sheetRef" maxlength="80" value="'+esc(sheet||'')+'" '+(earned.length?'readonly':'')+'></label><p>Window closes at '+esc(new Date(baseline.expires).toLocaleTimeString())+'</p>'+
-    '<label>Action<select id="mode"><option value="confirm">Assign championships</option>'+
-    (earned.length?'<option value="revoke">Correct participation</option><option value="withdraw">Withdraw team title</option>':'')+'</select></label>'+
-    '<div id="choices"></div><div id="confirmTitle"></div>'
-   const mode=q('#mode'),choices=q('#choices')
-   const draw=()=>{
-    q('#confirmTitle').replaceChildren();status('')
-    const action=mode.value
-    if(data.recheck&&action==='confirm'){choices.textContent='A correction requires fresh evidence before another assignment.';return}
-    const add=action==='confirm',all=action==='withdraw'
-    const available=add?players.filter(p=>p.eligible===true&&!p.earned):earned
-    if(!available.length){choices.textContent='All verified participants have this title.';return}
-    choices.innerHTML=(all?'<p>This affects every recipient listed below.</p>':'')+
-     (add?'<button type="button" id="pickAll">Select all eligible</button> <button type="button" id="pickNone">Clear</button>':'')+'<fieldset><legend>'+(all?'Title recipients':add?'Verify identities and participation':'Remove from this championship')+'</legend>'+
-     available.map((p,i)=>'<label>'+(all?'':'<input type="checkbox" data-person="'+i+'"> ')+esc(p.name)+(p.held?' (held)':'')+'</label>').join('')+'</fieldset>'+
-     ('<label>Reason for this change<input type="text" id="why" maxlength="240"></label>')+
-     '<p id="recipientCount" aria-live="polite"></p><button id="reviewTitle">Review '+(add?'awards':all?'withdrawal':'correction')+'</button>'
-    const count=()=>{q('#recipientCount').textContent=all?available.length+' affected':choices.querySelectorAll('[data-person]:checked').length+' of '+available.length+' selected'}
-    count()
-    q('#resultRef').oninput=q('#sheetRef').oninput=choices.oninput=()=>{count();q('#confirmTitle').replaceChildren()}
-    if(add)for(const id of ['pickAll','pickNone'])q('#'+id).onclick=()=>{
-     q('#confirmTitle').replaceChildren()
-     for(const x of choices.querySelectorAll('[data-person]'))x.checked=id==='pickAll';count()
-    }
-    q('#reviewTitle').onclick=()=>{
-     const affected=available.filter((p,i)=>all||q('[data-person="'+i+'"]').checked)
-     const reason=q('#why').value.trim(),ref=q('#resultRef').value.trim(),sheet=q('#sheetRef').value.trim()
-     if(ref===sheet||![ref,sheet].every(x=>/^[A-Za-z0-9-]{3,80}$/.test(x)))return status('Enter two different private reference codes using letters, numbers or hyphens.')
-     if(!affected.length)return status('Select at least one recipient.')
-     if(reason.length<3)return status('Enter a reason for the change.')
-     const people=affected.map(p=>add?{id:p.id,identity:true,participated:true}:{id:p.id,remove:true})
-     q('#confirmTitle').innerHTML='<h3>'+(add?'Award':all?'Withdraw':'Remove')+' '+year+' NABA AA · '+affected.map(p=>esc(p.name)).join(', ')+'</h3>'+
-     '<p>'+esc(ref)+' · '+esc(sheet)+' · '+esc(reason)+'</p>'+'<label><input id="attestTitle" type="checkbox"> '+(add?'I verified the official championship result, each identity and participation against both records.':'I verified the affected recipients and the reason for this correction.')+'</label><button class="gold" id="awardTitle" disabled>Save '+(add?'awards':'correction')+'</button>'
-
-    const save=q('#awardTitle')
-    q('#attestTitle').onchange=e=>save.disabled=!e.target.checked
-    save.onclick=async()=>{
-     if(seq!==n||pending||!q('#attestTitle').checked)return
-     pending=true;save.disabled=true;status("Checking and saving…")
-     const id=crypto.randomUUID()
-     for(const c of el.querySelectorAll('select, input, #reviewTitle, #pickAll, #pickNone'))c.disabled=true
-     try{
-      localStorage.setItem(key,id)
-      const intent={id,action,year,division,confirmed:true,people,reason,ref,sheet,...(add?{official:true}:{correction:true}),revision,sourceVersion}
-      const prep=await request({action:'prepare',intent})
-      if(prep.id!==id||prep.state!=='waiting')throw Error()
-      const r=await request(intent)
-      if(r.receipt!==id)throw Error()
-      const ack=await request({action:'acknowledge',id})
-      if(!ack.acknowledged||ack.state!=='saved')throw Error()
-      el.dataset.done='yes';baseline=null;if(saved()===id)localStorage.removeItem(key);reset();q('#cups').replaceChildren();status('Saved · '+year+' NABA AA. Reopen to review.')
-      q('#proofLookup').textContent='Done';q('#proofLookup').onclick=()=>{close()}
-     }catch(e){
-      if(!el.open)return
-      reset();status('Save unconfirmed. Reopen to check before retrying.')
-      for(const c of el.querySelectorAll('select,#proofLookup'))c.disabled=true
-      q('#recipients').innerHTML='<button id="retryCheck">Check save</button>'
-      q('#retryCheck').onclick=()=>reconcile()
-     }finally{pending=false}
-    }
-    q('#attestTitle').focus()
-    }
-   }
-   mode.onchange=draw;draw()
-  }catch{if(el.open&&n===seq){q('#cups').replaceChildren();status('No current verified evidence available.')}}
+ function review(next,revoke=false){
+  const removed=editing?.recipients.filter(p=>revoke||!next.recipients.some(x=>x.id===p.id))||[]
+  const recipients=revoke?[]:next.recipients
+  const onlyRemove=!revoke&&removed.length&&award(editing)===award(next)&&next.shared===editing.shared&&recipients.every(p=>editing.recipients.some(r=>p.id===r.id&&p.listed===r.listed))
+  const cmd={action:revoke?'revoke':'save',operation:crypto.randomUUID(),version:snapshot.version,id:next.id,confirmed:true}
+  if(!revoke)Object.assign(cmd,{yr:next.yr,division:next.division,shared:next.shared,players:recipients.map(p=>p.id)})
+  show('<h3 tabindex="-1">'+(revoke?'Revoke entire championship?':'Review championship')+'</h3><article>'+cup+'<b>'+award(next)+'</b></article>'+
+   (editing&&award(editing)!==award(next)?'<p>Replaces '+award(editing)+'</p>':'')+
+   (removed.length?'<h4>Remove from '+removed.length+'</h4><ul>'+removed.map(p=>'<li>'+item(p)+'<small>'+visible(p,editing.shared)+' → Removed</small></li>').join('')+'</ul>':'')+
+   (recipients.length?'<h4>'+(onlyRemove?'Keep awards for ':'Award to ')+recipients.length+'</h4><ul>'+nameList(recipients,next.shared)+'</ul>':'')+
+   (editing?.shared&&!next.shared&&!revoke?'<p>Saving privately will remove this championship from public profiles.</p>':'')+
+   '<p>Statistical badges and game records stay unchanged.</p>'+buttons('confirm',revoke?'Confirm revocation':onlyRemove?'Confirm removal':'Confirm awards'))
+  q('back').onclick=()=>{if(revoke)return edit(editing);edit(editing);q('yr').value=next.yr;q('division').value=next.division;selected=new Set(next.recipients.map(x=>x.id));q('division').onchange();q('share').checked=next.shared}
+  q('confirm').onclick=()=>submit(cmd)
  }
- void reconcile().then(async ok=>{
-  if(!ok||!el.open)return
+ async function submit(cmd){
+  if(busy||!active()||!dlg.open)return
+  busy=true;show('<p role="status">Checking championship…</p>')
   try{
-   const {players}=await request({action:'cups'})
-   if(!el.open||pending||el.dataset.done||seq!==0)return
-   if(!Array.isArray(players)||players.some(p=>typeof p?.name!=='string'||!p.name.trim()||!Array.isArray(p.years)||!p.years.length||p.years.some(y=>!Number.isInteger(y)||y<2019||y>2027)))throw Error()
-   q('#cups').innerHTML=players.map(p=>'<li><img width="42" height="42" src="case/NABA-AA-Champion.png" alt="NABA AA Champion"> '+esc(p.name)+' · '+[...new Set(p.years)].sort((a,b)=>a-b).join(', ')+'</li>').join('')||'<li>No verified championships to show.</li>'
-  }catch{if(el.open)close()}
- })
+   const result=await requestTitle(cmd)
+   if(!result.saved)throw Error()
+   await load('Changes saved.')
+  }catch{
+   if(dlg.open){
+    show('<p>Save unconfirmed. Check the same request before editing again.</p>'+buttons('retry','Check save'))
+    q('retry').onclick=()=>submit(cmd);q('back').onclick=()=>load()
+   }
+  }finally{busy=false}
+ }
+ async function load(note){
+  try{
+   snapshot=await requestTitle({action:'read'})
+   if(dlg.open)home(note)
+  }catch{if(dlg.open)show('<p>Championships unavailable. Reopen after signing in again.</p>')}
+ }
+ window.addEventListener('pagehide',close);window.addEventListener('offline',close)
+ dlg.showModal()
+ timer=setInterval(()=>{if(!active()||Date.now()>=snapshot?.expires)close()},500)
+ show('<p>Loading championships…</p>')
+ await load()
 }
-

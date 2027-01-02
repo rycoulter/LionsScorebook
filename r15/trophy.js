@@ -3,6 +3,11 @@ window.LionsTrophy=(()=>{
  const label=k=>k.replaceAll('-',' ')
  function markup(v){
   const years=Array.isArray(v.years)?[...new Set(v.years)].filter(y=>Number.isInteger(y)&&y>=2019&&y<=2027).sort():[]
+  const cups=new Map(years.map(year=>[year+'AA',{year,division:'AA'}]))
+  for(const c of Array.isArray(v.championships)?v.championships:[]){
+   if(c&&Number.isInteger(c.year)&&c.year>=1900&&c.year<=2027&&['A','AA'].includes(c.division))cups.set(c.year+c.division,c)
+  }
+  const cards=[...cups.values()].sort((a,b)=>b.year-a.year||a.division.localeCompare(b.division)).map(c=>'<div class="cupCard"><img alt="" src="/club434/case/NABA-AA-Champion.png"><div><strong>'+c.year+'</strong>NABA '+c.division+' Champion</div></div>').join('')
   const groups=[0,1].map(p=>{
    const rows=Object.keys(rules).slice(p?9:0,p?17:9).map(k=>{
     const m=v.medals?.[k]
@@ -14,8 +19,8 @@ window.LionsTrophy=(()=>{
    }).join('')
    return rows?'<h3>'+(p?'Pitching':'Batting')+'</h3><div class="case-grid">'+rows+'</div>':''
   }).join('')
-  if(!groups&&!years.length)return ''
-  return '<details class="career-case"><summary>Trophy Case</summary>'+groups+(years.length?'<div class="champ"><img width="72" height="72" src="/club434/case/NABA-AA-Champion.png" alt=""><b>NABA AA Champion<br>'+years.join(' · ')+'</b></div>':'')+'<dialog aria-labelledby="case-heading"><button type="button" class="dismiss">Close</button><img alt=""><h3 id="case-heading"></h3><p></p></dialog></details>'
+  if(!groups&&!cards)return ''
+  return '<details class="career-case"><summary>Trophy Case</summary>'+(cards?'<h3>Championships</h3><div class="cupGrid">'+cards+'</div>':'')+groups+'<dialog aria-labelledby="case-heading"><button type="button" class="dismiss">Close</button><img alt=""><h3 id="case-heading"></h3><p></p></dialog></details>'
  }
  function bind(panel){
   const dlg=panel?.querySelector('.career-case dialog')
