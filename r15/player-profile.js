@@ -62,7 +62,73 @@ const playerProfile = (() => {
 
   // The public client sends no staff session or private roster data.
   let stopProfile=()=>{};
-  function connectProfile(host,player,season){
+  function joinedHistory(view,player,scope){
+    if(!view || view.player!==player.id || view.year!==2027 || view.held!==false ||
+       view.withdrawn!==false || view.availability!=="ready" ||
+       !["active","current","published","publicApproved","listed","verified"].every(k=>view[k]===true))return "";
+    const rows=[], seen=new Set(), from=view.history26;
+    const bat={G:'gp',AB:'ab',H:'h',R:'runs','2B':'doubles','3B':'triples',HR:'hr',RBI:'rbi',BB:'bb',SO:'k',SB:'sb',PA:'pa',HBP:'hbp',CS:'cs'};
+    const arm={G:'gp',INN:'outs',W:'wins',L:'losses',SO:'k',BB:'bb',H:'h',ER:'earnedRuns',R:'runs',SV:'sv',HR:'hr',HBP:'hbp',BF:'batters'};
+    function add(year,phase,kind,v){
+      const key=[year,phase,kind].join('.');
+      if(seen.has(key))throw Error("Duplicate season line");
+      seen.add(key);
+      if(scope!=="all"&&scope!==phase)return;
+      rows.push({year,phase,kind,v})
+    }
+    if(!Array.isArray(view.nabaPast))return "";
+    for(const r of view.nabaPast){
+      if(!Number.isInteger(r.year)||r.year<2019||r.year>=2026||!["regular","playoffs"].includes(r.phase)||!["Batting","Pitching"].includes(r.kind))return "";
+      const v={};
+      for(const key of Object.keys(r.kind==="Batting"?bat:arm)){
+        const raw=r.values[key];
+        if(raw==null){v[key]=null;continue}
+        if(!(key==="INN"?/^\d+(\.[012])?$/:/^\d+$/).test(raw))return "";
+        v[key]=key==="INN"?3*parseInt(raw,10)+Number(raw.split('.')[1]||0):Number(raw);
+      }
+      add(r.year,r.phase==="playoffs"?"postseason":"regular",r.kind,v);
+    }
+    if(from && Array.isArray(window.launchRoster)&&!state.games.some(g=>g.publicDetailsHeld)){
+      const list=window.launchRoster.filter(x=>x.id===from.id);
+      if(list.length!==1||list[0].active!==true||list[0].name!==player.name||String(list[0].number)!==String(from.number))return "";
+      for(const phase of ["regular","postseason"]){
+        const line=rosterData.line(list[0],"2026",phase);
+        for(const [kind,cols,group] of [["Batting",bat,line.batting],["Pitching",arm,line.pitching]]){
+          if(!group.gp)continue;
+          const v={},stats=group.hit||group.pit;
+          for(const [key,f] of Object.entries(cols)){
+            const value=f==="gp"?group.gp:stats[f];
+            v[key]=Number.isInteger(value)&&value>=0&&!new Set(stats.unknown||[]).has(f)?value:null;
+          }
+          add(2026,phase,kind,v);
+        }
+      }
+    }
+    if(!rows.length)return "";
+    const totals=(list,cols)=>Object.fromEntries(Object.keys(cols).map(k=>[k,list.some(r=>r.v[k]==null)?null:list.reduce((n,r)=>n+r.v[k],0)]));
+    function tableFor(kind){
+      const lines=rows.filter(r=>r.kind===kind).sort((a,b)=>b.year-a.year||a.phase.localeCompare(b.phase));
+      if(!lines.length)return "";
+      const cols=kind==="Batting"?bat:arm,keys=Object.keys(cols);
+      if(cols===bat)keys.splice(3,0,"AVG");
+      function cell(v,k){
+        if(k==="AVG")return v.AB&&v.H!=null?(v.H/v.AB).toFixed(3).replace(/^0\./,"."):"—";
+        if(v[k]==null)return "—";
+        return k==="INN"?Math.floor(v[k]/3)+"."+v[k]%3:v[k];
+      }
+      const line=(name,v)=>'<tr><th scope="row">'+name+'</th>'+keys.map(k=>'<td>'+cell(v,k)+'</td>').join("")+'</tr>';
+      const body=[...new Set(lines.map(r=>r.year))].map(y=>line(y,totals(lines.filter(r=>r.year===y),cols))).join("");
+      return '<div class="rp-scroll" tabindex="0" role="region" aria-label="Career '+kind+'"><table><thead><tr><th>Year</th>'+keys.map(k=>'<th>'+(k==="INN"?"IP":k)+'</th>').join("")+'</tr></thead><tbody>'+body+'</tbody><tfoot>'+line("Career",totals(lines,cols))+'</tfoot></table></div>';
+    }
+    const tabs=["Batting","Pitching"].filter(k=>rows.some(r=>r.kind===k));
+    return '<div class="rp-heading"><h2>Career History</h2><strong>'+({all:"All games",regular:"Regular season",postseason:"Postseason"})[scope]+'</strong></div>'+
+      '<div class="hist-tabs">'+tabs.map((k,i)=>'<button type="button" data-history="'+k+'" aria-pressed="'+(!i)+'">'+k+'</button>').join("")+'</div>'+
+      tabs.map((k,i)=>'<div data-history-grid="'+k+'" '+(i?"hidden":"")+'>'+tableFor(k)+'</div>').join("")+
+      '<p class="hist-source">'+[rows.some(r=>r.year===2026)?"2026 Scorebook":"",rows.some(r=>r.year<2026)?"Prior seasons from Pittsburgh NABA":""].filter(Boolean).join(" · ")+
+      '<br>Totals cover recorded games only. '+(rows.some(r=>r.year===2019)?"2019 batting is partial. ":"")+'A dash means a stat is unavailable.</p>';
+  }
+
+  function connectProfile(host,player,season,scope){
     stopProfile();
     const api=typeof lionsBase==="string"?lionsBase:"";
     if(window.LionsCareerAccess?.profiles!==true||location.origin!=="https://www.oakmontlions.com"||
@@ -72,7 +138,29 @@ const playerProfile = (() => {
     let stale=false, serial=0, last="", timer, request, expiry;
     const current=()=>window.LionsCareerAccess?.profiles===true&&!stale&&anchor.isConnected&&host.contains(anchor)&&hero.dataset.id===String(player.id)&&
       !document.hidden&&currentView==="roster"&&!isAdminMode()&&seasonalReaders.players(season).some(p=>p.id===player.id&&p.active===true);
+    const panel=host.querySelector(".rp-career");
+    const joined=document.createElement("section");
+    joined.className="rp-paper rp-combined";
+    if(!statsGamesForSeason(season,"all").length)anchor.classList.add("hist-preseason");
+    joined.hidden=true;
+    panel.after(joined);
+    let prior="";
+    function renderJoined(html){
+      if(prior===html)return;
+      prior=html;
+      joined.innerHTML=html;
+      joined.hidden=!html;
+      panel.hidden=!!html;
+      panel.style.display=html?"none":"";
+    }
+    joined.onclick=e=>{
+      const k=e.target.closest("[data-history]")?.dataset.history;
+      if(!k)return;
+      for(const b of joined.querySelectorAll("[data-history]"))b.setAttribute("aria-pressed",String(b.dataset.history===k));
+      for(const g of joined.querySelectorAll("[data-history-grid]"))g.hidden=g.dataset.historyGrid!==k;
+    };
     function hide(){
+      renderJoined("");
       clearTimeout(timer);clearTimeout(expiry);request?.abort();serial++;
       if(host.contains(anchor)){
         const section=host.querySelector(".ms");
@@ -98,7 +186,8 @@ const playerProfile = (() => {
         const view=await response.json();
         if(serial!==n||!current())return;
         const cleared=view?.held===false&&["ready","pending","unavailable","unknown"].includes(view.availability);
-        const markup=cleared?careerSection(player,season,view):"";
+        renderJoined(joinedHistory(view,player,scope));
+        const markup=cleared&&Object.keys(view.medals||{}).length?careerSection(player,season,view):"";
         if(markup!==last){
           const section=host.querySelector(".ms"),opened=section?.querySelector("#cm-toggle")?.getAttribute("aria-expanded");
           const caseOpen=section?.querySelector(".career-case")?.open;
@@ -259,7 +348,7 @@ const playerProfile = (() => {
       ${notice?'<div class="msg">'+esc(notice)+'</div>':""}
       ${cards?'<div class="tracks">'+cards+'</div>':""}
       ${window.LionsTrophy?.markup(view)||""}
-      <div class="msfoot"><div class="note">Records begin in 2019 (partial). Pitching starts in 2020. Season filters don’t affect career totals.</div>
+      <div class="msfoot"><div class="note">Records begin in 2019 (partial). Pitching starts in 2020. Filters do not change earned badges.</div>
       ${history.length?'<button type="button" id="cm-expand" aria-expanded="false" aria-controls="cm-more">History ('+history.length+') +</button>':""}</div>
       <div id="cm-more" class="history" hidden><h3>Verified milestones</h3>
       ${history.map(x=>`<div class="record"><div><b>${esc(x.goal)}</b><small>${esc(x.opponent)}</small></div><time>${esc(x.date)}</time></div>`).join("")}</div></div></section>`;
@@ -334,7 +423,7 @@ const playerProfile = (() => {
     }
     const find=s=>host.querySelector(s);
     bindCareer(find);
-    if(publicProgress===null)connectProfile(host,player,season);
+    if(publicProgress===null)connectProfile(host,player,season,scope);
     publicSpray.mount(find(".rp-spray"),{id:player.id,season,scope});
     const modal=find(".rp-modal");
     const tables={};

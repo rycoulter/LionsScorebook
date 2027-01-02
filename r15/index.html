@@ -66,6 +66,27 @@ html:has(#homeView.is-visible [data-home-pending]) #oakWait,html[data-release-ho
 @keyframes oakDelayed{to{visibility:visible}}
 @media(prefers-reduced-motion:reduce){#oakWait .oakTrack:after{animation:none;width:100%}}
 @media(max-height:425px){#oakWait .oakMark{width:80px}#oakWait .oakCenter{padding:10px}#oakWait .oakTrack{margin:14px 0 8px}}
+</style><style>#publicRoster .rp-combined .rp-heading strong{font:700 12px system-ui;color:#455368;text-transform:uppercase;letter-spacing:.06em}
+#publicRoster .rp-combined .hist-tabs{display:flex;gap:5px;margin:12px 0}
+#publicRoster .rp-combined .hist-tabs button{font:700 14px system-ui;padding:10px 18px;border:1px solid #bdc6cf;border-radius:6px;color:#03162d;background:transparent;cursor:pointer}
+#publicRoster .rp-combined .hist-tabs button[aria-pressed=true]{background:#03162d;color:white;border-color:#03162d}
+#publicRoster .rp-combined .rp-scroll table{width:100%;font-variant-numeric:tabular-nums}
+#publicRoster .rp-combined .rp-scroll :is(th,td){font-size:14px;padding:10px 8px;text-align:center}
+#publicRoster .rp-combined .rp-scroll tfoot :is(th,td){font-weight:800;background:#03162d;color:white;border-top:3px solid #d6a151}
+#publicRoster .rp-combined .rp-scroll tfoot th{color:#edba5f}
+#publicRoster .rp-combined .hist-source{color:#42526a;font:14px/1.6 system-ui;margin:12px 0 0}
+#publicRoster .rp-combined [hidden]{display:none!important}
+@media(max-width:600px){#publicRoster .rp-combined .rp-scroll :is(th,td){font-size:13px;padding:9px 6px}#publicRoster .rp-combined .rp-heading{flex-wrap:wrap}#publicRoster .rp-combined .hist-source{font-size:12px}}
+#publicRoster .rp-combined{grid-column:1/-1;min-width:0}
+#publicRoster .rp-combined[hidden]{display:none!important}
+#publicRoster .hist-preseason:has(.rp-combined:not([hidden]))>.rp-paper:not(.rp-combined){display:none!important}
+#publicRoster .rp-combined button[aria-pressed=true]{background:#03162d!important;color:#fff!important;border-color:#03162d!important}
+#publicRoster .rp-combined .rp-scroll tfoot :is(th,td){background:#03162d!important;color:white!important;border-top:3px solid #d6a151!important}
+#publicRoster .rp-combined .rp-scroll tfoot th{color:#edba5f!important}
+#publicRoster .rp-combined .rp-scroll :is(th,td){padding:11px 9px!important;font-size:14px!important}
+#publicRoster .rp-combined .rp-scroll tr>*:first-child{position:sticky;left:0;background:#f5f2eb;z-index:1}
+@media(max-width:600px){#publicRoster .rp-combined .rp-scroll :is(th,td){padding:9px 6px!important;font-size:13px!important}}
+#publicRoster .rp-content:has(.rp-combined:not([hidden]))+.rp-coverage{display:none}
 </style></head>
   <body data-access-mode="public" data-starting><div id="oakWait" role="status" aria-live="polite"><div class="oakCenter"><img class="oakMark" src="/assets/icons/lions-head.svg" alt="" width="210" height="210"><strong>OAKMONT LIONS</strong><span class="oakSport">BASEBALL CLUB</span><span class="oakTrack" aria-hidden="true"></span><span class="oakText">Loading…</span><span class="oakHelp">Taking longer than usual? Check your connection and refresh the page.</span><noscript>Enable JavaScript and refresh this page.</noscript></div></div>
     
@@ -2757,7 +2778,7 @@ html:has(#homeView.is-visible [data-home-pending]) #oakWait,html[data-release-ho
     <script src="leaders.js?v=full434-1"></script>
     <script src="public-stats.js?v=4ded9d67954d642f"></script>
     <script src="roster-data.js?v=deca97662817860f"></script>
-    <link rel="stylesheet" href="trophy.css?v=8eeade22e1493761"><script src="trophy.js?v=568069746967a77f"></script><script src="player-profile.js?v=b37fea868bfad0a4"></script>
+    <link rel="stylesheet" href="trophy.css?v=8eeade22e1493761"><script src="trophy.js?v=568069746967a77f"></script><script src="player-profile.js?v=cdd266541918ed3c"></script>
     <script src="public-roster.js?v=f296cb677f61a291"></script>
     <script src="public-standings.js?v=full434-1"></script>
     <script src="public-bracket.js?v=full434-1"></script>
