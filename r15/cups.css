@@ -3,3 +3,8 @@
 .ms .career-case{margin:12px 0;border:0;padding:0;background:transparent}
 .ms .career-case>h3{color:#f5bc5f}
 @media(max-width:600px){.ms h2#cm-caption{margin:14px 12px 10px}}
+
+#publicStats .la .portrait img{opacity:.52}
+#publicStats .la .periods{flex:auto;gap:4px;flex-wrap:wrap}
+#publicStats .la .periods button{white-space:nowrap;flex:auto}
+@media(max-width:700px){#publicStats .la .tools .periods{flex-basis:100%!important}#publicStats .la .periods select{max-width:80px}}
