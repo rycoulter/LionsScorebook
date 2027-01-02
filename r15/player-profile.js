@@ -141,7 +141,7 @@ const playerProfile = (() => {
     const panel=host.querySelector(".rp-career");
     const joined=document.createElement("section");
     joined.className="rp-paper rp-combined";
-    if(!statsGamesForSeason(season,"all").length)anchor.classList.add("hist-preseason");
+
     joined.hidden=true;
     panel.after(joined);
     let prior="";
