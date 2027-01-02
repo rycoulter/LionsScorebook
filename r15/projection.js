@@ -186,36 +186,48 @@ window.launchRoster=null
   // renderRoster already mounts the directory. Keep its request alive.
   render()
   waiting(false)
+  if(currentView==='home')setTimeout(()=>seasonalReaders.prime(),0)
  }
  function clear(){
   inningView.bind(0)
   ++epoch
+  if(document.readyState==="loading"){waiting(false);return}
   if(loaded&&currentView==='highlights'){publicMedia.leave();document.querySelector('dialog.pg-view[open]')?.close()}
   if(currentView==='roster')document.querySelector('#publicRoster')?.replaceChildren()
   loaded=false
+  seasonalReaders.invalidate()
   window.launchAlbums=window.launchRoster=window.ScorebookLeagueStandingsCache=null
   Object.assign(state,{roster:[],games:[],highlights:[],newsArticles:[],playoffBracket:{season:'2026',isPublic:false,status:'draft',rounds:[]}})
   publicHistoryStatus='unavailable'
   waiting(false)
   render()
  }
- async function refresh(){
+ const mounted=new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}))
+ let active=null,checkedAt=-Infinity
+ function refresh(){
+  if(active?.token===epoch)return active.work
   const token=++epoch
+  const work=readSeason(token).finally(()=>{if(active?.token===token)active=null})
+  active={token,work}
+  return work
+ }
+ async function readSeason(token){
   if(!loaded&&!document.hidden)waiting(true)
   try{
-   if(!await launchCheck||document.hidden||!navigator.onLine){if(token===epoch)clear();return}
+   if(!await launchCheck||document.hidden||!navigator.onLine||token!==epoch){await mounted;if(token===epoch)clear();return}
+   const media=catalog(token)
    const r=await fetch(lionsBase+'lions-public/season',{credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)})
    requireValue(r.ok&&r.headers.get('cache-control')?.includes('no-store'))
-   const data=await r.json(),c=await catalog(token)
-   if(token===epoch&&!document.hidden)apply(data,c)
-  }catch{if(token===epoch)clear()}
+   const [data,c]=await Promise.all([r.json(),media,mounted])
+   if(token===epoch&&!document.hidden){apply(data,c);checkedAt=performance.now()}
+  }catch{await mounted;if(token===epoch)clear()}
  }
- addEventListener('load',refresh,{once:true})
+ refresh()
  addEventListener('pagehide',clear)
  addEventListener('pageshow',e=>{if(e.persisted)refresh()})
  addEventListener('offline',clear)
  addEventListener('online',refresh)
- addEventListener('focus',refresh)
+ addEventListener('focus',()=>{if(!loaded||performance.now()-checkedAt>1500)refresh()})
  document.addEventListener('visibilitychange',()=>document.hidden?clear():refresh())
  setInterval(()=>{if(!document.hidden)refresh()},120000)
 })()

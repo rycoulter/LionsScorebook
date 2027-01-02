@@ -196,7 +196,7 @@ const publicRoster = (() => {
     }
   }
 
-  async function mount(){
+  async function mount(force=false){
     seasonalReaders.clear();
     const active=!isAdminMode();
     root.hidden=!active;
@@ -217,10 +217,28 @@ const publicRoster = (() => {
     }
     const managed=season==='2027'&&seasonalReaders.managed(season)
     if(managed){
-      host.setAttribute('data-roster-pending','')
+      // Use a short-lived directory only for navigation. Profiles still require a fresh read.
+      const instant=!id&&force!==true&&seasonalReaders.reuse(season)
+      if(instant){
+        const active=current, prior=JSON.stringify(seasonalReaders.players(season))
+        directory(host,season)
+        const ok=await seasonalReaders.load(season,true)
+        if(active!==current||!host.isConnected||currentView!=='roster'||isAdminMode())return
+        const players=seasonalReaders.players(season)
+        if(!ok||!players.length){host.innerHTML='<p role="status">Roster unavailable. Try again later.</p>';return}
+        if(JSON.stringify(players)!==prior)directory(host,season)
+        return
+      }
+      const startup=document.documentElement.hasAttribute('data-season-pending')||document.documentElement.hasAttribute('data-release-hold')
+      let hint
+      if(startup||id)host.setAttribute('data-roster-pending','')
+      else{
+        host.innerHTML='<header class="rp-hero rp-roster"><div><small>Oakmont Lions Baseball</small><h1 tabindex="-1">Roster</h1></div><div class="rp-year">2027<small>Season roster</small></div></header>'
+        hint=setTimeout(()=>{if(host.isConnected)host.insertAdjacentHTML('beforeend','<p class="rp-coverage" role="status">Loading players and coaches...</p>')},300)
+      }
       let ok=false
       try{ok=await seasonalReaders.load(season)}
-      finally{host.removeAttribute('data-roster-pending')}
+      finally{clearTimeout(hint);host.removeAttribute('data-roster-pending')}
       if(!host.isConnected||currentView!=='roster'||isAdminMode())return
       if(!ok){host.innerHTML='<p role="status">Roster unavailable. Try again later.</p>';return}
       if(!seasonalReaders.players(season).length){
@@ -253,7 +271,7 @@ const publicRoster = (() => {
     ui={...defaults(),...(queueReturn("roster")?.filters||history.state?.directory)};
   }
   phone.addEventListener("change",()=>{if(currentView==="roster"&&!isAdminMode())current?.refresh?.();});
-  const recheck=()=>{if(currentView==="roster"&&seasonalReaders.managed(current?.season))mount()};
+  const recheck=()=>{if(currentView==="roster"&&seasonalReaders.managed(current?.season))mount(true)};
   window.addEventListener('oakmont-roster-commit',recheck);
   window.addEventListener('focus',recheck);
   window.addEventListener('pageshow',recheck);
@@ -266,7 +284,7 @@ const publicRoster = (() => {
     if(checking||document.hidden||currentView!=='roster'||current?.season!=='2027'||!seasonalReaders.managed('2027'))return
     const active=current,prior=JSON.stringify(seasonalReaders.players('2027'))
     checking=true
-    try{if(await seasonalReaders.load('2027')&&active===current&&JSON.stringify(seasonalReaders.players('2027'))!==prior)recheck()}finally{checking=false}
+    try{const ok=await seasonalReaders.load('2027',true);if(active===current&&(!ok||JSON.stringify(seasonalReaders.players('2027'))!==prior))recheck()}finally{checking=false}
   },30000)
   return {mount,open,restore,back,queueReturn,restorePosition,rememberStats:(id,button,filters)=>remember("stats",id,button,filters),leave(){seasonalReaders.clear();current=null;root.replaceChildren();}};
 })();

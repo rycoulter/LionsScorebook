@@ -64,7 +64,15 @@ window.LionsLaunch = (() => {
     }))
     return parsed.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id))
   }
-  async function refresh(){
+  let inFlight=null
+  function refresh(){
+    if(allowed()&&inFlight?.ticket===sequence)return inFlight.work
+    const work=readStories()
+    inFlight={ticket:sequence,work}
+    work.finally(()=>{if(inFlight?.work===work)inFlight=null})
+    return work
+  }
+  async function readStories(){
     if(!allowed())return clear()
     const ticket=++sequence
     try {

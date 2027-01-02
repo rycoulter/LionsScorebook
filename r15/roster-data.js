@@ -14,15 +14,40 @@ const seasonalReaders=(()=>{
  }:window.OakmontRosterConfig
  const managed=y=>!!config() && config().targetYear===Number(y)
  const map=p=>({id:p.id,name:p.name,number:p.no,positions:[...p.pos],active:p.active})
- let snapshot=null,serial=0
- async function load(y){
+ // Only the signed-out public directory. No persistent storage or individual cards.
+ let snapshot=null,serial=0,flight=null,warm=null,epoch=0
+ const usable=()=>managed(2027)&&window.LionsCareerAccess?.listing===true&&navigator.onLine&&!document.hidden&&!isAdminMode()&&publicHistoryStatus==='ready'
+ function invalidate(){++epoch;flight=null;warm=null;serial++;snapshot=null}
+ function request(){
+  if(flight)return flight
+  const id=epoch
+  const pending=config().client.rpc('roster27_public',{y:2027}).then(({data,error})=>{
+   if(error||!Array.isArray(data)||id!==epoch||!usable())throw Error()
+   warm={data,until:performance.now()+15000,wall:Date.now()+15000}
+   return data
+  }).catch(()=>{if(id===epoch)warm=null;return null}).finally(()=>{if(flight===pending)flight=null})
+  flight=pending
+  return pending
+ }
+ function prime(){
+  if(currentView==='home'&&usable()&&!fresh())request()
+ }
+ function fresh(){return usable()&&warm&&performance.now()<warm.until&&Date.now()<warm.wall}
+ function reuse(y){
+  if(String(y)!=='2027'||!fresh()||!warm.data.length)return false
+  snapshot={year:'2027',players:warm.data.map(map)}
+  return true
+ }
+ for(const kind of ['pagehide','offline','oakmont-roster-commit'])window.addEventListener(kind,invalidate)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)invalidate()})
+ async function load(y,keep=false){
   const token=++serial
-  snapshot=null
+  if(!keep)snapshot=null
   try{
-   const {data,error}=await config().client.rpc('roster27_public',{y:Number(y)})
+   const {data,error}=window.LionsCareerAccess?.listing===true&&String(y)==='2027'?{data:await request()}:await config().client.rpc('roster27_public',{y:Number(y)})
    if(error||!Array.isArray(data))throw Error()
    if(token===serial)snapshot={year:String(y),players:data.map(map)}
-  }catch{if(token===serial)snapshot=null}
+  }catch{if(token===serial)snapshot=null;return false}
   return token===serial
  }
  function players(y){return snapshot?.year===String(y)?snapshot.players.slice():[]}
@@ -33,7 +58,7 @@ const seasonalReaders=(()=>{
   return data.members.filter(p=>p.active&&(kind==='finance'||p.eligible)).map(p=>kind==='finance'?
    {playerId:p.id,name:p.name,number:p.no,active:true}:map(p))
  }
- return {managed,load,players,members,clear(){serial++;snapshot=null}}
+ return {managed,load,players,members,prime,reuse,invalidate,clear(){serial++;snapshot=null}}
 })()
 
 
