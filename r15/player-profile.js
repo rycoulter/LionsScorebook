@@ -205,7 +205,8 @@ const playerProfile = (() => {
         if(serial!==n||!current())return;
         const cleared=view?.held===false&&["ready","pending","unavailable","unknown"].includes(view.availability);
         renderJoined(joinedHistory(view,member,scope));
-        const markup=!fromBook&&cleared&&Object.keys(view.medals||{}).length?careerSection(player,season,view):"";
+        // Both roster years use the same currently cleared public achievement record.
+        const markup=cleared&&Object.keys(view.medals||{}).length?careerSection(member,"2027",view):"";
         if(markup!==last){
           const section=host.querySelector(".ms"),opened=section?.querySelector("#cm-toggle")?.getAttribute("aria-expanded");
           const caseOpen=section?.querySelector(".career-case")?.open;
