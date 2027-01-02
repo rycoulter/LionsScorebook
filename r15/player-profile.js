@@ -62,7 +62,36 @@ const playerProfile = (() => {
 
   // The public client sends no staff session or private roster data.
   let stopProfile=()=>{};
-  function connectProfile(host,player,season){
+  function historyPanel(view,player,scope){
+    if(view?.player!==player.id || view.year!==2027 || !["publicApproved","current","verified","active","listed","published"].every(k=>view[k]===true) ||
+       view.withdrawn!==false || view.held!==false || view.availability!=="ready" || !Array.isArray(view.nabaPast))return "";
+    const groups=[],seen=new Set();
+    const cols={Batting:"G PA AB R H 2B 3B HR RBI HBP BB SO SacB SacF SB CS AVG OBP SLG OPS",
+      Pitching:"G GS CG SHO W L SV SVO INN BF H R ER HR HBP BB IBB SO BK PC WHIP OBA ERA"};
+    for(const row of view.nabaPast){
+      if(!row || !Number.isInteger(row.year)||row.year<2019||row.year>2025||!Object.hasOwn(cols,row.kind)||
+         !["regular","playoffs"].includes(row.phase)||!row.values||typeof row.values!=="object")return "";
+      const id=[row.kind,row.phase,row.year].join("/");
+      if(seen.has(id)||Object.entries(row.values).some(([k,v])=>!cols[row.kind].split(" ").includes(k)||typeof v!=="string"||!/^\d{0,4}(?:\.\d{1,3})?$/.test(v)||!v))return "";
+      seen.add(id);
+    }
+    for(const phase of ["regular","playoffs"]){
+      if(scope!=="all"&&scope!==(phase==="regular"?"regular":"postseason"))continue;
+      for(const kind of Object.keys(cols)){
+        const rows=view.nabaPast.filter(r=>r.phase===phase&&r.kind===kind).sort((a,b)=>b.year-a.year);
+        if(!rows.length)continue;
+        const title=kind+" · "+(phase==="regular"?"Regular season":"Playoffs");
+        const keys=cols[kind].split(" ").filter(k=>rows.some(r=>Object.hasOwn(r.values,k)));
+        groups.push('<h3>'+title+'</h3><div class="rp-scroll" tabindex="0" role="region" aria-label="NABA '+title+'"><table><thead><tr><th>Year</th>'+
+          keys.map(k=>'<th>'+(k==="INN"?"IP":k)+'</th>').join("")+'</tr></thead><tbody>'+
+          rows.map(r=>'<tr><th scope="row">'+r.year+'</th>'+keys.map(k=>'<td>'+esc(r.values[k]??"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>');
+      }
+    }
+    return groups.length?'<div class="rp-past"><p>Pittsburgh NABA · Before 2026</p>'+groups.join("")+
+      '<p>Available seasons only. '+(view.nabaPast.some(r=>r.year===2019)&&scope!=="postseason"?"2019 batting is partial. ":"")+'A dash means the league did not report that stat.</p></div>':"";
+  }
+
+  function connectProfile(host,player,season,scope){
     stopProfile();
     const api=typeof lionsBase==="string"?lionsBase:"";
     if(window.LionsCareerAccess?.profiles!==true||location.origin!=="https://www.oakmontlions.com"||
@@ -72,7 +101,17 @@ const playerProfile = (() => {
     let stale=false, serial=0, last="", timer, request, expiry;
     const current=()=>window.LionsCareerAccess?.profiles===true&&!stale&&anchor.isConnected&&host.contains(anchor)&&hero.dataset.id===String(player.id)&&
       !document.hidden&&currentView==="roster"&&!isAdminMode()&&seasonalReaders.players(season).some(p=>p.id===player.id&&p.active===true);
+    const panel=host.querySelector(".rp-career"),base=panel.querySelector(".rp-data");
+    let past="";
+    function setPast(value){
+      if(value===past)return;
+      panel.querySelector(".rp-past")?.remove();
+      if(value)panel.insertAdjacentHTML("beforeend",value);
+      base.hidden=!!value&&!base.querySelector("table");
+      past=value;
+    }
     function hide(){
+      setPast("");
       clearTimeout(timer);clearTimeout(expiry);request?.abort();serial++;
       if(host.contains(anchor)){
         const section=host.querySelector(".ms");
@@ -98,7 +137,8 @@ const playerProfile = (() => {
         const view=await response.json();
         if(serial!==n||!current())return;
         const cleared=view?.held===false&&["ready","pending","unavailable","unknown"].includes(view.availability);
-        const markup=cleared?careerSection(player,season,view):"";
+        setPast(historyPanel(view,player,scope));
+        const markup=cleared&&Object.keys(view.medals||{}).length?careerSection(player,season,view):"";
         if(markup!==last){
           const section=host.querySelector(".ms"),opened=section?.querySelector("#cm-toggle")?.getAttribute("aria-expanded");
           const caseOpen=section?.querySelector(".career-case")?.open;
@@ -334,7 +374,7 @@ const playerProfile = (() => {
     }
     const find=s=>host.querySelector(s);
     bindCareer(find);
-    if(publicProgress===null)connectProfile(host,player,season);
+    if(publicProgress===null)connectProfile(host,player,season,scope);
     publicSpray.mount(find(".rp-spray"),{id:player.id,season,scope});
     const modal=find(".rp-modal");
     const tables={};
