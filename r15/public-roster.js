@@ -152,6 +152,50 @@ const publicRoster = (() => {
     restorePosition("roster",host);
     refresh();
   }
+  // Public aliases are season-specific. Only the cleared profile may bridge them.
+  let switching=0;
+  async function changeProfileSeason(host,id,season,mode,scope){
+    const token=++switching, prior=current, selector=host.querySelector('[data-rp="season"]');
+    if(!selector||!prior?.id||prior.id!==id)return;
+    selector.value=prior.season;
+    selector.disabled=true;
+    selector.setAttribute("aria-busy","true");
+    const valid=()=>token===switching&&current===prior&&host.isConnected&&currentView==="roster"&&!isAdminMode()&&!document.hidden;
+    try{
+      if(!navigator.onLine||window.LionsCareerAccess?.profiles!==true||location.origin!=="https://www.oakmontlions.com")throw Error();
+      const toBook=prior.season==="2027"&&season==="2026";
+      const book=window.launchRoster.filter(x=>x.active===true);
+      if(!toBook){
+        if(prior.season!=="2026"||season!=="2027"||!await seasonalReaders.load("2027")||!valid())throw Error();
+      }
+      const recent=seasonalReaders.players("2027").filter(x=>x.active===true);
+      const previous=book.find(x=>x.id===id);
+      // Name only narrows the lookup. The public 2026 ID must also match.
+      const candidates=recent.filter(x=>toBook?x.id===id:x.name===previous?.name);
+      if(candidates.length!==1)throw Error();
+      const member=candidates[0];
+      const response=await fetch(lionsCareerRpc.url,{
+        method:"POST",credentials:"omit",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(5000),
+        headers:{apikey:lionsCareerRpc.key,"Content-Type":"application/json"},
+        body:JSON.stringify({y:2027,player_key:member.id})
+      });
+      if(!response.ok)throw Error();
+      const view=await response.json(),link=view?.history26;
+      if(!valid()||!navigator.onLine||window.LionsCareerAccess?.profiles!==true||
+        !link||view.player!==member.id||view.year!==2027||view.held!==false||view.withdrawn!==false||
+        view.availability!=="ready"||!["active","current","published","publicApproved","listed","verified"].every(k=>view[k]===true))throw Error();
+      const matches=book.filter(x=>x.id===link.id);
+      if(matches.length!==1||matches[0].name!==member.name||String(matches[0].number)!==String(link.number)||
+        (!toBook&&link.id!==id))throw Error();
+      navigate(urlFor(season,toBook?link.id:member.id,mode,scope),true,history.state?.profileFrom);
+    }catch{
+      if(valid())navigate(urlFor(season),true);
+    }finally{
+      selector.disabled=false;
+      selector.removeAttribute("aria-busy");
+    }
+  }
+
   async function mount(){
     seasonalReaders.clear();
     const active=!isAdminMode();
@@ -190,7 +234,9 @@ const publicRoster = (() => {
       host.innerHTML='<button>← Back to Roster</button><p role="status">'+(publicHistoryStatus==="loading"?"Loading player records…":"No matching player or season is available.")+'</p>';
       host.querySelector("button").onclick=()=>navigate(urlFor(String(publicSeasonYear())));
     } else if(player){
-      current.refresh=playerProfile.mount(host,player,season,mode,scope,{select,option,yearSelect,digits,group,back,open});
+      const openProfile=(next,year,tab,filter)=>next===id&&year!==season?
+        changeProfileSeason(host,next,year,tab,filter):open(next,year,tab,filter);
+      current.refresh=playerProfile.mount(host,player,season,mode,scope,{select,option,yearSelect,digits,group,back,open:openProfile});
     } else directory(host,season);
     if(id){
       const control=host.querySelector("[data-back],button");
